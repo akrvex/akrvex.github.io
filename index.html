@@ -116,7 +116,8 @@ html[lang="ar"] .sec-h{letter-spacing:0;font-weight:800}
 .btn.pri:hover{box-shadow:0 16px 36px -12px rgba(255,140,20,.95)}
 .btn.blood{background:linear-gradient(145deg,#ff4a52,#c2111c);color:#fff;border-color:transparent;
   box-shadow:0 12px 30px -12px rgba(255,60,70,.7)}
-.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none}
+.btn[disabled],.btn[aria-disabled="true"]{background:rgba(255,255,255,.055);color:#6f7b88;border-color:var(--line);
+  box-shadow:none!important;cursor:not-allowed;pointer-events:none;transform:none!important;opacity:1}
 .btn .ar{transition:transform .2s}
 [dir="rtl"] .btn .ar{transform:scaleX(-1)}
 .btn:hover .ar{transform:translateX(3px)}
@@ -543,7 +544,7 @@ html[lang="ar"] .facts b{font-family:var(--sans);font-weight:800}
         <h1>HUSH</h1>
         <p class="tagline" data-i18n="hush.tagline">اسمها مش صدفة. لازم تسمع قبل ما تتحرك.</p>
         <div class="row">
-          <button class="btn blood" type="button" id="hush-dl" disabled><span data-i18n="gp.download">تنزيل</span> v2</button>
+          <button class="btn blood" type="button" id="hush-dl" disabled hidden><span data-i18n="gp.download">تنزيل</span> v2</button>
           <button class="btn" type="button" id="hush-play" disabled data-i18n="gp.play">العب في المتصفح</button>
         </div>
       </div>
@@ -591,7 +592,7 @@ html[lang="ar"] .facts b{font-family:var(--sans);font-weight:800}
               <div><b>9</b><span data-i18n="hush.fact4">ورقات قصة</span></div>
             </div>
             <div class="btns" style="margin-top:16px">
-              <button class="btn blood" type="button" id="hush-dl2" disabled><span data-i18n="gp.download">تنزيل</span> v2</button>
+              <button class="btn blood" type="button" id="hush-dl2" disabled hidden><span data-i18n="gp.download">تنزيل</span> v2</button>
               <button class="btn" type="button" id="hush-play2" disabled data-i18n="gp.play">العب في المتصفح</button>
             </div>
             <p class="note" data-i18n="hush.note">شغالة في المتصفح على الموبايل والكمبيوتر، بالعرض، من غير أي تنزيل. التحكم لمس.</p>
@@ -1218,7 +1219,7 @@ wire("op-dl2",function(){download(GAME_FILES.outpost)});
 wire("op-play",function(){play(GAME_FILES.outpost)});
 wire("op-play2",function(){play(GAME_FILES.outpost)});
 if(GAME_FILES.hush){
-  ["hush-dl","hush-dl2"].forEach(function(id){var el=document.getElementById(id);if(el){el.disabled=false;el.addEventListener("click",function(){download(GAME_FILES.hush)})}});
+  ["hush-dl","hush-dl2"].forEach(function(id){var el=document.getElementById(id);if(el){el.hidden=false;el.disabled=false;el.addEventListener("click",function(){download(GAME_FILES.hush)})}});
   ["hush-play","hush-play2"].forEach(function(id){var el=document.getElementById(id);if(el){el.disabled=false;el.addEventListener("click",function(){play(GAME_FILES.hush)})}});
   var chip=document.getElementById("hush-chip");if(chip)chip.hidden=true;
   var bar=document.getElementById("hush-soon");if(bar)bar.hidden=true;
