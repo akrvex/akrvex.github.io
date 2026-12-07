@@ -286,6 +286,18 @@ html[lang="ar"] .facts b{font-family:var(--sans);font-weight:800}
   .ghero{min-height:clamp(380px,56vh,520px)}
 }
 
+/* ---------- hush gallery ---------- */
+.gal-wrap{margin:2px 0 10px}
+.gal-h{font-size:clamp(22px,3vw,30px);margin:10px 0 16px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gal figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.gal img{width:100%;height:auto;aspect-ratio:900/405;object-fit:cover;display:block;background:#0b0f12}
+.gal figcaption{padding:9px 12px 10px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+@media(max-width:640px){
+  .gal{grid-template-columns:1fr}
+  .gal figcaption{font-size:12px;padding:8px 11px 9px}
+}
+
 /* ---------- reveal ---------- */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease);
   transition-delay:var(--d,0ms)}
@@ -379,7 +391,7 @@ html[lang="ar"] .facts b{font-family:var(--sans);font-weight:800}
               <h3>HUSH</h3>
               <p data-i18n="card.hush.blurb">مستشفى مهجور، وحش بيسمع جريك، وتلات مفاتيح بينك وبين الباب.</p>
               <div class="meta">
-                <span class="chip blood">v2</span>
+                <span class="chip blood">v2.6</span>
                 <span class="go"><span data-i18n="card.open">افتح الصفحة</span> <span class="ar">→</span></span>
               </div>
             </div>
@@ -534,23 +546,34 @@ html[lang="ar"] .facts b{font-family:var(--sans);font-weight:800}
   <!-- ================= HUSH ================= -->
   <div class="view" id="v-hush" hidden>
     <section class="ghero">
-      <div class="bg"><img src="assets/hush.webp" width="720" height="1080" alt="HUSH poster"></div>
+      <div class="bg"><img src="assets/hush-hero.webp" width="1200" height="675" alt="HUSH key art"></div>
       <div class="in wrap">
         <div class="row" style="gap:8px;margin-bottom:6px">
-          <span class="chip blood">v2</span>
+          <span class="chip blood">v2.6</span>
           <span class="chip" data-i18n="hush.tag">رعب · بقاء · تخفي</span>
-          <span class="chip" id="hush-chip" data-i18n="hush.status">قريبًا</span>
         </div>
         <h1>HUSH</h1>
         <p class="tagline" data-i18n="hush.tagline">اسمها مش صدفة. لازم تسمع قبل ما تتحرك.</p>
         <div class="row">
-          <button class="btn blood" type="button" id="hush-dl" disabled hidden><span data-i18n="gp.download">تنزيل</span> v2</button>
-          <button class="btn" type="button" id="hush-play" disabled data-i18n="gp.play">العب في المتصفح</button>
+          <button class="btn blood" type="button" id="hush-play"><span data-i18n="gp.play">العب في المتصفح</span></button>
+          <button class="btn" type="button" id="hush-dl"><span data-i18n="gp.download">تنزيل</span> v2.6</button>
         </div>
       </div>
     </section>
     <div class="wrap">
       <a class="back" href="#games" data-nav><span class="ar">←</span> <span data-i18n="gp.back">كل الألعاب</span></a>
+      <div class="gal-wrap rv">
+        <div class="eyebrow" data-i18n="gal.eyebrow">من جوه اللعبة</div>
+        <h2 class="gal-h" data-i18n="gal.title">اللعبة شكلها إيه فعلاً</h2>
+        <div class="gal">
+          <figure><img src="assets/hush-g2.webp" width="900" height="405" alt="The creature up close" loading="lazy" data-i18n-alt="gal.c2"><figcaption data-i18n="gal.c2">بتقرّب. من v2.1 الهجمة بتبقى في وش الشاشة.</figcaption></figure>
+          <figure><img src="assets/hush-g1.webp" width="900" height="405" alt="HUSH title screen" loading="lazy" data-i18n-alt="gal.c1"><figcaption data-i18n="gal.c1">شاشة البداية. اختار الصعوبة، وبعدين ادخل.</figcaption></figure>
+          <figure><img src="assets/hush-g3.webp" width="900" height="405" alt="Hospital room with a hide prompt" loading="lazy" data-i18n-alt="gal.c3"><figcaption data-i18n="gal.c3">المستشفى. زرار اختباء على الأرض، وهي واقفة في آخر الأوضة.</figcaption></figure>
+          <figure><img src="assets/hush-g4.webp" width="900" height="405" alt="Corridor with the minimap" loading="lazy" data-i18n-alt="gal.c4"><figcaption data-i18n="gal.c4">الممرات: بلاعة في الأرض، نور واحد لسه شغال، والميني ماب تحت.</figcaption></figure>
+          <figure><img src="assets/hush-g5.webp" width="900" height="405" alt="Classroom" loading="lazy" data-i18n-alt="gal.c5"><figcaption data-i18n="gal.c5">فصل سانت أجنيس. ديسكات وكراسي وسبورة محدش مسحها.</figcaption></figure>
+          <figure><img src="assets/hush-g6.webp" width="900" height="405" alt="Factory office" loading="lazy" data-i18n-alt="gal.c6"><figcaption data-i18n="gal.c6">مكتب المصنع. الكشاف هو اللي شغال هنا.</figcaption></figure>
+        </div>
+      </div>
       <div class="gbody">
         <div class="gmain">
           <div class="eyebrow" data-i18n="hush.storyEyebrow">القصة</div>
@@ -584,16 +607,15 @@ html[lang="ar"] .facts b{font-family:var(--sans);font-weight:800}
         </div>
         <aside class="side">
           <div class="card">
-            <div class="soon-bar" id="hush-soon"><span data-i18n="hush.soon">اللعبة لسه بتتطوّر، وهتنزل هنا أول ما تخلص.</span></div>
-            <div class="facts" style="margin-top:16px">
+            <div class="facts">
               <div><b>3</b><span data-i18n="hush.fact1">خرائط</span></div>
               <div><b>4</b><span data-i18n="hush.fact2">صعوبات</span></div>
               <div><b>14</b><span data-i18n="hush.fact3">مكان اختباء</span></div>
               <div><b>9</b><span data-i18n="hush.fact4">ورقات قصة</span></div>
             </div>
             <div class="btns" style="margin-top:16px">
-              <button class="btn blood" type="button" id="hush-dl2" disabled hidden><span data-i18n="gp.download">تنزيل</span> v2</button>
-              <button class="btn" type="button" id="hush-play2" disabled data-i18n="gp.play">العب في المتصفح</button>
+              <button class="btn blood" type="button" id="hush-play2"><span data-i18n="gp.play">العب في المتصفح</span></button>
+              <button class="btn" type="button" id="hush-dl2"><span data-i18n="gp.download">تنزيل</span> v2.6</button>
             </div>
             <p class="note" data-i18n="hush.note">شغالة في المتصفح على الموبايل والكمبيوتر، بالعرض، من غير أي تنزيل. التحكم لمس.</p>
           </div>
@@ -666,7 +688,7 @@ I18N.ar={
 "outpost.note":"التنزيل بيجيب آخر ملف: افتحه في كروم. اللعب في المتصفح بيفتحه على طول في تاب جديد. التحكم باللمس جوه اللعبة، ولو الموبايل بيهنج خلي الجرافيك Low من الإعدادات.",
 "gp.download":"تنزيل","gp.play":"العب في المتصفح","gp.back":"كل الألعاب",
 "gp.about":"عن اللعبة","gp.features":"المميزات","gp.history":"سجل التحديثات","gp.every":"كل نسخة",
-"hush.tag":"رعب · بقاء · تخفي","hush.status":"قريبًا",
+"hush.mobile":"موبايل · كمبيوتر","gal.eyebrow":"من جوه اللعبة","gal.title":"اللعبة شكلها إيه فعلاً","gal.c1":"شاشة البداية. اختار الصعوبة، وبعدين ادخل.","gal.c2":"بتقرّب. من v2.1 الهجمة بتبقى في وش الشاشة.","gal.c3":"المستشفى. زرار اختباء على الأرض، وهي واقفة في آخر الأوضة.","gal.c4":"الممرات: بلاعة في الأرض، ونور واحد لسه شغال، والميني ماب تحت.","gal.c5":"فصل سانت أجنيس. ديسكات وكراسي وسبورة محدش مسحها.","gal.c6":"مكتب المصنع. الكشاف هو اللي شغال هنا.","hush.tag":"رعب · بقاء · تخفي","hush.status":"قريبًا",
 "hush.tagline":"اسمها مش صدفة. لازم تسمع قبل ما تتحرك.",
 "hush.storyEyebrow":"القصة","hush.storyTitle":"Project HUSH · المريض 27",
 "hush.s1":"Project HUSH بدأ كبرنامج أبحاث في مستشفى بلاكوود ميموريال. على الورق كان دراسة عن النوم. في الحقيقة كان بيدرس حاجة تانية: إنت تقدر تفضل صاحي قد إيه، وفيه حاجة تانية في نفس الأوضة.",
@@ -687,7 +709,7 @@ I18N.ar={
 "hush.f7.t":"القصة في الورق","hush.f7.s":"تسع ورقات تجمعها في كل مبنى. القصة مش في مشهد، هي في اللي بتقراه.",
 "hush.f8.t":"عربي وإنجليزي","hush.f8.s":"اللعبة كاملة بالعربي والإنجليزي، والعربي هو الافتراضي.",
 "hush.fact1":"خرائط","hush.fact2":"صعوبات","hush.fact3":"مكان اختباء","hush.fact4":"ورقات قصة",
-"hush.note":"شغالة في المتصفح على الموبايل والكمبيوتر، بالعرض، من غير أي تنزيل. التحكم لمس.",
+"hush.note":"شغالة في المتصفح على الموبايل والكمبيوتر، بالعرض، والتحكم لمس. أو نزّل الملف وفتحه من غير نت.",
 "hush.soon":"اللعبة لسه بتتطوّر، وهتنزل هنا أول ما تخلص.",
 "footer.tag":"ألعاب مستقلة من مصر، تلعب في المتصفح.",
 "meta.home":"Akrvex Games Studio — ألعاب في المتصفح من آدم",
@@ -747,7 +769,7 @@ I18N.en={
 "outpost.note":"Download gives you the latest file: open it in Chrome. Play in browser opens it right away in a new tab. Touch controls are built in, and if your phone struggles set Graphics to Low in Settings.",
 "gp.download":"Download","gp.play":"Play in browser","gp.back":"All games",
 "gp.about":"About the game","gp.features":"Features","gp.history":"Update history","gp.every":"Every version",
-"hush.tag":"Horror · Survival · Stealth","hush.status":"Coming soon",
+"hush.mobile":"Phone · Computer","gal.eyebrow":"From inside the game","gal.title":"What it actually looks like","gal.c1":"The title screen. Pick a difficulty, then go in.","gal.c2":"It gets close. From v2.1 the lunge comes right at the screen.","gal.c3":"The hospital. A hide prompt on the floor, and it standing at the far end.","gal.c4":"Corridors: a hatch in the floor, one light still working, and the minimap at the bottom.","gal.c5":"The classroom at St. Agnes. Desks, chairs, and a blackboard nobody erased.","gal.c6":"The factory office. The torch does all the work here.","hush.tag":"Horror · Survival · Stealth","hush.status":"Coming soon",
 "hush.tagline":"It isn't named HUSH for nothing. Listen before you move.",
 "hush.storyEyebrow":"The story","hush.storyTitle":"Project HUSH · Patient 27",
 "hush.s1":"Project HUSH started as a research programme at Blackwood Memorial. On paper it studied sleep. In practice it studied something else: how long a person can stay awake while something else is in the room.",
@@ -768,7 +790,7 @@ I18N.en={
 "hush.f7.t":"The story is in the papers","hush.f7.s":"Nine pages to collect in each building. The story isn't a cutscene, it's what you read.",
 "hush.f8.t":"Arabic and English","hush.f8.s":"The whole game in both languages, with Arabic as the default.",
 "hush.fact1":"maps","hush.fact2":"difficulties","hush.fact3":"hiding spots","hush.fact4":"story pages",
-"hush.note":"Runs in the browser on phone and computer, in landscape, with nothing to install. Touch controls.",
+"hush.note":"Runs in the browser on phone and computer, in landscape, with touch controls. Or download the file and play it offline.",
 "hush.soon":"The game is still in development. It goes live here the moment it's done.",
 "footer.tag":"Indie games from Egypt, playable in the browser.",
 "meta.home":"Akrvex Games Studio — browser games by Adam",
@@ -828,7 +850,7 @@ I18N.fr={
 "outpost.note":"Le téléchargement donne le dernier fichier : ouvrez-le dans Chrome. Jouer dans le navigateur l'ouvre tout de suite dans un nouvel onglet. Les commandes tactiles sont intégrées ; si le téléphone peine, passez les graphismes en Low dans les réglages.",
 "gp.download":"Télécharger","gp.play":"Jouer dans le navigateur","gp.back":"Tous les jeux",
 "gp.about":"Le jeu","gp.features":"Fonctions","gp.history":"Historique","gp.every":"Chaque version",
-"hush.tag":"Horreur · Survie · Infiltration","hush.status":"Bientôt",
+"hush.mobile":"Téléphone · Ordi","gal.eyebrow":"Depuis le jeu","gal.title":"À quoi ça ressemble vraiment","gal.c1":"L'écran-titre. Choisis une difficulté, puis entre.","gal.c2":"Elle s'approche. Depuis la v2.1, la ruée arrive droit sur l'écran.","gal.c3":"L'hôpital. Une invite pour se cacher au sol, et elle debout au fond.","gal.c4":"Les couloirs : une trappe au sol, une seule lumière qui marche, et la mini-carte en bas.","gal.c5":"La salle de classe de St. Agnes. Pupitres, chaises et un tableau que personne n'a effacé.","gal.c6":"Le bureau de l'usine. Ici, c'est la lampe qui fait tout le travail.","hush.tag":"Horreur · Survie · Infiltration","hush.status":"Bientôt",
 "hush.tagline":"Ce n'est pas pour rien qu'il s'appelle HUSH. Écoutez avant de bouger.",
 "hush.storyEyebrow":"L'histoire","hush.storyTitle":"Projet HUSH · Patient 27",
 "hush.s1":"Le projet HUSH a commencé comme un programme de recherche au Blackwood Memorial. Sur le papier, il étudiait le sommeil. En pratique, il étudiait autre chose : combien de temps une personne peut rester éveillée quand quelque chose d'autre est dans la pièce.",
@@ -849,7 +871,7 @@ I18N.fr={
 "hush.f7.t":"L'histoire est dans les papiers","hush.f7.s":"Neuf pages à récolter dans chaque bâtiment. Pas de cinématique : tout est dans ce que vous lisez.",
 "hush.f8.t":"Arabe et anglais","hush.f8.s":"Le jeu complet dans les deux langues, avec l'arabe par défaut.",
 "hush.fact1":"cartes","hush.fact2":"difficultés","hush.fact3":"cachettes","hush.fact4":"pages d'histoire",
-"hush.note":"Tourne dans le navigateur sur téléphone et ordinateur, en paysage, sans rien installer. Commandes tactiles.",
+"hush.note":"Tourne dans le navigateur sur téléphone et ordinateur, en paysage, avec commandes tactiles. Ou télécharge le fichier et joue hors ligne.",
 "hush.soon":"Le jeu est encore en développement. Il arrive ici dès qu'il est prêt.",
 "footer.tag":"Des jeux indés d'Égypte, jouables dans le navigateur.",
 "meta.home":"Akrvex Games Studio — des jeux dans le navigateur, par Adam",
@@ -909,7 +931,7 @@ I18N.es={
 "outpost.note":"La descarga te da el último archivo: ábrelo en Chrome. Jugar en el navegador lo abre al momento en una pestaña nueva. Los controles táctiles van dentro; si tu móvil sufre, pon los gráficos en Low en los ajustes.",
 "gp.download":"Descargar","gp.play":"Jugar en el navegador","gp.back":"Todos los juegos",
 "gp.about":"El juego","gp.features":"Funciones","gp.history":"Historial","gp.every":"Cada versión",
-"hush.tag":"Terror · Supervivencia · Sigilo","hush.status":"Pronto",
+"hush.mobile":"Móvil · Ordenador","gal.eyebrow":"Desde dentro del juego","gal.title":"Cómo se ve de verdad","gal.c1":"La pantalla de inicio. Elige dificultad y entra.","gal.c2":"Se acerca. Desde la v2.1 la embestida llega directo a la pantalla.","gal.c3":"El hospital. Un aviso para esconderte en el suelo, y ella de pie al fondo.","gal.c4":"Los pasillos: una escotilla en el suelo, una sola luz que aún funciona y el minimapa abajo.","gal.c5":"El aula de St. Agnes. Pupitres, sillas y una pizarra que nadie borró.","gal.c6":"La oficina de la fábrica. Aquí la linterna hace todo el trabajo.","hush.tag":"Terror · Supervivencia · Sigilo","hush.status":"Pronto",
 "hush.tagline":"No se llama HUSH por casualidad. Escucha antes de moverte.",
 "hush.storyEyebrow":"La historia","hush.storyTitle":"Proyecto HUSH · Paciente 27",
 "hush.s1":"El proyecto HUSH empezó como un programa de investigación en el Blackwood Memorial. En el papel estudiaba el sueño. En la práctica estudiaba otra cosa: cuánto tiempo puede alguien mantenerse despierto mientras hay algo más en la habitación.",
@@ -930,7 +952,7 @@ I18N.es={
 "hush.f7.t":"La historia está en los papeles","hush.f7.s":"Nueve páginas que recoger en cada edificio. No hay escena: la historia es lo que lees.",
 "hush.f8.t":"Árabe e inglés","hush.f8.s":"El juego completo en los dos idiomas, con el árabe por defecto.",
 "hush.fact1":"mapas","hush.fact2":"dificultades","hush.fact3":"escondites","hush.fact4":"páginas de historia",
-"hush.note":"Funciona en el navegador en móvil y ordenador, en horizontal, sin instalar nada. Controles táctiles.",
+"hush.note":"Funciona en el navegador en móvil y ordenador, en horizontal, con controles táctiles. O descarga el archivo y juega sin conexión.",
 "hush.soon":"El juego sigue en desarrollo. Aparecerá aquí en cuanto esté listo.",
 "footer.tag":"Juegos indies de Egipto, jugables en el navegador.",
 "meta.home":"Akrvex Games Studio — juegos de navegador de Adam",
@@ -940,11 +962,31 @@ I18N.es={
 };
 
 LOG=[
-{g:"hush",v:"v2",latest:1,t:{
- en:"Landscape mode with a rotate screen, camera rebuilt from scratch, four difficulties, bigger and better-designed maps, 12 to 14 hiding spots, a nine-page story across three locations, a new creature, a main menu, Arabic and English, and the site link in the settings. 139 KB instead of 696.",
- ar:"وضع بالعرض مع شاشة تدوير، والكاميرا اتبنت من الأول، وأربع صعوبات، وماب أكبر وأحسن تصميم، و12 لـ14 مكان اختباء، وقصة على 9 ورقات في تلات أماكن، ووحش جديد، وقائمة رئيسية، وعربي وإنجليزي، ولينك الموقع جوه الإعدادات. 139 كيلو بدل 696.",
- fr:"Mode paysage avec écran de rotation, caméra refaite, quatre difficultés, cartes plus grandes et mieux dessinées, 12 à 14 cachettes, une histoire en neuf pages sur trois lieux, une nouvelle créature, un menu principal, arabe et anglais, et le lien du site dans les réglages. 139 Ko au lieu de 696.",
- es:"Modo horizontal con pantalla de giro, cámara rehecha, cuatro dificultades, mapas más grandes y mejor diseñados, de 12 a 14 escondites, una historia de nueve páginas en tres lugares, una criatura nueva, menú principal, árabe e inglés y el enlace del sitio en los ajustes. 139 KB en vez de 696."}},
+{g:"hush",v:"v2.6",latest:1,t:{
+ en:"Every room in every map now has a name, in Arabic and English: the label at the top of the screen and the minimap both tell you where you are.",
+ ar:"كل أوضة في كل خريطة بقى ليها اسم، بالعربي والإنجليزي: اللافتة فوق الشاشة والميني ماب بيقولوك إنت فين.",
+ fr:"Chaque pièce de chaque carte a maintenant un nom, en arabe et en anglais : l'étiquette en haut de l'écran et la mini-carte te disent où tu es.",
+ es:"Cada sala de cada mapa tiene ya un nombre, en árabe y en inglés: la etiqueta de arriba y el minimapa te dicen dónde estás."}},
+{g:"hush",v:"v2.4",t:{
+ en:"Hitboxes fixed, the creature collides with walls instead of walking through them, and it was reshaped. Settings stay where you left them, a fullscreen button, the hospital rebuilt with real doors, a room label and a minimap on screen, and a proper state machine for the creature's AI.",
+ ar:"تصليح الـhitboxes، والوحش بقى بيخبط في الحيطة مش بيعدي منها، واتعاد تشكيله. الإعدادات بترجع زي ما سيبتها، وزرار شاشة كاملة، والمستشفى اتبنى من جديد بأبواب حقيقية، ولافتة أوضة وميني ماب على الشاشة، والوحش بقى ليه AI بـstate machine حقيقية.",
+ fr:"Hitbox corrigées, la créature percute les murs au lieu de les traverser, et elle a été remodelée. Les réglages restent où tu les as laissés, un bouton plein écran, l'hôpital refait avec de vraies portes, une étiquette de salle et une mini-carte à l'écran, et une vraie machine à états pour l'IA de la créature.",
+ es:"Hitboxes arregladas, la criatura choca con las paredes en vez de atravesarlas y se remodeló. Los ajustes vuelven donde los dejaste, botón de pantalla completa, el hospital rehecho con puertas reales, etiqueta de sala y minimapa en pantalla, y una máquina de estados de verdad para la IA de la criatura."}},
+{g:"hush",v:"v2.3",t:{
+ en:"A full test pass: the start flow fixed so the game actually begins, a horror title logo, and the factory and unlock bugs fixed.",
+ ar:"مراجعة تجريب كاملة: تصليح بداية اللعبة عشان تبدأ فعلاً، ولوجو رعب للعنوان، وتصليح بجات المصنع وفتح الأبواب.",
+ fr:"Une passe de test complète : le démarrage corrigé pour que le jeu commence vraiment, un logo d'horreur, et les bugs de l'usine et du déverrouillage corrigés.",
+ es:"Una pasada completa de pruebas: el arranque arreglado para que el juego empiece de verdad, un logo de terror, y los bugs de la fábrica y del desbloqueo corregidos."}},
+{g:"hush",v:"v2.1",t:{
+ en:"The creature rebuilt from scratch, with a close-up lunge that ends up in your face.",
+ ar:"الوحش اتبنى من الأول، بهجمة قريبة بتبقى في وشك.",
+ fr:"La créature refaite de zéro, avec une ruée en gros plan qui finit dans ton visage.",
+ es:"La criatura rehecha desde cero, con una embestida en primer plano que acaba en tu cara."}},
+{g:"hush",v:"v2",t:{
+ en:"Landscape mode with a rotate screen, camera rebuilt from scratch, four difficulties, bigger and better-designed maps, 12 to 14 hiding spots, a nine-page story across three locations, a new creature, jump scares, a main menu, Arabic and English, and the site link in the settings. 139 KB instead of 696.",
+ ar:"وضع بالعرض مع شاشة تدوير، والكاميرا اتبنت من الأول، وأربع صعوبات، وماب أكبر وأحسن تصميم، و12 لـ14 مكان اختباء، وقصة على 9 ورقات في تلات أماكن، ووحش جديد، وجامب سكيرز، وقائمة رئيسية، وعربي وإنجليزي، ولينك الموقع جوه الإعدادات. 139 كيلو بدل 696.",
+ fr:"Mode paysage avec écran de rotation, caméra refaite, quatre difficultés, cartes plus grandes et mieux dessinées, 12 à 14 cachettes, une histoire en neuf pages sur trois lieux, une nouvelle créature, des jump scares, un menu principal, arabe et anglais, et le lien du site dans les réglages. 139 Ko au lieu de 696.",
+ es:"Modo horizontal con pantalla de giro, cámara rehecha, cuatro dificultades, mapas más grandes y mejor diseñados, de 12 a 14 escondites, una historia de nueve páginas en tres lugares, una criatura nueva, sustos repentinos, menú principal, árabe e inglés y el enlace del sitio en los ajustes. 139 KB en vez de 696."}},
 {g:"outpost",v:"v10.5.1",latest:1,t:{
  en:"HUD fix: the ammo card and the weapon chips no longer overlap, on any screen size.",
  ar:"تصليح الـHUD: كارت الذخيرة وشرايط الأسلحة مش بيركبوا على بعض على أي حجم شاشة.",
@@ -1069,8 +1111,8 @@ LOG=[
 
 /* ===== Akrvex Games Studio ===== */
 /* أسماء ملفات الألعاب. لما ملف HUSH يجهز، حط اسمه هنا في سطر واحد وخلاص. */
-var GAME_FILES={outpost:"OutpostZero-v10.5.1.html",hush:""};
-var HUSH_VERSION="v2",OUTPOST_VERSION="v10.5.1";
+var GAME_FILES={outpost:"OutpostZero-v10.5.1.html",hush:"hush-v2.6.html"};
+var HUSH_VERSION="v2.6",OUTPOST_VERSION="v10.5.1";
 
 var $=function(s,c){return (c||document).querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
@@ -1092,6 +1134,7 @@ function applyLang(l){
   $$("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"))});
   $$("[data-i18n-ph]").forEach(function(el){el.setAttribute("placeholder",t(el.getAttribute("data-i18n-ph")))});
   $$("[data-i18n-aria]").forEach(function(el){el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria")))});
+  $$("[data-i18n-alt]").forEach(function(el){el.setAttribute("alt",t(el.getAttribute("data-i18n-alt")))});
   $$(".langs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-lang")===l)});
   document.title=t("meta.home");
   var md=$('meta[name="description"]');if(md)md.setAttribute("content",t("meta.desc"));
@@ -1116,8 +1159,10 @@ function renderLog(){
   if(all){
     all.innerHTML="";
     all.classList.remove("clip");
+    var seen={};
     LOG.forEach(function(e){
       if(filter!=="all"&&e.g!==filter)return;
+      if(filter==="all"){seen[e.g]=(seen[e.g]||0)+1;if(seen[e.g]>3)return}
       all.appendChild(logItem(e));
     });
     if(all.children.length>8){
@@ -1221,8 +1266,6 @@ wire("op-play2",function(){play(GAME_FILES.outpost)});
 if(GAME_FILES.hush){
   ["hush-dl","hush-dl2"].forEach(function(id){var el=document.getElementById(id);if(el){el.hidden=false;el.disabled=false;el.addEventListener("click",function(){download(GAME_FILES.hush)})}});
   ["hush-play","hush-play2"].forEach(function(id){var el=document.getElementById(id);if(el){el.disabled=false;el.addEventListener("click",function(){play(GAME_FILES.hush)})}});
-  var chip=document.getElementById("hush-chip");if(chip)chip.hidden=true;
-  var bar=document.getElementById("hush-soon");if(bar)bar.hidden=true;
 }
 
 /* feedback form -> mailto */
