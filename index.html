@@ -420,6 +420,7 @@ a:active,.btn:active,.tab:active,.nav a:active,.langs button:active{color:inheri
 .foot{margin:34px 0 10px}
 .vid{position:relative;max-width:720px;aspect-ratio:640/436;border-radius:16px;overflow:hidden;background:#0b0b0b;border:1px solid rgba(255,255,255,.14)}
 .vid img,.vid video{display:block;width:100%;height:100%;object-fit:cover}
+.vid.wide{aspect-ratio:720/332}
 .vidplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0;background:transparent;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .vidplay span{display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff;font-size:20px;line-height:1;padding-inline-start:3px}
 .vidplay:hover span,.vidplay:active span{background:rgba(255,255,255,.28)}
@@ -699,7 +700,7 @@ a:active,.btn:active,.tab:active,.nav a:active,.langs button:active{color:inheri
             <div class="foot rv">
         <div class="eyebrow" data-i18n="foot.eyebrow">من جوه اللعبة</div>
         <h2 class="gal-h" data-i18n="foot.title">فيديو قصير من اللعب</h2>
-        <div class="vid" data-src="assets/hush-v4-foot.webm">
+        <div class="vid wide" data-src="assets/hush-v4-foot.webm">
           <img src="assets/hush-v4-foot.webp" width="720" height="332" alt="HUSH v4.0 gameplay" loading="lazy">
           <button class="vidplay" type="button" data-i18n-aria="foot.play" aria-label="Play the clip"><span aria-hidden="true">▶</span></button>
         </div>
