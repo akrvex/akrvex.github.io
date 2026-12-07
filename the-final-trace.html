@@ -1817,6 +1817,35 @@ const GEN = (function () {
     const pick = a => a[Math.floor(r() * a.length)];
     const ri = (a, b) => a + Math.floor(r() * (b - a + 1));
     const D = makeDate(n), P = makePlace(n), t0 = D.t0, room = P.venue.room;
+    /* ---- ملامح الناس: كل شخص ووشه، والجنس جاي من اسمه ---- */
+    const SKIN_P = ['#e6cba6', '#dcbb98', '#d3b08c', '#c9a883', '#b98a63', '#a97e58', '#8d6446'];
+    const HAIR_D = ['#221c17', '#2a1d16', '#31241a', '#3a2a1c', '#4a3a28', '#5a4632'];
+    const HAIR_G = ['#d6d1c6', '#c2bdb2', '#a8a29a', '#8f8a80', '#b9b3a8'];
+    const CLOTH_P = ['#33302a', '#3a3f4a', '#4a3a2a', '#2f3a36', '#5a4a3a', '#4a4550', '#3c3a44', '#55483c', '#2e3a4a'];
+    const BG_P = ['#5a5348', '#4f5a55', '#5c4f4a', '#545246', '#4a5158', '#5b5548', '#565048'];
+    const SCARF_P = ['#7a4a4a', '#3f4f6a', '#5a5a3a', '#6a4a5a', '#4a5a4a', '#6a5440'];
+    function mkLook(gender, age) {
+      const fem = gender === 'f';
+      const greying = age >= 50 ? r() < 0.75 : r() < 0.12;
+      return {
+        gender: gender, age: age,
+        skin: pick(SKIN_P),
+        hair: greying ? pick(HAIR_G) : pick(HAIR_D),
+        cloth: pick(CLOTH_P), bg: pick(BG_P), scarf: pick(SCARF_P),
+        face: ri(0, 3), hairStyle: ri(0, 3), mouth: ri(0, 2),
+        glasses: r() < 0.32, glassStyle: ri(0, 1),
+        beard: !fem && r() < 0.5, moustache: !fem && r() < 0.45,
+        brow: ri(0, 2), eyeGap: ri(0, 2), noseW: ri(0, 2), lipW: ri(0, 2), eye: ri(0, 2)
+      };
+    }
+    const usedLooks = {};
+    function freshLook(gender, age) {
+      let L = mkLook(gender, age), k = lookKeyOf(L), guard = 0;
+      while (usedLooks[k] && guard++ < 60) { L = mkLook(gender, age); k = lookKeyOf(L); }
+      usedLooks[k] = 1;
+      return L;
+    }
+
 
     const culpritIdx = Math.floor(r() * 4);
     const famV = pick(FAM);
@@ -1872,8 +1901,9 @@ const GEN = (function () {
         else if (k === 'hospital') alibi = { label: 'زيارة مستشفى', place: pick(otherPlaces), from: t0 - 90, to: t0 + 70, kind: k, record: 'تذكرة دخول موقعة', corr: 'ممرض' };
         else alibi = { label: 'رحلة', place: 'قطار الإسكندرية', from: t0 - 200, to: t0 + 100, kind: k, record: 'تذكرة قطار مختومة', corr: 'كمسري' };
       }
+      const sAge = ri(24, 62);
       return {
-        i: i, id: SIDS[i], name: nm, age: ri(24, 62), job: pick(rd.jobs), rel: rd.rel,
+        i: i, id: SIDS[i], name: nm, age: sAge, gender: rd.gender, look: freshLook(rd.gender, sAge), job: pick(rd.jobs), rel: rd.rel,
         isC: isC, alibi: alibi, motive: pick(MOTIVES),
         shoe: shoes[i], coat: coats[i], height: heights[i],
         phone: '٠١٠' + N(ri(10000000, 99999999)),
@@ -1909,7 +1939,7 @@ const GEN = (function () {
         ? '«كنت في ' + s.alibi.place + ' اللي قصاد المكان من ' + clk(s.alibi.from) + ' لحد ' + clk(s.alibi.to) + '. الفاتورة معايا. ' + victim.name + ' كان صاحبي، وآخر مكالمة بينا كانت في شغل الأسبوع الجاي.»'
         : '«كنت في ' + s.alibi.place + ' من ' + clk(s.alibi.from) + ' لـ ' + clk(s.alibi.to) + '. ' + s.alibi.record + ' هيوريك بنفسك، و' + s.alibi.corr + ' كان معايا.»';
       items.push({
-        id: s.id, kind: 'suspect', tab: 'suspects', art: ARTS[s.i],
+        id: s.id, kind: 'suspect', tab: 'suspects', art: 'suspect', look: s.look, gender: s.gender,
         label: s.name, title: s.name, sub: N(s.age) + ' سنة · ' + s.rel,
         chip: 'ملف متهم',
         snip: s.isC
@@ -2006,7 +2036,7 @@ const GEN = (function () {
     });
 
     items.push({
-      id: 'doorman_statement', kind: 'doc', tab: 'docs', art: 'doorman',
+      id: 'doorman_statement', kind: 'doc', tab: 'docs', art: 'doorman', look: suspects[3].look, gender: suspects[3].gender,
       label: 'أقوال البواب', title: 'أقوال ' + suspects[3].name,
       sub: 'محضر استماع — ' + D.text.split('،')[0], chip: 'وثيقة',
       snip: 'شاف راجل بمعطف ' + C.coat + ' يدخل ' + clk(T.seenIn) + ' ويخرج ' + clk(T.seenOut) + ' شايل حاجة.',
@@ -2203,22 +2233,7 @@ const GEN = (function () {
         weapon: weapon.obj, cause: cause
       },
       look: suspects.map(s => ({ shoe: s.shoe, coat: s.coat, height: s.height })),
-      victimLook: {
-        gender: vg, age: victim.age, seed: n,
-        skin: ['#d3b08c', '#c9a883', '#e0c09c', '#b98a63', '#8d6446', '#e6cba6'][ri(0, 5)],
-        hair: victim.age > 52 ? ['#b9b3a8', '#8f8a80', '#d6d1c6', '#a8a29a'][ri(0, 3)]
-                              : ['#221c17', '#2a1d16', '#3a2a1c', '#4a3a28', '#5a4632'][ri(0, 4)],
-        cloth: ['#33302a', '#3a3f4a', '#4a3a2a', '#2f3a36', '#5a4a3a', '#4a4550', '#3c3a44'][ri(0, 6)],
-        scarf: ['#7a4a4a', '#3f4f6a', '#5a5a3a', '#6a4a5a', '#4a5a4a'][ri(0, 4)],
-        bg: ['#5a5348', '#4f5a55', '#5c4f4a', '#545246', '#4a5158', '#5b5548'][ri(0, 5)],
-        face: ri(0, 3),
-        hairStyle: ri(0, 3),
-        mouth: ri(0, 2),
-        glasses: r() < 0.34,
-        glassStyle: ri(0, 1),
-        beard: vg === 'm' && r() < 0.42,
-        moustache: vg === 'm' && r() < 0.3
-      },
+      victimLook: freshLook(vg, victim.age),
       weaponKind: weapon.kind,
       venueGroup: P.venue.group,
       theme: {
@@ -2298,163 +2313,256 @@ const GEN = (function () {
     if (typeof svgWrap === 'function') return svgWrap(inner, bg);
     return '<svg viewBox="0 0 200 150">' + inner + '</svg>';
   }
+  function lookKeyOf(L) {
+    return [L.gender, L.skin, L.hair, L.cloth, L.bg, L.face, L.hairStyle, L.mouth,
+      L.glasses ? 1 : 0, L.glassStyle, L.beard ? 1 : 0, L.moustache ? 1 : 0,
+      L.brow, L.eyeGap, L.noseW, L.lipW, L.eye].join('|');
+  }
+  let vpSeq = 0;
   function vpShade(h, a) {
     const n = parseInt(String(h).replace('#', ''), 16);
     const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
     const f = v => Math.max(0, Math.min(255, Math.round(a > 0 ? v + (255 - v) * a : v * (1 + a))));
     return '#' + ((1 << 24) + (f(r) << 16) + (f(g) << 8) + f(b)).toString(16).slice(1);
   }
-  /* غطاء الراس: قوس فوق البيضاوي + خط شعر منحني */
+  /* غطاء الراس: قوس فوق بيضاوي الوش + خط شعر منحني */
   function vpCap(rx, ry, cy, k) {
     return 'M' + (100 - rx) + ' ' + cy + ' A' + rx + ' ' + ry + ' 0 0 1 ' + (100 + rx) + ' ' + cy +
       ' Q100 ' + (cy - k * ry) + ' ' + (100 - rx) + ' ' + cy + ' Z';
   }
-  function victimPortrait(L) {
-    if (!L) L = { skin: '#cfae89', hair: '#2b2520', cloth: '#33302a', glasses: false, beard: false, age: 45, gender: 'm' };
+  /* شعر: قبة فوق الراس + خط شعر منحني ينزل عند الصدغين */
+  function vpCap2(rx, ry, cy, k, fem) {
+    const xl = 100 - rx, xr = 100 + rx;
+    const tY = cy - ry * (fem ? 0.14 : 0.26);
+    const pY = cy - k * ry;
+    const mx = 0.72 + k * 0.18;
+    return 'M' + xl + ' ' + tY +
+      ' C' + (100 - rx * 0.94) + ' ' + (cy - ry * 0.9) + ' ' + (100 - rx * 0.6) + ' ' + (cy - ry * 1.14) + ' 100 ' + (cy - ry * 1.14) +
+      ' C' + (100 + rx * 0.6) + ' ' + (cy - ry * 1.14) + ' ' + (100 + rx * 0.94) + ' ' + (cy - ry * 0.9) + ' ' + xr + ' ' + tY +
+      ' Q' + (100 + rx * 0.62) + ' ' + (cy - ry * mx) + ' 100 ' + pY +
+      ' Q' + (100 - rx * 0.62) + ' ' + (cy - ry * mx) + ' ' + xl + ' ' + tY + ' Z';
+  }
+  function personPortrait(L) {
+    if (!L) L = { gender: 'm', age: 45, skin: '#cfae89', hair: '#2b2520', cloth: '#33302a', bg: '#5a5348' };
     const fem = L.gender === 'f';
     const age = L.age || 45;
-    const old = age > 55, aged = age > 66;
+    const old = age >= 50, aged = age >= 62;
     const face = L.face | 0, hs = L.hairStyle | 0, mo = L.mouth | 0;
     const bg = L.bg || '#5a5348';
     const skin = L.skin || '#cfae89';
-    const skinD = vpShade(skin, -0.15), skinS = vpShade(skin, -0.34), skinL = vpShade(skin, 0.10);
-    const hairC = L.hair || '#2b2520', hairD = vpShade(hairC, -0.32);
-    const cloth = L.cloth || '#33302a', clothL = vpShade(cloth, 0.14);
+    const skinD = vpShade(skin, -0.16), skinS = vpShade(skin, -0.34), skinL = vpShade(skin, 0.13);
+    const hairC = L.hair || '#2b2520', hairD = vpShade(hairC, -0.34), hairL = vpShade(hairC, 0.28);
+    const cloth = L.cloth || '#33302a', clothL = vpShade(cloth, 0.16), clothD = vpShade(cloth, -0.3);
     const scarf = L.scarf || '#7a4a4a', scarfL = vpShade(scarf, 0.16);
+    const u = 'pp' + (++vpSeq);
 
-    const rx = [28, 30.5, 25.5, 29.5][face];
-    const ry = [34, 32.5, 37.5, 33.5][face];
-    const cy = 64;
+    const rx = [26, 28.5, 24.5, 27.5][face];
+    const ry = [31, 29.5, 34, 30.5][face];
+    const cy = 63;
+    const chin = cy + ry;
     const xl = 100 - rx, xr = 100 + rx;
-    const eyeY = cy - 1;
-    const edx = [11, 12.5, 9.8, 11.6][face];
-    const er = [2.5, 2.3, 2.7, 2.4][face];
-    const browY = eyeY - 9;
-    const mouthY = cy + 15;
+    const eyeY = cy - 2;
+    const edx = [10.5, 12, 9.5, 11][(L.eyeGap | 0)];
+    const iris = [2.7, 2.5, 2.9, 2.6][face];
+    const eyeC = ['#3d2c1c', '#4a5a3a', '#2f3a44'][(L.eye | 0)] || '#3d2c1c';
+    const browH = ([2.4, 3.1, 1.9][(L.brow | 0)] + (fem ? 0 : 0.9)) * (fem ? 0.7 : 1);
+    const browT = [0, -1.1, 1.1][(L.brow | 0)] * (fem ? 1 : 0.6);
+    const browY = eyeY - (fem ? 7.5 : 7.1);
+    const noseW = [0, 1.1, 2.1][(L.noseW | 0)] + (fem ? 0 : 0.7);
+    const lipW = ([6.6, 7.6, 5.8][(L.lipW | 0)]) * (fem ? 1 : 0.78);
+    const lipC = fem ? '#a85a4a' : '#8a5f4e', lipD = fem ? '#8a4438' : '#6b4438';
+    const eRx = fem ? 5.2 : 5.7, eRy = fem ? 4.2 : 3.5;
+    const mouthY = chin - ry * 0.34;
     const hijab = fem && hs === 3;
-    const jaw = cy + ry * 0.42;
 
-    let s = '<circle cx="100" cy="62" r="64" fill="#ffffff" opacity=".05"/>';
+    /* شكل الوش: مربّع الدقن للرجالة، مدوّر ومدبّب شوية للستات */
+    const yTop = cy - ry, yBot = cy + ry, jaw = rx * (fem ? 0.30 : 0.60);
+    const faceD = fem
+      ? 'M100 ' + yTop +
+        ' C' + (100 - rx * 0.74) + ' ' + yTop + ' ' + (100 - rx) + ' ' + (cy - ry * 0.44) + ' ' + (100 - rx) + ' ' + (cy + ry * 0.02) +
+        ' C' + (100 - rx) + ' ' + (cy + ry * 0.54) + ' ' + (100 - rx * 0.62) + ' ' + (cy + ry * 0.92) + ' ' + (100 - jaw) + ' ' + yBot +
+        ' C' + (100 - jaw * 0.45) + ' ' + (yBot + ry * 0.07) + ' ' + (100 + jaw * 0.45) + ' ' + (yBot + ry * 0.07) + ' ' + (100 + jaw) + ' ' + yBot +
+        ' C' + (100 + rx * 0.62) + ' ' + (cy + ry * 0.92) + ' ' + (100 + rx) + ' ' + (cy + ry * 0.54) + ' ' + (100 + rx) + ' ' + (cy + ry * 0.02) +
+        ' C' + (100 + rx) + ' ' + (cy - ry * 0.44) + ' ' + (100 + rx * 0.74) + ' ' + yTop + ' 100 ' + yTop + ' Z'
+      : 'M100 ' + yTop +
+        ' C' + (100 - rx * 0.80) + ' ' + yTop + ' ' + (100 - rx * 1.02) + ' ' + (cy - ry * 0.42) + ' ' + (100 - rx * 1.02) + ' ' + (cy + ry * 0.06) +
+        ' C' + (100 - rx * 1.02) + ' ' + (cy + ry * 0.58) + ' ' + (100 - rx * 0.92) + ' ' + (cy + ry * 0.92) + ' ' + (100 - jaw) + ' ' + yBot +
+        ' L' + (100 + jaw) + ' ' + yBot +
+        ' C' + (100 + rx * 0.92) + ' ' + (cy + ry * 0.92) + ' ' + (100 + rx * 1.02) + ' ' + (cy + ry * 0.58) + ' ' + (100 + rx * 1.02) + ' ' + (cy + ry * 0.06) +
+        ' C' + (100 + rx * 1.02) + ' ' + (cy - ry * 0.42) + ' ' + (100 + rx * 0.80) + ' ' + yTop + ' 100 ' + yTop + ' Z';
+
+    /* خلفية */
+    let s = '<defs>' +
+      '<linearGradient id="' + u + 'b" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="' + vpShade(bg, 0.16) + '"/><stop offset="1" stop-color="' + vpShade(bg, -0.34) + '"/></linearGradient>' +
+      '<radialGradient id="' + u + 'g" cx=".34" cy=".28" r=".92">' +
+      '<stop offset="0" stop-color="#ffffff" stop-opacity=".20"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>' +
+      '<stop offset="1" stop-color="#000000" stop-opacity=".26"/></radialGradient>' +
+      '<clipPath id="' + u + 'f"><path d="' + faceD + '"/></clipPath>' +
+      '</defs>' +
+      '<rect width="200" height="150" fill="url(#' + u + 'b)"/>' +
+      '<circle cx="100" cy="' + (cy + 6) + '" r="' + (ry + 34) + '" fill="#ffffff" opacity=".05"/>';
 
     /* ---- شعر خلف الراس / طرحة ---- */
     if (hijab) {
-      s += '<rect x="' + (xl - 11) + '" y="' + (cy - ry - 10) + '" width="' + (2 * rx + 22) + '" height="' + (ry * 2 + 120) + '" rx="' + (rx * 0.78) + '" fill="' + scarf + '"/>';
+      s += '<rect x="' + (xl - 10) + '" y="' + (cy - ry - 9) + '" width="' + (2 * rx + 20) + '" height="' + (ry * 2 + 120) + '" rx="' + (rx * 0.8) + '" fill="' + scarf + '"/>' +
+        '<path d="M' + (xl - 10) + ' ' + (cy - ry * 0.2) + ' q-2 ' + (ry * 1.5) + ' 4 ' + (ry * 2.2) + ' h' + (2 * rx + 12) + ' q6 -' + (ry * 0.7) + ' 4 -' + (ry * 2.2) + ' z" fill="' + scarf + '"/>';
     } else if (fem) {
-      const hh = hs === 0 ? ry * 2 + 40 : hs === 1 ? ry * 2 + 12 : ry * 1.9;
-      s += '<rect x="' + (xl - 4) + '" y="' + (cy - ry - 4) + '" width="' + (2 * rx + 8) + '" height="' + hh + '" rx="' + (rx * 0.6) + '" fill="' + hairC + '"/>';
-      if (hs === 2) s += '<circle cx="100" cy="' + (cy - ry - 9) + '" r="' + (rx * 0.46) + '" fill="' + hairC + '"/>' +
-        '<path d="M' + (100 - rx * 0.46) + ' ' + (cy - ry - 9) + ' q' + (rx * 0.46) + ' -6 ' + (rx * 0.92) + ' 0" stroke="' + hairD + '" stroke-width="1.6" fill="none" opacity=".5"/>';
+      const hh = hs === 0 ? ry * 1.7 + 44 : hs === 1 ? ry * 1.7 + 12 : ry * 1.6;
+      const wide = hs === 0 ? 6.5 : 3;
+      s += '<ellipse cx="100" cy="' + cy + '" rx="' + (rx + wide) + '" ry="' + (ry + 2.6) + '" fill="' + hairC + '"/>' +
+        '<rect x="' + (xl - wide) + '" y="' + (cy - ry * 0.3) + '" width="' + (2 * rx + wide * 2) + '" height="' + hh + '" rx="' + (rx * 0.9) + '" fill="' + hairC + '"/>';
+      if (hs === 2) s += '<circle cx="100" cy="' + (cy - ry - 10) + '" r="' + (rx * 0.44) + '" fill="' + hairC + '"/>' +
+        '<path d="M' + (100 - rx * 0.44) + ' ' + (cy - ry - 10) + ' q' + (rx * 0.44) + ' -7 ' + (rx * 0.88) + ' 0" stroke="' + hairD + '" stroke-width="1.5" fill="none" opacity=".55"/>';
+      s += '<rect x="' + (xl - 4) + '" y="' + (cy - ry - 4) + '" width="' + (2 * rx + 8) + '" height="' + (ry * 0.9) + '" rx="' + (rx * 0.62) + '" fill="' + hairL + '" opacity=".14"/>';
     } else {
-      const hh = hs === 3 ? ry * 1.8 : hs === 1 ? ry * 1.35 : ry * 1.55;
-      s += '<rect x="' + (xl - 3) + '" y="' + (cy - ry - 3) + '" width="' + (2 * rx + 6) + '" height="' + hh + '" rx="' + (rx * 0.52) + '" fill="' + hairC + '"/>';
+      const rim = hs === 1 ? 1.2 : hs === 3 ? 3 : 2.2;
+      s += '<ellipse cx="100" cy="' + cy + '" rx="' + (rx + rim) + '" ry="' + (ry + rim) + '" fill="' + hairC + '"/>';
     }
 
-    /* ---- الكتاف والهدوم ---- */
-    s += '<path d="M20 205 q8 -102 80 -104 q72 2 80 104 z" fill="' + cloth + '"/>' +
-      '<path d="M20 205 q8 -102 80 -104 l0 10 q-68 3 -72 94 z" fill="' + clothL + '" opacity=".5"/>';
+    /* ---- كتاف + هدوم ---- */
+    s += '<path d="M12 154 q10 -48 88 -50 q78 2 88 50 z" fill="' + cloth + '"/>' +
+      '<path d="M12 154 q10 -48 88 -50 l0 10 q-74 3 -80 40 z" fill="' + clothL + '" opacity=".4"/>' +
+      '<path d="M' + (100 - 15) + ' ' + (chin + 10) + ' q15 24 30 0 l-3 -9 q-12 -5 -24 0 z" fill="' + clothD + '"/>';
 
-    /* ---- خصل شعر قدام الكتاف (للشعر الطويل) ---- */
-    if (fem && !hijab && hs === 0) {
-      s += '<path d="M' + (xl - 3) + ' ' + (cy - ry * 0.5) + ' q-7 ' + (ry * 1.2) + ' -3 ' + (ry * 2.0) + ' l11 0 q-5 -' + (ry * 1.1) + ' 0 -' + (ry * 1.9) + ' z" fill="' + hairC + '"/>' +
-        '<path d="M' + (xr + 3) + ' ' + (cy - ry * 0.5) + ' q7 ' + (ry * 1.2) + ' 3 ' + (ry * 2.0) + ' l-11 0 q5 -' + (ry * 1.1) + ' 0 -' + (ry * 1.9) + ' z" fill="' + hairC + '"/>';
-    }
-
-    /* ---- الرقبة ---- */
-    s += '<path d="M' + (100 - rx * 0.46) + ' ' + (cy + ry - 8) + ' h' + (rx * 0.92) + ' v' + (ry * 0.42) + ' q-' + (rx * 0.46) + ' 8 -' + (rx * 0.92) + ' 0 z" fill="' + skinD + '"/>';
-
-    /* ---- القبة (ياقة) ---- */
-    s += '<path d="M' + (100 - rx * 0.8) + ' ' + (cy + ry + 6) + ' q' + (rx * 0.8) + ' ' + (ry * 0.62) + ' ' + (rx * 1.6) + ' 0 q-' + (rx * 0.34) + ' 10 -' + (rx * 0.8) + ' 10 t-' + (rx * 0.8) + ' -10 z" fill="' + clothL + '"/>';
-
-    /* ---- الوش ---- */
-    s += '<ellipse cx="100" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + skin + '"/>';
-    s += '<ellipse cx="' + (100 - rx * 0.62) + '" cy="' + (cy + ry * 0.34) + '" rx="' + (rx * 0.3) + '" ry="' + (ry * 0.3) + '" fill="' + skinL + '" opacity=".35"/>';
-    s += '<ellipse cx="100" cy="' + jaw + '" rx="' + (rx * 0.66) + '" ry="' + (ry * 0.34) + '" fill="' + skinD + '" opacity=".16"/>';
+    /* ---- رقبة ---- */
+    s += '<path d="M' + (100 - 11) + ' ' + (chin - 12) + ' h22 v' + (ry * 0.75) + ' q-11 7 -22 0 z" fill="' + skinD + '"/>' +
+      '<ellipse cx="100" cy="' + (chin - 4) + '" rx="13" ry="7" fill="' + skinS + '" opacity=".4"/>';
 
     /* ---- ودان ---- */
     if (!hijab) {
-      s += '<ellipse cx="' + (xl + 1) + '" cy="' + (cy + 4) + '" rx="3.4" ry="5.2" fill="' + skinD + '"/>' +
-        '<ellipse cx="' + (xr - 1) + '" cy="' + (cy + 4) + '" rx="3.4" ry="5.2" fill="' + skinD + '"/>';
+      s += '<ellipse cx="' + (xl + 1.5) + '" cy="' + (cy + 3) + '" rx="3.6" ry="5.4" fill="' + skinD + '"/>' +
+        '<ellipse cx="' + (xr - 1.5) + '" cy="' + (cy + 3) + '" rx="3.6" ry="5.4" fill="' + skinD + '"/>' +
+        '<ellipse cx="' + (xl + 1.8) + '" cy="' + (cy + 3) + '" rx="1.6" ry="2.8" fill="' + skinS + '" opacity=".55"/>' +
+        '<ellipse cx="' + (xr - 1.8) + '" cy="' + (cy + 3) + '" rx="1.6" ry="2.8" fill="' + skinS + '" opacity=".55"/>';
     }
 
-    /* ---- خط الشعر / الطرحة ---- */
-    if (hijab) {
-      s += '<path d="' + vpCap(rx, ry, cy, 1.0) + '" fill="' + scarfL + '"/>';
-    } else if (fem) {
-      s += '<path d="' + vpCap(rx, ry, cy, hs === 1 ? 0.78 : 0.56) + '" fill="' + hairC + '"/>';
-      if (hs === 0) s += '<path d="M100 ' + (cy - ry + 4) + ' q-' + (rx * 0.2) + ' ' + (ry * 0.5) + ' -' + (rx * 0.14) + ' ' + (ry * 0.74) + ' q' + (rx * 0.14) + ' -' + (ry * 0.3) + ' ' + (rx * 0.14) + ' -' + (ry * 0.74) + ' z" fill="' + hairD + '" opacity=".5"/>';
-    } else if (hs === 1) {
-      s += '<path d="' + vpCap(rx, ry, cy, 0.30) + '" fill="' + skinL + '" opacity=".55"/>' +
-        '<path d="M' + (xl + 2) + ' ' + (cy - ry * 0.30) + ' q4 -' + (ry * 0.34) + ' ' + (rx * 0.5) + ' -' + (ry * 0.44) + ' q-' + (rx * 0.34) + ' ' + (ry * 0.12) + ' -' + (rx * 0.5) + ' ' + (ry * 0.44) + ' z" fill="' + hairC + '"/>' +
-        '<path d="M' + (xr - 2) + ' ' + (cy - ry * 0.30) + ' q-4 -' + (ry * 0.34) + ' -' + (rx * 0.5) + ' -' + (ry * 0.44) + ' q' + (rx * 0.34) + ' ' + (ry * 0.12) + ' ' + (rx * 0.5) + ' ' + (ry * 0.44) + ' z" fill="' + hairC + '"/>';
-    } else {
-      s += '<path d="' + vpCap(rx, ry, cy, hs === 2 ? 0.44 : 0.62) + '" fill="' + hairC + '"/>';
-      if (hs === 2) s += '<path d="M' + (xl + 5) + ' ' + (cy - ry * 0.52) + ' q' + (rx * 0.7) + ' -' + (ry * 0.4) + ' ' + (rx * 1.5) + ' -' + (ry * 0.2) + '" stroke="' + hairD + '" stroke-width="2" fill="none" opacity=".6"/>';
-    }
+    /* ---- الوش ---- */
+    s += '<g clip-path="url(#' + u + 'f)">' +
+      '<path d="' + faceD + '" fill="' + skin + '"/>' +
+      '<ellipse cx="' + (100 + rx * 0.62) + '" cy="' + (cy + 2) + '" rx="' + (rx * 0.8) + '" ry="' + (ry * 0.98) + '" fill="' + skinD + '" opacity=".3"/>' +
+      '<ellipse cx="' + (100 - rx * 0.34) + '" cy="' + (cy - ry * 0.42) + '" rx="' + (rx * 0.6) + '" ry="' + (ry * 0.44) + '" fill="' + skinL + '" opacity=".5"/>' +
+      '<rect width="200" height="150" fill="url(#' + u + 'g)"/>' +
+      '<ellipse cx="' + (100 - edx - 4) + '" cy="' + (cy + 6) + '" rx="6.2" ry="4" fill="#c9736a" opacity=".12"/>' +
+      '<ellipse cx="' + (100 + edx + 4) + '" cy="' + (cy + 6) + '" rx="6.2" ry="4" fill="#c9736a" opacity=".12"/>' +
+      '<path d="M' + (100 - rx * 0.82) + ' ' + (cy + ry * 0.5) + ' q' + (rx * 0.82) + ' ' + (ry * 0.46) + ' ' + (rx * 1.64) + ' 0" stroke="' + skinS + '" stroke-width="1.3" fill="none" opacity=".22"/>' +
+      (fem ? '' :
+        '<path d="M' + (100 - rx * 0.94) + ' ' + (cy + ry * 0.18) + ' q' + (rx * 0.16) + ' ' + (ry * 0.62) + ' ' + (rx * 0.42) + ' ' + (ry * 0.82) + '" stroke="' + skinS + '" stroke-width="1.8" fill="none" opacity=".17"/>' +
+        '<path d="M' + (100 + rx * 0.94) + ' ' + (cy + ry * 0.18) + ' q-' + (rx * 0.16) + ' ' + (ry * 0.62) + ' -' + (rx * 0.42) + ' ' + (ry * 0.82) + '" stroke="' + skinS + '" stroke-width="1.8" fill="none" opacity=".17"/>' +
+        '<ellipse cx="100" cy="' + (cy + ry * 0.86) + '" rx="' + (rx * 0.42) + '" ry="' + (ry * 0.13) + '" fill="' + skinS + '" opacity=".18"/>');
 
-    /* ---- حواجب ---- */
-    const tilt = [0, -0.7, 1.1, 0.4][face];
-    s += '<path d="M' + (100 - edx - 6) + ' ' + (browY + 1.2 + tilt) + ' q6 -' + (3 + tilt) + ' 12 0" stroke="' + hairD + '" stroke-width="2.3" stroke-linecap="round" fill="none"/>' +
-      '<path d="M' + (100 + edx - 6) + ' ' + (browY + 1.2 + tilt) + ' q6 -' + (3 + tilt) + ' 12 0" stroke="' + hairD + '" stroke-width="2.3" stroke-linecap="round" fill="none"/>';
+    /* حواجب */
+    s += '<path d="M' + (100 - edx - 6.8) + ' ' + (browY + browT) + ' q6.8 -' + browH + ' 13.6 0" stroke="' + hairD + '" stroke-width="' + (fem ? 1.7 : 3.3) + '" stroke-linecap="round" fill="none"/>' +
+      '<path d="M' + (100 + edx - 6.8) + ' ' + (browY + browT) + ' q6.8 -' + browH + ' 13.6 0" stroke="' + hairD + '" stroke-width="' + (fem ? 1.8 : 3.4) + '" stroke-linecap="round" fill="none"/>';
 
-    /* ---- عينين ---- */
-    s += '<ellipse cx="' + (100 - edx) + '" cy="' + eyeY + '" rx="4.7" ry="3.3" fill="#f7f2e7"/>' +
-      '<ellipse cx="' + (100 + edx) + '" cy="' + eyeY + '" rx="4.7" ry="3.3" fill="#f7f2e7"/>' +
-      '<circle cx="' + (100 - edx) + '" cy="' + eyeY + '" r="' + er + '" fill="#2a2016"/>' +
-      '<circle cx="' + (100 + edx) + '" cy="' + eyeY + '" r="' + er + '" fill="#2a2016"/>' +
-      '<circle cx="' + (100 - edx + 0.9) + '" cy="' + (eyeY - 1) + '" r="0.9" fill="#fff" opacity=".85"/>' +
-      '<circle cx="' + (100 + edx + 0.9) + '" cy="' + (eyeY - 1) + '" r="0.9" fill="#fff" opacity=".85"/>' +
-      '<path d="M' + (100 - edx - 5) + ' ' + (eyeY - 3.4) + ' q5 -2 10 0" stroke="' + skinS + '" stroke-width="1.3" fill="none" opacity=".75"/>' +
-      '<path d="M' + (100 + edx - 5) + ' ' + (eyeY - 3.4) + ' q5 -2 10 0" stroke="' + skinS + '" stroke-width="1.3" fill="none" opacity=".75"/>';
+    /* عينين */
+    [-1, 1].forEach(sg => {
+      const x = 100 + sg * edx;
+      s += '<ellipse cx="' + x + '" cy="' + (eyeY - 0.5) + '" rx="' + (eRx + 0.9) + '" ry="' + (eRy + 0.7) + '" fill="' + skinD + '" opacity=".3"/>' +
+        '<path d="M' + (x - eRx) + ' ' + eyeY + ' q' + eRx + ' -' + (eRy + 0.2) + ' ' + (eRx * 2) + ' 0 q-' + eRx + ' ' + eRy + ' -' + (eRx * 2) + ' 0 z" fill="#f1e8d6"/>' +
+        '<circle cx="' + x + '" cy="' + eyeY + '" r="' + iris + '" fill="' + eyeC + '"/>' +
+        '<circle cx="' + x + '" cy="' + eyeY + '" r="' + (iris * 0.48) + '" fill="#160f08"/>' +
+        '<circle cx="' + (x + 0.8) + '" cy="' + (eyeY - 0.9) + '" r=".85" fill="#ffffff" opacity=".9"/>' +
+        '<path d="M' + (x - eRx - 0.3) + ' ' + (eyeY - 0.5) + ' q' + (eRx + 0.3) + ' -' + (eRy + 0.4) + ' ' + (eRx * 2 + 0.6) + ' 0" stroke="' + skinS + '" stroke-width="' + (fem ? 1.25 : 1.8) + '" fill="none" opacity="' + (fem ? '.85' : '.95') + '"/>' +
+        (fem ? '' : '<path d="M' + (x - eRx * 0.92) + ' ' + (eyeY - 3.6) + ' q' + (eRx * 0.92) + ' -1.5 ' + (eRx * 1.84) + ' 0" stroke="' + skinD + '" stroke-width="1.05" fill="none" opacity=".32"/>');
+      if (fem) s += '<path d="M' + (x - 5.6) + ' ' + (eyeY - 1.6) + ' q-1.4 -1.6 -2.6 -1.6" stroke="' + hairD + '" stroke-width="1.1" fill="none" opacity=".75"/>';
+    });
 
-    /* ---- مناخير ---- */
-    s += '<path d="M100 ' + (eyeY + 3) + ' v' + (ry * 0.22) + ' q-2.6 2.8 -5.6 2" stroke="' + skinD + '" stroke-width="1.7" fill="none" stroke-linecap="round"/>';
+    /* مناخير */
+    s += '<path d="M100 ' + (eyeY + 5) + ' v' + (ry * 0.18) + ' q-2.6 3 -' + (5 + noseW) + ' 2.2" stroke="' + skinD + '" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="' + (100 - 4.4 - noseW) + '" cy="' + (eyeY + 5 + ry * 0.18 + 1.6) + '" r=".95" fill="' + skinS + '" opacity=".7"/>' +
+      '<circle cx="' + (100 + 4.4 + noseW) + '" cy="' + (eyeY + 5 + ry * 0.18 + 1.6) + '" r=".95" fill="' + skinS + '" opacity=".7"/>';
 
-    /* ---- دقن / شنب ---- */
+    /* دقن / شنب */
     if (L.beard) {
-      s += '<ellipse cx="100" cy="' + (cy + ry * 0.56) + '" rx="' + (rx * 0.78) + '" ry="' + (ry * 0.42) + '" fill="' + hairC + '" opacity=".93"/>';
+      s += '<ellipse cx="100" cy="' + (cy + ry * 0.76) + '" rx="' + (rx * 0.52) + '" ry="' + (ry * 0.22) + '" fill="' + hairC + '" opacity=".95"/>' +
+        '<path d="M' + (100 - rx * 0.62) + ' ' + (cy + ry * 0.42) + ' q' + (rx * 0.1) + ' ' + (ry * 0.34) + ' ' + (rx * 0.2) + ' ' + (ry * 0.42) + '" stroke="' + hairC + '" stroke-width="2.6" fill="none" opacity=".85"/>' +
+        '<path d="M' + (100 + rx * 0.62) + ' ' + (cy + ry * 0.42) + ' q-' + (rx * 0.1) + ' ' + (ry * 0.34) + ' -' + (rx * 0.2) + ' ' + (ry * 0.42) + '" stroke="' + hairC + '" stroke-width="2.6" fill="none" opacity=".85"/>';
     }
     if (L.moustache) {
-      s += '<path d="M' + (100 - 9.5) + ' ' + (mouthY - 3.5) + ' q9.5 -4 19 0 q-4.5 5 -9.5 5 t-9.5 -5 z" fill="' + hairD + '"/>';
+      s += '<path d="M' + (100 - 7.5) + ' ' + (mouthY - 3.6) + ' q7.5 -3.2 15 0 q-3.6 3.6 -7.5 3.6 t-7.5 -3.6 z" fill="' + hairD + '"/>';
     }
 
-    /* ---- بق ---- */
-    if (mo === 0) s += '<path d="M' + (100 - 7.5) + ' ' + (mouthY - 1) + ' q7.5 6 15 0" stroke="#8c4b3e" stroke-width="2.3" fill="none" stroke-linecap="round"/>';
-    else if (mo === 1) s += '<path d="M' + (100 - 7) + ' ' + mouthY + ' h14" stroke="#8c4b3e" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
-    else s += '<path d="M' + (100 - 7.5) + ' ' + (mouthY + 2.5) + ' q7.5 -5.5 15 0" stroke="#8c4b3e" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+    /* بق */
+    const my = mouthY;
+    if (mo === 0) {
+      s += '<path d="M' + (100 - lipW) + ' ' + (my - 0.5) + ' q' + lipW + ' -3 ' + (lipW * 2) + ' 0 q-' + lipW + ' 5 -' + (lipW * 2) + ' 0 z" fill="' + lipC + '"/>' +
+        '<path d="M' + (100 - lipW) + ' ' + (my - 0.5) + ' q' + lipW + ' 4.6 ' + (lipW * 2) + ' 0" stroke="' + lipD + '" stroke-width="1.2" fill="none"/>';
+    } else if (mo === 1) {
+      s += '<path d="M' + (100 - lipW) + ' ' + my + ' q' + lipW + ' -2.6 ' + (lipW * 2) + ' 0 q-' + lipW + ' 3 -' + (lipW * 2) + ' 0 z" fill="' + lipC + '"/>' +
+        '<path d="M' + (100 - lipW) + ' ' + my + ' h' + (lipW * 2) + '" stroke="' + lipD + '" stroke-width="1.2"/>';
+    } else {
+      s += '<path d="M' + (100 - lipW) + ' ' + (my + 2) + ' q' + lipW + ' -4.4 ' + (lipW * 2) + ' 0 q-' + lipW + ' 3.6 -' + (lipW * 2) + ' 0 z" fill="' + lipC + '"/>' +
+        '<path d="M' + (100 - lipW) + ' ' + (my + 2) + ' q' + lipW + ' 3.2 ' + (lipW * 2) + ' 0" stroke="' + lipD + '" stroke-width="1.2" fill="none"/>';
+    }
 
-    /* ---- تجاعيد ---- */
+    /* تجاعيد */
     if (old) {
-      s += '<path d="M' + (100 - 6) + ' ' + (jaw + 4) + ' q6 3 12 0" stroke="' + skinS + '" stroke-width="1.2" fill="none" opacity=".5"/>';
-      s += '<path d="M' + (100 - 9) + ' ' + (eyeY + 8) + ' q-3 5 -1 9" stroke="' + skinS + '" stroke-width="1.2" fill="none" opacity=".45"/>' +
-        '<path d="M' + (100 + 9) + ' ' + (eyeY + 8) + ' q3 5 1 9" stroke="' + skinS + '" stroke-width="1.2" fill="none" opacity=".45"/>';
+      s += '<path d="M' + (100 - 8) + ' ' + (eyeY + 9) + ' q-3.4 5 -1.4 9" stroke="' + skinS + '" stroke-width="1.1" fill="none" opacity=".45"/>' +
+        '<path d="M' + (100 + 8) + ' ' + (eyeY + 9) + ' q3.4 5 1.4 9" stroke="' + skinS + '" stroke-width="1.1" fill="none" opacity=".45"/>' +
+        '<path d="M' + (100 - 6) + ' ' + (chin - 2) + ' q6 3 12 0" stroke="' + skinS + '" stroke-width="1.1" fill="none" opacity=".45"/>';
     }
     if (aged) {
-      s += '<path d="M' + (100 - rx * 0.55) + ' ' + (cy - ry * 0.72) + ' q' + (rx * 0.55) + ' -4 ' + (rx * 1.1) + ' 0" stroke="' + skinS + '" stroke-width="1.1" fill="none" opacity=".4"/>' +
-        '<path d="M' + (100 - rx * 0.5) + ' ' + (cy - ry * 0.55) + ' q' + (rx * 0.5) + ' -3 ' + (rx * 1.0) + ' 0" stroke="' + skinS + '" stroke-width="1.1" fill="none" opacity=".35"/>';
+      s += '<path d="M' + (100 - rx * 0.5) + ' ' + (cy - ry * 0.68) + ' q' + (rx * 0.5) + ' -4 ' + (rx * 1.0) + ' 0" stroke="' + skinS + '" stroke-width="1.1" fill="none" opacity=".38"/>' +
+        '<path d="M' + (100 - rx * 0.44) + ' ' + (cy - ry * 0.52) + ' q' + (rx * 0.44) + ' -3 ' + (rx * 0.88) + ' 0" stroke="' + skinS + '" stroke-width="1.1" fill="none" opacity=".32"/>' +
+        '<path d="M' + (100 - edx - 5) + ' ' + (eyeY + 4.6) + ' q5 2.4 10 0" stroke="' + skinS + '" stroke-width="1" fill="none" opacity=".4"/>' +
+        '<path d="M' + (100 + edx - 5) + ' ' + (eyeY + 4.6) + ' q5 2.4 10 0" stroke="' + skinS + '" stroke-width="1" fill="none" opacity=".4"/>';
+    }
+    s += '</g>';
+
+    /* ---- خط الشعر / الطرحة ---- */
+    const hairK = fem ? [0.60, 0.70, 0.66, 0.68][hs] : [0.78, 0.94, 0.70, 0.74][hs];
+    const capD = vpCap2(rx, ry, cy, hairK, fem);
+    const tY = cy - ry * (fem ? 0.14 : 0.26);
+    const hairLine = 'M' + (100 - rx) + ' ' + tY + ' Q100 ' + (cy - hairK * ry) + ' ' + (100 + rx) + ' ' + tY;
+    const sheen = 'M' + (100 - rx * 0.52) + ' ' + (cy - ry * 0.88) + ' Q100 ' + (cy - ry * 1.0) + ' ' + (100 + rx * 0.52) + ' ' + (cy - ry * 0.88);
+    if (hijab) {
+      s += '<path d="' + vpCap2(rx, ry, cy, 0.96, fem) + '" fill="' + scarfL + '"/>' +
+        '<path d="M' + (100 - rx) + ' ' + (cy - ry * 0.3) + ' q' + rx + ' -' + (ry * 0.62) + ' ' + (2 * rx) + ' 0" stroke="' + vpShade(scarf, -0.25) + '" stroke-width="1.4" fill="none" opacity=".5"/>';
+    } else if (fem) {
+      s += '<path d="' + capD + '" fill="' + hairC + '"/>' +
+        '<path d="' + hairLine + '" stroke="' + hairD + '" stroke-width="1.5" fill="none" opacity=".5"/>' +
+        '<path d="' + sheen + '" stroke="' + hairL + '" stroke-width="3" fill="none" opacity=".26"/>';
+      if (hs === 0) {
+        s += '<path d="M' + (xl - 3) + ' ' + (cy - ry * 0.45) + ' q-7 ' + (ry * 1.2) + ' -3 ' + (ry * 2.0) + ' l11 0 q-5 -' + (ry * 1.1) + ' 0 -' + (ry * 1.9) + ' z" fill="' + hairC + '"/>' +
+          '<path d="M' + (xr + 3) + ' ' + (cy - ry * 0.45) + ' q7 ' + (ry * 1.2) + ' 3 ' + (ry * 2.0) + ' l-11 0 q5 -' + (ry * 1.1) + ' 0 -' + (ry * 1.9) + ' z" fill="' + hairC + '"/>';
+      }
+    } else if (hs === 1) {
+      /* خط شعر مرتجع: قوس عالي + صدغين */
+      s += '<path d="' + capD + '" fill="' + hairC + '"/>' +
+        '<path d="M' + (xl + 1) + ' ' + (cy - ry * 0.3) + ' q4 -' + (ry * 0.32) + ' ' + (rx * 0.52) + ' -' + (ry * 0.44) + ' q-' + (rx * 0.36) + ' ' + (ry * 0.14) + ' -' + (rx * 0.52) + ' ' + (ry * 0.44) + ' z" fill="' + hairC + '"/>' +
+        '<path d="M' + (xr - 1) + ' ' + (cy - ry * 0.3) + ' q-4 -' + (ry * 0.32) + ' -' + (rx * 0.52) + ' -' + (ry * 0.44) + ' q' + (rx * 0.36) + ' ' + (ry * 0.14) + ' ' + (rx * 0.52) + ' ' + (ry * 0.44) + ' z" fill="' + hairC + '"/>';
+    } else {
+      s += '<path d="' + capD + '" fill="' + hairC + '"/>' +
+        '<path d="' + hairLine + '" stroke="' + hairD + '" stroke-width="1.6" fill="none" opacity=".55"/>' +
+        '<path d="' + sheen + '" stroke="' + hairL + '" stroke-width="2.6" fill="none" opacity=".2"/>';
+      if (hs === 2) s += '<path d="M' + (100 - rx * 0.3) + ' ' + (cy - hairK * ry) + ' q' + (rx * 0.9) + ' ' + (ry * 0.1) + ' ' + (rx * 1.24) + ' ' + (ry * 0.34) + '" stroke="' + hairD + '" stroke-width="2.4" fill="none" opacity=".6"/>';
+      if (hs === 3) s += '<path d="M' + (100 - rx * 0.9) + ' ' + (cy - ry * 0.52) + ' q' + (rx * 0.5) + ' -' + (ry * 0.1) + ' ' + (rx * 0.86) + ' ' + (ry * 0.16) + '" stroke="' + hairL + '" stroke-width="2.6" fill="none" opacity=".24"/>';
     }
 
     /* ---- نضارة ---- */
     if (L.glasses) {
       const st = '#2f2620';
       if (L.glassStyle) {
-        s += '<rect x="' + (100 - edx - 7.5) + '" y="' + (eyeY - 5.5) + '" width="15" height="11" rx="2" fill="none" stroke="' + st + '" stroke-width="1.6"/>' +
-          '<rect x="' + (100 + edx - 7.5) + '" y="' + (eyeY - 5.5) + '" width="15" height="11" rx="2" fill="none" stroke="' + st + '" stroke-width="1.6"/>';
+        s += '<rect x="' + (100 - edx - 7.6) + '" y="' + (eyeY - 5.6) + '" width="15.2" height="11.2" rx="2" fill="#dfe8ea" opacity=".18" stroke="' + st + '" stroke-width="1.6"/>' +
+          '<rect x="' + (100 + edx - 7.6) + '" y="' + (eyeY - 5.6) + '" width="15.2" height="11.2" rx="2" fill="#dfe8ea" opacity=".18" stroke="' + st + '" stroke-width="1.6"/>';
       } else {
-        s += '<circle cx="' + (100 - edx) + '" cy="' + eyeY + '" r="7.2" fill="none" stroke="' + st + '" stroke-width="1.6"/>' +
-          '<circle cx="' + (100 + edx) + '" cy="' + eyeY + '" r="7.2" fill="none" stroke="' + st + '" stroke-width="1.6"/>';
+        s += '<circle cx="' + (100 - edx) + '" cy="' + eyeY + '" r="7.4" fill="#dfe8ea" opacity=".18" stroke="' + st + '" stroke-width="1.6"/>' +
+          '<circle cx="' + (100 + edx) + '" cy="' + eyeY + '" r="7.4" fill="#dfe8ea" opacity=".18" stroke="' + st + '" stroke-width="1.6"/>';
       }
-      s += '<path d="M' + (100 - edx + 7) + ' ' + eyeY + ' h' + (2 * edx - 14) + '" stroke="' + st + '" stroke-width="1.5"/>' +
-        '<path d="M' + (100 - edx - 7.2) + ' ' + (eyeY - 1) + ' h-4" stroke="' + st + '" stroke-width="1.5"/>' +
-        '<path d="M' + (100 + edx + 7.2) + ' ' + (eyeY - 1) + ' h4" stroke="' + st + '" stroke-width="1.5"/>';
+      s += '<path d="M' + (100 - edx + 7.2) + ' ' + eyeY + ' h' + (2 * edx - 14.4) + '" stroke="' + st + '" stroke-width="1.5"/>' +
+        '<path d="M' + (100 - edx - 7.4) + ' ' + (eyeY - 1) + ' h-4" stroke="' + st + '" stroke-width="1.5"/>' +
+        '<path d="M' + (100 + edx + 7.4) + ' ' + (eyeY - 1) + ' h4" stroke="' + st + '" stroke-width="1.5"/>';
     }
 
-    /* ---- حلق (للستات) ---- */
-    if (fem && !hijab && face !== 2) {
-      s += '<circle cx="' + (xl + 1) + '" cy="' + (cy + 9.5) + '" r="1.6" fill="#c9a962"/>' +
-        '<circle cx="' + (xr - 1) + '" cy="' + (cy + 9.5) + '" r="1.6" fill="#c9a962"/>';
+    /* ---- حلق ---- */
+    if (fem && !hijab) {
+      s += '<circle cx="' + (xl + 1.6) + '" cy="' + (cy + 9.5) + '" r="1.7" fill="#d8b96a"/>' +
+        '<circle cx="' + (xr - 1.6) + '" cy="' + (cy + 9.5) + '" r="1.7" fill="#d8b96a"/>';
     }
-    return wrapSvg('<g transform="translate(100 96) scale(0.78) translate(-100 -96)">' + s + '</g>', bg);
+    return wrapSvg(s, bg);
   }
+  const victimPortrait = personPortrait;
 
   function weaponArt(kind) {
     if (kind === 'sharp') return wrapSvg(
@@ -2553,7 +2661,18 @@ const GEN = (function () {
     };
   }
 
-  return { case: build, verify: verify, stats: stats, makeDate: makeDate, makePlace: makePlace, portrait: portrait, victimPortrait: victimPortrait, weaponArt: weaponArt, roomArt: roomArt, N: N, clk: clk };
+  function genderOf(name) {
+    const w = String(name).trim().split(/\s+/);
+    const two = w.slice(0, 2).join(' '), one = w[0];
+    if (FEMALE.indexOf(two) >= 0) return 'f';
+    if (MALE.indexOf(two) >= 0) return 'm';
+    if (FEMALE.indexOf(one) >= 0) return 'f';
+    if (MALE.indexOf(one) >= 0) return 'm';
+    return '?';
+  }
+  return { case: build, verify: verify, stats: stats, makeDate: makeDate, makePlace: makePlace, portrait: portrait,
+    victimPortrait: personPortrait, personPortrait: personPortrait, weaponArt: weaponArt, roomArt: roomArt,
+    genderOf: genderOf, lookKeyOf: lookKeyOf, N: N, clk: clk };
 })();
 
 </script>
@@ -4067,7 +4186,7 @@ const DESK_HEIGHT = { desk: 780, suspects: 660, docs: 820, scene: 720, files: 52
 
 /* ---------- card builders ---------- */
 function paperCard(item, opts) {
-  const art = ART[item.art] ? ART[item.art]() : '';
+  const art = item.look ? GEN.personPortrait(item.look) : (ART[item.art] ? ART[item.art]() : '');
   const wide = opts && opts.wide;
   return `<div class="paper">
     <div class="p-photo" style="${wide ? 'height:96px' : ''}">${art}</div>
@@ -4265,7 +4384,7 @@ function openItem(id) {
   const it = byId(id); if (!it) return;
   sheetItem = id;
   if (!state.read.includes(id)) { state.read.push(id); save(); renderTabs(); }
-  const art = ART[it.art] ? ART[it.art]() : '';
+  const art = it.look ? GEN.personPortrait(it.look) : (ART[it.art] ? ART[it.art]() : '');
   $('#sheetBody').innerHTML = `
     <div class="sheet-grip"><i></i></div>
     <div class="sheet-scroll">
@@ -4317,7 +4436,7 @@ function renderBoard() {
           style="--rot:${((i % 5) - 2) * 1.1}deg;transform:rotate(${((i % 5) - 2) * 1.1}deg)">
           <span class="head"></span>
           <div class="card">
-            <div class="ph">${ART[it.art] ? ART[it.art]() : ''}</div>
+            <div class="ph">${it.look ? GEN.personPortrait(it.look) : (ART[it.art] ? ART[it.art]() : '')}</div>
             <div class="lbl">${it.label}</div>
           </div>
         </div>`;
