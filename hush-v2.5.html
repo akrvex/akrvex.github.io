@@ -1279,6 +1279,7 @@ function Grid(w,h){
   this.solid=new Uint8Array(w*h);
   this.room=new Int16Array(w*h); this.room.fill(-1);
   this.hgt=new Float32Array(w*h);
+  this.propMask=new Uint8Array(w*h);
   this.rooms=[]; this.lamps=[]; this.props=[]; this.lockers=[]; this.items=[];
   this.patrol=[]; this.doors=[];
 }
@@ -1563,20 +1564,63 @@ function solidProps(g){
       if(!g.inside(x,y)) continue;
       var k=y*g.w+x;
       if(g.floor[k]!==1) continue;
-      g.solid[k]=1; cells.push(k);
+      g.solid[k]=1; g.propMask[k]=1; cells.push(k);
     }
     pr.solidCells=cells;
   });
 }
+function clearDoors(g){
+  if(!g.doors.length) return;
+  g.props.forEach(function(pr){
+    if(!pr.solidCells || !pr.solidCells.length) return;
+    for(var n=0;n<pr.solidCells.length;n++){
+      var k=pr.solidCells[n], cx=k%g.w, cy=(k/g.w)|0;
+      for(var d=0;d<g.doors.length;d++){
+        var dd=g.doors[d];
+        if(Math.abs(cx-dd.x)<=2 && Math.abs(cy-dd.y)<=2){
+          pr.solidCells.forEach(function(kk){ g.solid[kk]=0; g.propMask[kk]=0; });
+          pr.solidCells=[];
+          return;
+        }
+      }
+    }
+  });
+}
+
 function unsealRooms(g){
-  var i,j,pass;
+  var pass, i, j;
   function seedCell(){
     for(var k=0;k<g.w*g.h;k++){
       if(g.floor[k]===1 && g.solid[k]!==1) return {x:k%g.w, y:(k/g.w)|0};
     }
     return null;
   }
-  for(pass=0;pass<14;pass++){
+  function clearProp(pr){
+    if(!pr.solidCells || !pr.solidCells.length) return;
+    pr.solidCells.forEach(function(k){ g.solid[k]=0; g.propMask[k]=0; });
+    pr.solidCells=[];
+  }
+  function clearRoom(rm){
+    g.props.forEach(function(pr){
+      if(!pr.solidCells) return;
+      for(var n=0;n<pr.solidCells.length;n++){
+        if(g.room[pr.solidCells[n]]===rm.id){ clearProp(pr); return; }
+      }
+    });
+  }
+  function clearNearDoor(rm){
+    g.doors.forEach(function(d){
+      if(d.room!==rm.id) return;
+      g.props.forEach(function(pr){
+        if(!pr.solidCells) return;
+        for(var n=0;n<pr.solidCells.length;n++){
+          var k=pr.solidCells[n], cx=k%g.w, cy=(k/g.w)|0;
+          if(Math.abs(cx-d.x)<=2 && Math.abs(cy-d.y)<=2){ clearProp(pr); return; }
+        }
+      });
+    });
+  }
+  for(pass=0;pass<18;pass++){
     var sd=seedCell();
     if(!sd) return;
     var dist=bfsFrom(g, sd.x, sd.y);
@@ -1591,17 +1635,35 @@ function unsealRooms(g){
       }
       if(!any){ bad=rm; break; }
     }
-    if(!bad) return;
-    g.props.forEach(function(pr){
-      if(!pr.solidCells) return;
-      var inRoom=false;
-      pr.solidCells.forEach(function(k){
-        var rid=g.room[k];
-        if(rid===bad.id) inRoom=true;
-      });
-      if(inRoom){ pr.solidCells.forEach(function(k){ g.solid[k]=0; }); pr.solidCells=[]; }
-    });
+    if(!bad) break;
+    clearNearDoor(bad);
+    clearRoom(bad);
   }
+  g.rooms.forEach(function(rm){
+    if(rm.corridor) return;
+    var freeCells=[], free=0;
+    for(var y3=rm.y;y3<rm.y+rm.h;y3++) for(var x3=rm.x;x3<rm.x+rm.w;x3++){
+      if(!g.isBlocked(x3,y3)){ free++; freeCells.push({x:x3,y:y3}); }
+    }
+    if(free<5){ clearRoom(rm); clearNearDoor(rm); return; }
+    if(freeCells.length){
+      var seen={}, q=[freeCells[0]], head=0;
+      seen[freeCells[0].y*g.w+freeCells[0].x]=1;
+      while(head<q.length){
+        var c=q[head++];
+        var nb=[[1,0],[-1,0],[0,1],[0,-1]];
+        for(var n2=0;n2<4;n2++){
+          var nx2=c.x+nb[n2][0], ny2=c.y+nb[n2][1];
+          if(nx2<rm.x||ny2<rm.y||nx2>=rm.x+rm.w||ny2>=rm.y+rm.h) continue;
+          var k2=ny2*g.w+nx2;
+          if(seen[k2]) continue;
+          if(g.isBlocked(nx2,ny2)) continue;
+          seen[k2]=1; q.push({x:nx2,y:ny2});
+        }
+      }
+      if(q.length < free){ clearRoom(rm); clearNearDoor(rm); }
+    }
+  });
 }
 
 function bfsFrom(g, sx, sy){
@@ -1785,6 +1847,39 @@ function buildProp(b, p, rng){
     case 'blood':
       propBox(b, x, 0.014, z, T*0.55, 0.01, T*0.4, [0.20,0.03,0.03], r);
       break;
+    case 'curtain':
+      propBox(b, x, 1.05, z, T*0.86, 2.05, 0.03, [0.30,0.33,0.34], r);
+      propBox(b, x, 2.10, z, T*0.9, 0.05, 0.05, PROPCOL.metal, r);
+      break;
+    case 'iv':
+      propBox(b, x, 0.85, z, 0.05, 1.70, 0.05, PROPCOL.steel, r);
+      propBox(b, x, 1.66, z, 0.16, 0.22, 0.10, [0.55,0.58,0.55], r);
+      propBox(b, x, 0.10, z, 0.30, 0.06, 0.30, PROPCOL.dark, r);
+      break;
+    case 'rug':
+      propBox(b, x, 0.012, z, T*0.78, 0.012, T*0.62, [0.20,0.14,0.12], r);
+      break;
+    case 'plant':
+      propBox(b, x, 0.22, z, 0.34, 0.44, 0.34, [0.24,0.16,0.11], r);
+      propBox(b, x, 0.58, z, 0.44, 0.36, 0.44, [0.14,0.20,0.13], r);
+      propBox(b, x, 0.80, z, 0.28, 0.22, 0.28, [0.16,0.23,0.14], r);
+      break;
+    case 'screen':
+      propBox(b, x, 0.42, z, 0.42, 0.30, 0.05, [0.10,0.12,0.13], r);
+      propBox(b, x, 0.20, z, 0.10, 0.30, 0.10, PROPCOL.dark, r);
+      propBox(b, x, 0.06, z, 0.26, 0.05, 0.20, PROPCOL.dark, r);
+      break;
+    case 'papers':
+      propBox(b, x, 0.008, z, T*0.34, 0.008, T*0.26, [0.50,0.50,0.46], r);
+      propBox(b, x+T*0.14, 0.010, z-T*0.10, T*0.22, 0.008, T*0.18, [0.44,0.44,0.40], r+0.7);
+      break;
+    case 'stain':
+      propBox(b, x, 0.010, z, T*0.62, 0.008, T*0.46, [0.10,0.11,0.10], r);
+      break;
+    case 'rubble':
+      propBox(b, x, 0.06, z, T*0.20, 0.12, T*0.16, [0.30,0.29,0.26], r);
+      propBox(b, x+T*0.18, 0.04, z+T*0.12, T*0.12, 0.08, T*0.10, [0.26,0.25,0.23], r+1.1);
+      break;
     case 'gurney':
       propBox(b, x, 0.62, z, T*0.7, 0.10, T*0.36, PROPCOL.steel, r);
       propBox(b, x, 0.70, z, T*0.66, 0.08, T*0.32, [0.40,0.36,0.34], r);
@@ -1792,107 +1887,251 @@ function buildProp(b, p, rng){
   }
 }
 
-/* ---------------- room decoration ---------------- */
+/* ---------------- room decoration ----------------
+   Rooms are furnished the way the room is used, not sprinkled: beds in rows
+   with curtains between them, desks in rows with a board and a teacher desk,
+   machines and barrels in the factory hall. Small non-solid clutter (papers,
+   stains, chairs) fills the space without blocking a path.
+--------------------------------------------------------- */
 function decorate(g, rm, rng){
-  if(rm.corridor && !rm.tag) return;
   var t=rm.type;
   var x0=rm.x+1, y0=rm.y+1, x1=rm.x+rm.w-1, y1=rm.y+rm.h-1;
+  function nearDoor(cx,cy){
+    for(var d=0;d<g.doors.length;d++){
+      var dd=g.doors[d];
+      if(Math.abs(dd.x-cx)<=1 && Math.abs(dd.y-cy)<=1) return true;
+    }
+    return false;
+  }
+  var narrow = (rm.w < 5 || rm.h < 5);
+  function add(kind, cx, cy, rot, solid){
+    if(cx<x0||cy<y0||cx>=x1||cy>=y1) return;
+    if(nearDoor(cx,cy)) return;
+    if(g.isBlocked(cx,cy)) return;
+    g.props.push({kind:kind, x:cx, y:cy, rot:rot||0});
+    if(solid && !narrow) g.solid[cy*g.w+cx]=1;
+  }
+  function clutter(cx, cy){
+    var r=rng();
+    if(r<0.34) add('papers', cx, cy, rng()*3);
+    else if(r<0.58) add('stain', cx, cy, rng()*3);
+    else if(r<0.74) add('rubble', cx, cy, rng()*3);
+    else if(r<0.86) add('puddle', cx, cy, rng()*3);
+    else add('blood', cx, cy, rng()*3);
+  }
+  var i,j,w=rm.w,h=rm.h,cxr=rm.x+(rm.w/2|0), cyr=rm.y+(rm.h/2|0);
+
   if(rm.corridor || rm.tag==='lattice'){
-    // sparse corridor props along the middle line
     for(var y=y0;y<y1;y+=3){
-      if(rng()<0.30){
+      if(rng()<0.42){
         var px=rm.x+1+((rng()*(rm.w-2))|0);
-        g.props.push({kind: rng()<0.5?'puddle':'cart', x:px, y:y, rot:0});
+        g.props.push({kind: rng()<0.45?'cart':(rng()<0.5?'chair':'gurney'), x:px, y:y, rot:0});
       }
-      if(rng()<0.14) g.props.push({kind:'blood', x:rm.x+2+((rng()*(rm.w-4))|0), y:y, rot:rng()*3});
+      var span=Math.max(1, rm.w-4);
+      if(rng()<0.34) g.props.push({kind:'stain', x:rm.x+2+((rng()*span)|0), y:y, rot:rng()*3});
+      if(rng()<0.2) g.props.push({kind:'blood', x:rm.x+2+((rng()*span)|0), y:y, rot:rng()*3});
+      if(rng()<0.3) g.props.push({kind:'papers', x:rm.x+2+((rng()*span)|0), y:y, rot:rng()*3});
     }
     return;
   }
-  function add(kind, cx, cy, rot, solid){
-    if(cx<x0||cy<y0||cx>=x1||cy>=y1) return;
-    // keep 1 cell clear of doors
-    for(var d=0;d<g.doors.length;d++){
-      var dd=g.doors[d];
-      if(Math.abs(dd.x-cx)<=1 && Math.abs(dd.y-cy)<=1) return;
-    }
-    g.props.push({kind:kind, x:cx, y:cy, rot:rot||0});
-    if(solid) g.solid[cy*g.w+cx]=1;
-  }
-  var i,j;
+
   if(t==='ward'){
-    for(j=y0+1;j<y1;j+=3){ add('bed', x0, j, 0, true); add('bed', x1-1, j, Math.PI, true); }
+    for(j=y0+1;j<y1;j+=2){
+      add('bed', x0, j, 0, true);
+      add('iv', x0+1, j, 0, false);
+      add('bed', x1-1, j, Math.PI, true);
+      add('iv', x1-2, j, 0, false);
+      if(j+1<y1) add('curtain', x0, j+1, 0, false);
+    }
+    for(i=x0+2;i<x1-1;i+=3) add('chair', i, cyr, rng()*3, false);
+    add('counter', cxr, y1-1, 0, true);
     add('cabinet', x0, y0, 0, true);
-    if(rng()<0.6) add('puddle', x0+2, y1-1, rng()*3);
-    if(rng()<0.5) add('blood', x0+3, y0+2, rng()*3);
+    for(i=x0+1;i<x1-1;i+=2) if(rng()<0.6) clutter(i, cyr+((rng()<0.5)?1:-1));
   } else if(t==='storage'){
     for(j=y0;j<y1;j+=2){ add('shelf', x0, j, 0, true); add('shelf', x1-1, j, Math.PI, true); }
     for(i=x0+2;i<x1-1;i+=2) add('crate', i, y1-1, rng()*3, true);
+    for(i=x0+2;i<x1-1;i+=3) add('crate', i, y0, rng()*3, true);
+    for(j=y0+1;j<y1;j+=2) if(rng()<0.5) clutter(cxr, j);
   } else if(t==='office'){
-    add('desk', rm.x+(rm.w/2|0), rm.y+(rm.h/2|0), rng()*0.4, true);
-    add('chair', rm.x+(rm.w/2|0)+1, rm.y+(rm.h/2|0), 0, false);
+    add('desk', cxr, cyr, rng()*0.35, true);
+    add('chair', cxr+1, cyr, 0, false);
+    add('chair', cxr-1, cyr, Math.PI, false);
+    add('desk', cxr-3, cyr+2, 0, true);
+    add('chair', cxr-3, cyr+3, Math.PI, false);
+    add('desk', cxr+3, cyr-2, 0, true);
+    add('chair', cxr+3, cyr-1, 0, false);
     add('cabinet', x0, y0, 0, true);
+    add('cabinet', x0, y0+1, 0, true);
+    add('cabinet', x0, y1-1, 0, true);
+    add('cabinet', x0, y1-2, 0, true);
     add('shelf', x1-1, y0+1, Math.PI, true);
+    add('shelf', x1-1, y1-2, Math.PI, true);
+    add('screen', cxr, y0, Math.PI, false);
+    add('screen', cxr-3, y0, Math.PI, false);
+    add('rug', cxr, cyr+1, 0, false);
+    add('rug', cxr-3, cyr+1, 0, false);
+    add('plant', x1-1, y1-1, 0, false);
+    add('plant', x0+1, y0, 0, false);
+    clutter(x0+2, y1-1); clutter(x1-2, y1-1); clutter(cxr+2, cyr+1); clutter(cxr-1, cyr-2);
   } else if(t==='lab'){
-    add('table', rm.x+(rm.w/2|0), rm.y+2, 0, true);
-    add('table', rm.x+(rm.w/2|0), rm.y+(rm.h/2|0)+1, 0, true);
+    for(j=y0+1;j<y1;j+=3){
+      add('table', cxr-1, j, 0, true);
+      add('table', cxr+1, j, 0, true);
+      add('chair', cxr-1, j+1, 0, false);
+      add('chair', cxr+1, j+1, 0, false);
+    }
     add('cabinet', x1-1, y0, Math.PI, true);
+    add('cabinet', x1-1, y0+1, Math.PI, true);
     add('shelf', x0, y0, 0, true);
+    add('counter', x0, y1-1, 0, true);
+    clutter(x0+1, cyr);
   } else if(t==='morgue'){
-    for(j=y0;j<y1;j+=2){ add('slab', x0+1, j, 0, true); add('slab', x1-2, j, Math.PI, true); }
-    add('puddle', rm.x+(rm.w/2|0), y1-1, 0);
+    for(j=y0;j<y1;j+=2){
+      add('slab', x0+1, j, 0, true);
+      add('slab', x1-2, j, Math.PI, true);
+    }
+    add('counter', cxr, y0, 0, true);
+    add('cabinet', x1-1, y1-1, Math.PI, true);
+    add('puddle', cxr, y1-1, 0);
+    add('blood', cxr, cyr, rng()*3);
   } else if(t==='reception'){
-    add('counter', rm.x+(rm.w/2|0), rm.y+2, 0, true);
+    add('counter', cxr, y0+1, 0, true);
+    add('screen', cxr, y0, 0, false);
     add('bench', x0+1, y1-2, 0, true);
     add('bench', x1-2, y1-2, Math.PI, true);
-    add('chair', rm.x+(rm.w/2|0), y1-2, 0, false);
+    add('bench', x0+1, y1-4, 0, true);
+    add('plant', x0, y0, 0, false);
+    add('plant', x1-1, y0, 0, false);
+    add('chair', cxr-1, y1-2, 0, false);
+    add('chair', cxr+1, y1-2, 0, false);
+    clutter(cxr, y1-1);
   } else if(t==='kitchen'){
-    add('counter', rm.x+(rm.w/2|0), y0+1, 0, true);
-    add('counter', rm.x+(rm.w/2|0), y1-1, 0, true);
-    add('cabinet', x0, y0+1, 0, true);
-    add('puddle', x1-2, y0+2, 0);
+    add('counter', cxr, y0, 0, true);
+    add('counter', x0, cyr, 0, true);
+    add('counter', x0, cyr+1, 0, true);
+    add('cabinet', x1-1, y0+1, Math.PI, true);
+    add('cabinet', x1-1, y0+2, Math.PI, true);
+    add('crate', cxr+1, y1-1, 0, true);
+    add('puddle', cxr-1, y1-2, 0);
+    add('stain', cxr, cyr, 0);
+    clutter(x0+2, y1-1);
   } else if(t==='records'){
     for(i=x0;i<x1;i+=2){ add('shelf', i, y0, 0, true); add('shelf', i, y1-1, Math.PI, true); }
+    for(j=y0+2;j<y1-1;j+=2) add('shelf', x0, j, 0, true);
+    add('table', cxr, cyr, 0, true);
+    add('chair', cxr, cyr+1, 0, false);
+    clutter(x1-2, cyr);
   } else if(t==='generator'){
-    add('machine', rm.x+(rm.w/2|0), rm.y+(rm.h/2|0), 0, true);
+    add('machine', cxr, cyr, 0, true);
     add('pipe', x0, y0+1, 0, true);
+    add('pipe', x0, y0+2, 0, true);
     add('pipe', x1-1, y1-2, 0, true);
     add('barrel', x0+1, y1-1, 0, true);
+    add('barrel', x0+2, y1-1, 0, true);
+    add('crate', x1-2, y0+1, 0, true);
+    add('stain', cxr, cyr+1, 0);
+    clutter(x1-2, y1-1);
   } else if(t==='chapel'){
-    for(j=y0+1;j<y1;j+=2){ add('bench', rm.x+(rm.w/2|0), j, 0, true); }
+    for(j=y0+1;j<y1-1;j+=2) add('bench', cxr, j, 0, true);
+    add('counter', cxr, y0, 0, true);
     add('cabinet', x0, y0, 0, true);
+    add('plant', x1-1, y0, 0, false);
+    add('plant', x0, y1-1, 0, false);
   } else if(t==='classroom'){
-    for(j=y0+1;j<y1;j+=2){ for(i=x0+1;i<x1-1;i+=2){ add('desk', i, j, 0, true); } }
-    add('board', rm.x+(rm.w/2|0), y0, 0, false);
-    add('chair', x0, y1-1, 0, false);
+    for(j=y0+1;j<y1;j+=2){
+      for(i=x0;i<x1;i+=2){
+        add('desk', i, j, 0, true);
+        add('chair', i+1, j, 0, false);
+      }
+    }
+    add('board', cxr, y0, 0, false);
+    add('board', cxr-2, y0, 0, false);
+    add('desk', cxr, y0+1, 0, true);
+    add('chair', cxr, y0+2, 0, false);
+    add('shelf', x0, y1-1, 0, true);
+    add('shelf', x1-1, y1-1, Math.PI, true);
+    add('plant', x1-1, y0, 0, false);
+    clutter(x0+2, y1-1); clutter(x1-2, y1-1); clutter(cxr+1, cyr+1);
   } else if(t==='library'){
-    for(j=y0;j<y1;j+=2){ for(i=x0+1;i<x1;i+=3){ add('shelf', i, j, 0, true); } }
+    for(j=y0;j<y1;j+=2){
+      for(i=x0;i<x1;i+=2){ add('shelf', i, j, 0, true); }
+    }
+    add('table', cxr, cyr, 0, true);
+    add('chair', cxr-1, cyr, 0, false);
+    add('chair', cxr+1, cyr, 0, false);
+    clutter(x0+1, y1-1);
   } else if(t==='gym'){
-    add('mat', rm.x+(rm.w/2|0), rm.y+(rm.h/2|0), 0, false);
-    add('climb', x0+1, rm.y+2, 0, true);
+    add('mat', cxr, cyr, 0, false);
+    add('mat', cxr-2, cyr, 0, false);
+    add('mat', cxr+2, cyr, 0, false);
+    add('climb', x0+1, y0+1, 0, true);
+    add('climb', x0+1, y0+2, 0, true);
     add('bench', x1-2, y1-2, Math.PI, true);
-    add('barrel', x1-2, y0+1, 0, true);
+    add('bench', x1-2, y1-3, Math.PI, true);
+    add('crate', x1-2, y0+1, 0, true);
+    add('mat', cxr, cyr+2, 0, false);
+    add('bench', x0+1, y1-2, 0, true);
+    add('climb', x1-2, y0+2, 0, true);
+    add('crate', x0+1, y0+1, 0, true);
+    add('rubble', cxr, y1-1, 0);
   } else if(t==='cafeteria'){
-    for(j=y0+1;j<y1;j+=3){ for(i=x0+1;i<x1-1;i+=3){ add('table', i, j, 0, true); } }
-    add('counter', rm.x+(rm.w/2|0), y0, 0, true);
+    for(j=y0+1;j<y1;j+=2){
+      for(i=x0+1;i<x1-1;i+=2){
+        add('table', i, j, 0, true);
+        add('chair', i-1, j, 0, false);
+        add('chair', i+1, j, 0, false);
+      }
+    }
+    add('counter', cxr, y0, 0, true);
+    add('counter', cxr+2, y0, 0, true);
+    add('cabinet', x0, y0, 0, true);
+    clutter(x1-2, y1-1);
   } else if(t==='principal'){
-    add('desk', rm.x+(rm.w/2|0), rm.y+2, 0, true);
-    add('chair', rm.x+(rm.w/2|0), rm.y+3, 0, false);
+    add('desk', cxr, y0+2, 0, true);
+    add('chair', cxr, y0+3, 0, false);
+    add('chair', cxr-2, y0+2, Math.PI, false);
+    add('chair', cxr+2, y0+2, Math.PI, false);
     add('shelf', x0, y0+1, 0, true);
+    add('shelf', x0, y0+2, 0, true);
     add('cabinet', x1-1, y1-2, Math.PI, true);
+    add('plant', x1-1, y0, 0, false);
+    add('rug', cxr, cyr, 0, false);
   } else if(t==='lockerroom'){
     for(i=x0;i<x1;i+=1){ add('locker', i, y0, 0, true); }
-    add('bench', rm.x+(rm.w/2|0), rm.y+(rm.h/2|0), 0, true);
-    add('puddle', x0+1, y1-1, 0);
+    for(i=x0;i<x1;i+=2){ add('locker', i, y1-1, Math.PI, true); }
+    add('bench', cxr, cyr, 0, true);
+    add('bench', cxr, cyr+2, 0, true);
+    add('puddle', x0+1, y1-2, 0);
+    clutter(cxr+1, y1-2);
   } else if(t==='hall'){
-    for(i=x0+1;i<x1;i+=4){ add('barrel', i, y0+1, 0, true); add('barrel', i+1, y0+1, 0, true); }
-    for(j=y0+2;j<y1;j+=4){ add('pipe', x0, j, 0, true); }
-    if(rng()<0.5) add('crate', rm.x+(rm.w/2|0), rm.y+(rm.h/2|0), rng()*3, true);
-  } else if(t==='loading'||t==='control'){
-    add('machine', rm.x+(rm.w/2|0), rm.y+(rm.h/2|0), 0, true);
-    add('desk', x0+1, y1-2, 0, true);
-    add('crate', x1-2, y0+1, 0, true);
-  } else if(t==='storage'){
-    for(i=x0;i<x1;i+=2){ add('shelf', i, y0, 0, true); }
+    // machine banks down the middle, barrels and crates along the walls
+    for(j=y0+1;j<y1-2;j+=5){
+      for(i=x0+3;i<x1-3;i+=5){
+        add('machine', i, j, 0, true);
+      }
+    }
+    for(i=x0;i<x1;i+=1) if(rng()<0.35) add('barrel', i, y0, 0, true);
+    for(j=y0+2;j<y1;j+=1) if(rng()<0.3) add('pipe', x0, j, 0, true);
+    for(i=x0+1;i<x1;i+=2) if(rng()<0.5) add('crate', i, y1-1, rng()*3, true);
+    for(i=x0+2;i<x1-1;i+=4) add('barrel', i, cyr, 0, true);
+    clutter(cxr, cyr+2); clutter(cxr+3, cyr-2);
+  } else if(t==='loading'){
+    for(i=x0+1;i<x1-1;i+=2) add('crate', i, y0+1, rng()*3, true);
+    for(i=x0+1;i<x1-1;i+=2) add('crate', i, y1-2, rng()*3, true);
+    add('machine', cxr, cyr, 0, true);
+    add('barrel', x1-2, cyr, 0, true);
+    add('stain', cxr, cyr+1, 0);
+  } else if(t==='control'){
+    for(i=x0+1;i<x1-1;i+=2){ add('desk', i, cyr, 0, true); add('screen', i, cyr-1, 0, false); add('chair', i, cyr+1, 0, false); }
+    add('cabinet', x0, y0, 0, true);
+    add('cabinet', x0, y0+1, 0, true);
+    add('pipe', x1-1, y0+1, 0, true);
+    clutter(x1-2, y1-1);
+  } else {
+    // unknown room type: at least give it furniture
+    add('cabinet', x0, y0, 0, true);
+    add('table', cxr, cyr, 0, true);
+    clutter(x1-2, y1-1);
   }
 }
 
@@ -1927,6 +2166,7 @@ function buildWorld(mapId, diffIdx){
 
   g.rooms.forEach(function(r){ decorate(g, r, rng); });
   solidProps(g);
+  clearDoors(g);
   unsealRooms(g);
   placeLamps(g, pal);
 
@@ -2420,6 +2660,21 @@ function circleFree(w, x, z, r){
   return true;
 }
 
+/* same as circleFree but furniture does not block (used so the monster can
+   never freeze on a bed or a barrel; walls and doors still stop it) */
+function circleFreeSoft(w, x, z, r){
+  r=r||CFG.radius;
+  var pts=[[x-r,z-r],[x+r,z-r],[x+r,z+r],[x-r,z+r],[x,z-r],[x,z+r],[x-r,z],[x+r,z]];
+  for(var i=0;i<pts.length;i++){
+    var cx=Math.floor(pts[i][0]/T), cy=Math.floor(pts[i][1]/T);
+    if(!w.g.inside(cx,cy)) return false;
+    var k=cy*w.g.w+cx;
+    if(w.g.floor[k]!==1) return false;
+    if(w.g.solid[k]===1 && !w.g.propMask[k]) return false;
+  }
+  return true;
+}
+
 /* ---------------- line of sight ---------------- */
 function losClear(w, ax, az, bx, bz){
   var dx=bx-ax, dz=bz-az;
@@ -2733,16 +2988,22 @@ function updateMonster(dt){
       m.pathT=0.8;
       var sx=Math.floor(m.x/T), sy=Math.floor(m.z/T);
       var tx=Math.floor(dest.x/T), ty=Math.floor(dest.z/T);
-      var np=findPath(w, sx,sy, tx,ty);
-      if(np && np.length){
-        // resume from the closest node instead of restarting at the first one
-        var bi=0, bd=1e9;
-        for(var ii=0;ii<np.length;ii++){
-          var nd=Math.hypot((np[ii].x+0.5)*T-m.x, (np[ii].y+0.5)*T-m.z);
-          if(nd<bd){ bd=nd; bi=ii; }
-        }
-        m.path=np; m.pathIdx=bi;
-      } else m.path=null;
+      var key=tx+','+ty;
+      // keep walking the route we already have: recomputing every 0.8s used to
+      // snap the index back to the node just behind it, so it paced back and forth
+      if(!(m.path && m.pathKey===key && m.pathIdx<m.path.length)){
+        var np=findPath(w, sx,sy, tx,ty);
+        if(np && np.length){
+          // resume ahead of the node it is standing on, never behind it
+          var bi=0, bd=1e9;
+          for(var ii=0;ii<np.length;ii++){
+            var nd=Math.hypot((np[ii].x+0.5)*T-m.x, (np[ii].y+0.5)*T-m.z);
+            if(nd<bd){ bd=nd; bi=ii; }
+          }
+          while(bi<np.length-1 && Math.hypot((np[bi].x+0.5)*T-m.x, (np[bi].y+0.5)*T-m.z)<0.9) bi++;
+          m.path=np; m.pathIdx=bi; m.pathKey=key;
+        } else m.path=null;
+      }
     }
     var tgt=null;
     if(m.path && m.path.length){
@@ -2762,13 +3023,16 @@ function updateMonster(dt){
       var step=speed*dt;
       var nx=m.x+vx*step, nz=m.z+vz*step;
       var px0=m.x, pz0=m.z;
-      if(circleFree(w,nx,m.z,0.38)) m.x=nx;
-      if(circleFree(w,m.x,nz,0.38)) m.z=nz;
+      if(circleFree(w,nx,m.z,0.38) || circleFreeSoft(w,nx,m.z,0.38)) m.x=nx;
+      if(circleFree(w,m.x,nz,0.38) || circleFreeSoft(w,m.x,nz,0.38)) m.z=nz;
       var movedNow=Math.hypot(m.x-px0, m.z-pz0);
       if(movedNow < 0.002){
-        m.stuck=(m.stuck||0)+dt;
-        if(m.stuck>0.35){
-          // nudge to the nearest free cell centre and drop the stale path
+        m.stuck=(m.stuck||0)+dt; m.escapeT=(m.escapeT||0)+dt;
+        if(m.stuck>0.12 && m.path && m.pathIdx<m.path.length-1){
+          m.pathIdx++; m.stuck=0;         // node behind a corner: take the next one
+        } else if(m.stuck>0.6){
+          // wedged: step out to the nearest free cell, then to the nearest patrol
+          // node so it always rejoins the building instead of grinding in a corner
           var ccx=Math.floor(m.x/T), ccy=Math.floor(m.z/T), done=false;
           for(var rr2=0;rr2<3&&!done;rr2++){
             for(var oy2=-rr2;oy2<=rr2&&!done;oy2++) for(var ox2=-rr2;ox2<=rr2&&!done;ox2++){
@@ -2779,9 +3043,21 @@ function updateMonster(dt){
               m.x=wx2; m.z=wz2; done=true;
             }
           }
+          if(m.escapeT>2.2 && w.patrol && w.patrol.length){
+            var bn=null, bd=1e9;
+            for(var pi2=0;pi2<w.patrol.length;pi2++){
+              var pt2=w.patrol[pi2];
+              var pxw=(pt2.x+0.5)*T, pzw=(pt2.y+0.5)*T;
+              if(w.g.isBlocked(pt2.x,pt2.y)) continue;
+              if(!circleFree(w,pxw,pzw,0.38)) continue;
+              var dd3=Math.hypot(pxw-m.x, pzw-m.z);
+              if(dd3<bd){ bd=dd3; bn=pt2; }
+            }
+            if(bn){ m.x=(bn.x+0.5)*T; m.z=(bn.y+0.5)*T; m.escapeT=0; }
+          }
           m.path=null; m.patrolPt=null; m.searchTarget=null; m.stuck=0; m.route=[]; m.routePos=0;
         }
-      } else m.stuck=0;
+      } else { m.stuck=0; m.escapeT=0; }
       m.speed=speed;
       m.phase += step*2.6;
     } else m.speed=0;
@@ -3628,34 +3904,63 @@ function applyShot(mode){
     document.getElementById('btnPauseSettings').click();
     return;
   }
-  if(mode==='room'||mode==='room2'||mode==='room3'){
+  if(mode==='room'||mode==='room2'||mode==='room3'||mode==='room4'||mode==='room5'){
     var rmap = mode==='room2'?1:(mode==='room3'?2:0);
     startGame(rmap, 2);
     var want = rmap===0?'ward':(rmap===1?'classroom':'hall');
-    var rw=G.world, gg=rw.g, target=null;
-    for(var ri=0;ri<gg.rooms.length&&!target;ri++){
-      var r=gg.rooms[ri];
-      if(r.corridor||r.type!==want) continue;
-      for(var yy3=r.y+1;yy3<r.y+r.h-1&&!target;yy3++) for(var xx3=r.x+1;xx3<r.x+r.w-1&&!target;xx3++){
-        if(!gg.isBlocked(xx3,yy3)) target={x:xx3,y:yy3};
+    if(mode==='room4') want='office';
+    if(mode==='room5') want='records';
+    var rw=G.world, gg=rw.g;
+    // the biggest room of that type, so the shot frames the real thing
+    var best=null;
+    gg.rooms.forEach(function(r){
+      if(r.corridor||r.type!==want) return;
+      if(!best || r.w*r.h > best.w*best.h) best=r;
+    });
+    if(best){
+      // stand where the view down the room is longest and least blocked
+      var pose=null, aim=null, bestScore=-1;
+      var dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+      for(var yy4=best.y+1;yy4<best.y+best.h-1;yy4++) for(var xx4=best.x+1;xx4<best.x+best.w-1;xx4++){
+        if(gg.isBlocked(xx4,yy4)) continue;
+        for(var di4=0;di4<4;di4++){
+          var dx4=dirs[di4][0], dz4=dirs[di4][1], run4=0;
+          while(run4<16){
+            var nx4=xx4+dx4*(run4+1), nz4=yy4+dz4*(run4+1);
+            if(!gg.inside(nx4,nz4)||gg.isBlocked(nx4,nz4)) break;
+            run4++;
+          }
+          var edge4=Math.min(xx4-best.x, best.x+best.w-1-xx4, yy4-best.y, best.y+best.h-1-yy4);
+          var sc4=run4*10+Math.min(edge4,3);
+          if(sc4>bestScore){ bestScore=sc4; pose={x:xx4,y:yy4}; aim={x:xx4+dx4*10, y:yy4+dz4*10}; }
+        }
       }
-    }
-    if(target){
-      // stand in a corner of the room and look across it, torch on
-      var rm2=null;
-      for(var ri2=0;ri2<gg.rooms.length;ri2++){
-        var rr=gg.rooms[ri2];
-        if(rr.corridor) continue;
-        if(target.x>=rr.x&&target.x<rr.x+rr.w&&target.y>=rr.y&&target.y<rr.y+rr.h) rm2=rr;
+      if(want==='office'||want==='principal'||want==='records'||want==='reception'){
+        // small furnished rooms read best from a corner, looking at the middle
+        var ccx2=best.x+(best.w/2|0), ccy2=best.y+(best.h/2|0);
+        var horiz2=best.w>=best.h;
+        var corners = horiz2
+          ? [{x:ccx2-2,y:ccy2},{x:ccx2+2,y:ccy2},{x:ccx2-2,y:ccy2+1},{x:best.x+1,y:ccy2}]
+          : [{x:ccx2,y:ccy2-2},{x:ccx2,y:ccy2+2},{x:ccx2+1,y:ccy2-2},{x:ccx2,y:best.y+1}];
+        for(var ci2=0;ci2<corners.length;ci2++){
+          if(!gg.isBlocked(corners[ci2].x,corners[ci2].y)){ pose=corners[ci2]; aim={x:ccx2,y:ccy2}; break; }
+        }
       }
-      G.p.x=(target.x+0.5)*T; G.p.z=(target.y+0.5)*T;
-      var cxr=(rm2?rm2.x+rm2.w/2:target.x), cyr=(rm2?rm2.y+rm2.h/2:target.y);
-      var ax=(cxr-target.x), az=(cyr-target.y);
-      if(Math.abs(ax)<0.4&&Math.abs(az)<0.4){ ax=0; az=-1; }
-      G.p.yaw=Math.atan2(ax, -az); G.p.pitch=-0.03;
+      if(!pose){ pose={x:best.x+1,y:best.y+1}; aim={x:best.x+best.w-2,y:best.y+1}; }
+      G.p.x=(pose.x+0.5)*T; G.p.z=(pose.y+0.5)*T;
+      var ax=aim.x-pose.x, az=aim.y-pose.y;
+      if(Math.abs(ax)<0.4&&Math.abs(az)<0.4){ ax=1; az=0; }
+      G.p.yaw=Math.atan2(ax, -az); G.p.pitch=-0.06;
+      CFG.fov=(want==='office'||want==='principal'||want==='records'||want==='reception')?78:96;
       G.p.flash=true; G.p.batt=100;
       G.m.x=G.p.x+30; G.m.z=G.p.z;
       G.hintT=0; document.getElementById('toast').classList.remove('on');
+      var dbg=document.getElementById('testout');
+      if(!dbg){ dbg=document.createElement('pre'); dbg.id='testout'; document.body.appendChild(dbg); }
+      dbg.textContent='want='+want+' room='+(best.type+' '+best.x+','+best.y+' '+best.w+'x'+best.h)
+        +' pose='+pose.x+','+pose.y+' run='+bestScore
+        +' props_in_room='+gg.props.filter(function(pp){
+          var rid=gg.room[pp.y*gg.w+pp.x]; return rid===best.id; }).length;
     }
     updateHud(); updateAreaName(); drawMinimap();
     return;
@@ -4238,8 +4543,9 @@ function runTests(){
     p.hidden=false;
     var near=nearestInteract();
     ok('hitbox: a locker is usable when you stand at it', near && near.kind==='locker', near?near.kind:'none');
-    // one tile away must still reach it
-    p.x=(L.x+0.5)*T + (L.nx? -L.nx*T : T); p.z=(L.y+0.5)*T + (L.ny? -L.ny*T : 0);
+    // one tile away along the locker's own normal must still reach it
+    p.x=(L.x+0.5)*T; p.z=(L.y+0.5)*T;
+    if(L.nx) p.x -= L.nx*T; else if(L.ny) p.z -= L.ny*T; else p.x += T;
     var near2=nearestInteract();
     ok('hitbox: a locker is still reachable from one tile away', !!near2 && near2.kind==='locker', near2?near2.kind:'none');
     // keys and notes keep a generous tap radius
@@ -4396,11 +4702,18 @@ function runTests(){
     var startPos={x:m.x,z:m.z};
     for(var i2=0;i2<200;i2++) updateMonster(0.05);
     var moved=Math.hypot(m.x-startPos.x, m.z-startPos.z);
-    var diag='state='+m.state+' speed='+m.speed.toFixed(2)+' path='+(m.path?m.path.length:'null')+' idx='+m.pathIdx+
-      ' cell='+Math.floor(m.x/T)+','+Math.floor(m.z/T)+' blockedCell='+g.isBlocked(Math.floor(m.x/T),Math.floor(m.z/T))+
-      ' freeE='+circleFree(w,m.x+T*0.4,m.z,0.38)+' freeW='+circleFree(w,m.x-T*0.4,m.z,0.38)+
-      ' freeN='+circleFree(w,m.x,m.z-T*0.4,0.38)+' freeS='+circleFree(w,m.x,m.z+T*0.4,0.38)+
-      ' stuck='+(m.stuck||0)+' pt='+(m.patrolPt?Math.round(m.patrolPt.x)+','+Math.round(m.patrolPt.z):'none');
+    var cgx=Math.floor(m.x/T), cgy=Math.floor(m.z/T), grid='';
+    for(var gy2=-2;gy2<=2;gy2++){ for(var gx2=-2;gx2<=2;gx2++){
+      var insideG=g.inside(cgx+gx2,cgy+gy2);
+      var blk=!insideG||g.isBlocked(cgx+gx2,cgy+gy2);
+      grid += (gx2===0&&gy2===0)?'M':(!insideG?'?':(blk?'#':'.'));
+    } grid+='/'; }
+    var nxw=m.x+(m.vx||0), nzw=m.z+(m.vz||0);
+    var diag='state='+m.state+' cell='+cgx+','+cgy+' v='+(m.vx||0).toFixed(2)+','+(m.vz||0).toFixed(2)
+      +' free@next='+circleFree(w,nxw,nzw,0.38)+' free@now='+circleFree(w,m.x,m.z,0.38)
+      +' pp='+(m.patrolPt?((m.patrolPt.x/T).toFixed(1)+','+(m.patrolPt.z/T).toFixed(1)):'none')
+      +' dpp='+(m.patrolPt?aiDist({x:m.x,z:m.z},m.patrolPt).toFixed(2):'-')
+      +' path='+(m.path?m.path.length:'null')+' pos='+m.pathPos+' grid='+grid;
     ok('AI patrol: it walks a route through the building instead of drifting',
        moved>1.5 && !!m.patrolPt, 'moved='+moved.toFixed(2)+' '+diag);
     // hearing: a running player is heard from further than a walking one
