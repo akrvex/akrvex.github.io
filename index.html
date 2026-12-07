@@ -436,6 +436,28 @@ a:active,.btn:active,.tab:active,.nav a:active,.langs button:active{color:inheri
 .vidplay:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 @media (prefers-reduced-motion:reduce){.vidplay span{transition:none}}
 
+/* ---------- the final trace ---------- */
+.gcard.soon{pointer-events:none}
+.soon-date{font-size:13px;font-weight:800;color:var(--ink-2);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.tft-open-only{display:none}
+html.tft-open .tft-open-only{display:inline-flex}
+html.tft-open .tft-locked-only{display:none}
+.tft-lock{padding:clamp(26px,5vw,54px) 0 56px}
+.cd{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 14px}
+.cd-u{flex:1 1 0;min-width:72px;max-width:150px;text-align:center;padding:16px 8px 12px;border-radius:16px;
+  background:var(--panel);border:1px solid var(--line)}
+.cd-u b{display:block;font-family:var(--display);font-size:clamp(30px,7vw,52px);line-height:1;font-weight:400;font-variant-numeric:tabular-nums}
+html[lang="ar"] .cd-u b{font-family:var(--sans);font-weight:800}
+.cd-u span{display:block;margin-top:6px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+html[lang="ar"] .cd-u span{letter-spacing:0;text-transform:none;font-size:12px}
+.cd-date{margin:6px 0 10px;color:var(--ink-2);font-size:14.5px}
+.cd-date b{color:var(--ink);font-size:15.5px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.shots figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption{padding:10px 12px 12px;font-size:13px;color:var(--ink-2)}
+@media (max-width:520px){.shots{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -536,21 +558,22 @@ a:active,.btn:active,.tab:active,.nav a:active,.langs button:active{color:inheri
             </div>
           </a>
 
-          <div class="gcard soon rv" style="--d:180ms">
+          <a class="gcard soon rv" id="tft-card" href="#/games/the-final-trace" style="--d:180ms" data-release="2026-12-10T19:00:00+02:00">
             <div class="art">
               <img src="assets/tft-sm.webp" srcset="assets/tft-sm.webp 520w, assets/tft.webp 720w"
                 sizes="(max-width:700px) 100vw, 560px" width="720" height="540" alt="The Final Trace poster" loading="lazy">
-              <span class="soon-badge" data-i18n="card.soon">قريباً</span>
+              <span class="soon-badge tft-locked-only" data-i18n="card.soon">قريباً</span>
             </div>
             <div class="body">
               <div class="tag" data-i18n="card.tft.tag">تحقيق · أدلة</div>
               <h3 data-i18n="card.tft.name">الأثر الأخير</h3>
-              <p data-i18n="card.tft.blurb">مكتب محقق عليه ملفات القضية، وتقرير الطب الشرعي، وكوباية الشاي. القضية الأولى في الطريق.</p>
+              <p data-i18n="card.tft.blurb">مكتب محقق عليه ملفات القضية، وتقرير الطب الشرعي، وكوباية الشاي.</p>
               <div class="meta">
-                <span class="soon-note" data-i18n="card.tft.soonNote">لسه مش جاهزة للعب</span>
+                <span class="soon-date tft-locked-only">10/12/2026 &middot; 7:00 PM</span>
+                <span class="go tft-open-only"><span data-i18n="card.open">افتح الصفحة</span> <span class="ar">&rarr;</span></span>
               </div>
             </div>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -793,6 +816,67 @@ a:active,.btn:active,.tab:active,.nav a:active,.langs button:active{color:inheri
     </div>
   </div>
 
+  <!-- ================= THE FINAL TRACE ================= -->
+  <div class="view" id="v-tft" hidden>
+    <section class="ghero">
+      <div class="bg"><img src="assets/tft-hero.webp" width="1200" height="675" alt="The Final Trace key art"></div>
+      <div class="in wrap">
+        <div class="row" style="gap:8px;margin-bottom:6px">
+          <span class="chip tft-locked-only" data-i18n="tft.chipLocked">قريباً</span>
+          <span class="chip tft-open-only" data-i18n="tft.chipOut">متاحة الآن</span>
+          <span class="chip" data-i18n="tft.tag">تحقيق · أدلة · خيوط</span>
+        </div>
+        <h1 data-i18n="tft.name">الأثر الأخير</h1>
+        <p class="tagline" data-i18n="tft.tagline">قضية واحدة، مكتب واحد، وسبورة كل الخيوط بتربط فيها.</p>
+        <div class="row tft-open-only">
+          <button class="btn pri" type="button" id="tft-play"><span data-i18n="gp.play">العب في المتصفح</span></button>
+          <button class="btn" type="button" id="tft-dl"><span data-i18n="gp.download">تنزيل</span></button>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <a class="back" href="#games" data-nav><span class="ar">←</span> <span data-i18n="gp.back">كل الألعاب</span></a>
+
+      <section class="tft-lock" id="tft-lock">
+        <div class="eyebrow" data-i18n="tft.lockEyebrow">موعد الإصدار</div>
+        <h2 class="gal-h" data-i18n="tft.lockTitle">اللعبة بتفتح لوحدها</h2>
+        <div class="cd" id="tft-count" role="timer">
+          <div class="cd-u"><b id="cd-d">--</b><span data-i18n="tft.days">يوم</span></div>
+          <div class="cd-u"><b id="cd-h">--</b><span data-i18n="tft.hours">ساعة</span></div>
+          <div class="cd-u"><b id="cd-m">--</b><span data-i18n="tft.mins">دقيقة</span></div>
+          <div class="cd-u"><b id="cd-s">--</b><span data-i18n="tft.secs">ثانية</span></div>
+        </div>
+        <p class="cd-date"><span data-i18n="tft.release">وقت الإصدار</span> <b dir="ltr">10/12/2026 · 7:00 PM</b></p>
+        <p class="note" data-i18n="tft.lockNote">الصفحة مقفولة لحد الميعاد. أول ما الساعة توصل 7 مساءً يوم 10/12/2026 الصفحة بتفتح لوحدها، وهتلاقي زرار اللعب والتنزيل.</p>
+      </section>
+
+      <section id="tft-live" hidden>
+        <div class="gbody">
+          <div class="gmain">
+            <p data-i18n="tft.about">أنت محقق في وحدة التحقيق الجنائي. القضية بتوصلك على مكتبك: ملف القضية، تقرير الطب الشرعي، كيس الأدلة، والعدسة. تفتح السبورة من التابات اللي فوق، تربط الصور بخيوط حمرا، وتكتب فرضياتك، وبعدين تحدد المتهم والدليل والدافع.</p>
+          </div>
+          <aside class="side">
+            <div class="card">
+              <div class="btns">
+                <button class="btn pri" type="button" id="tft-play2"><span data-i18n="gp.play">العب في المتصفح</span></button>
+                <button class="btn" type="button" id="tft-dl2"><span data-i18n="gp.download">تنزيل</span></button>
+              </div>
+              <p class="note" data-i18n="tft.playNote">اللعبة شغالة على الموبايل بالطول. التقدم بيتحفظ لوحده.</p>
+            </div>
+          </aside>
+        </div>
+        <div class="gal-wrap rv">
+          <div class="eyebrow" data-i18n="gal.eyebrow">من جوه اللعبة</div>
+          <h2 class="gal-h" data-i18n="gal.title">اللعبة شكلها إيه فعلاً</h2>
+          <div class="shots">
+            <figure><img src="assets/tft-s1.webp" width="420" height="880" alt="The Final Trace desk" loading="lazy"><figcaption data-i18n="tft.shot1">المكتب: ملف القضية وتقارير الطب الشرعي والأدلة.</figcaption></figure>
+            <figure><img src="assets/tft-s2.webp" width="420" height="880" alt="The Final Trace board" loading="lazy"><figcaption data-i18n="tft.shot2">السبورة: الصور مثبتة، والخيوط الحمرا بتربط بينها.</figcaption></figure>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
 </main>
 
 <footer>
@@ -822,7 +906,7 @@ I18N.ar={
 "card.outpost.blurb":"باتل رويال كامل في ملف واحد، بيشتغل على موبايلك من المتصفح.",
 "card.tft.name":"الأثر الأخير",
 "card.tft.tag":"تحقيق · أدلة",
-"card.tft.blurb":"مكتب محقق عليه ملفات القضية، وتقرير الطب الشرعي، وكوباية الشاي. القضية الأولى في الطريق.",
+"card.tft.blurb":"مكتب محقق عليه ملفات القضية، وتقرير الطب الشرعي، وكوباية الشاي.",
 "card.soon":"قريباً",
 "card.tft.soonNote":"لسه مش جاهزة للعب",
 
@@ -890,6 +974,24 @@ I18N.ar={
 "meta.home":"Akrvex Games Studio — ألعاب في المتصفح من آدم",
 "meta.outpost":"Outpost Zero — باتل رويال 3D في المتصفح · Akrvex Games Studio",
 "meta.hush":"HUSH — رعب وبقاء في تلات مباني مهجورة · Akrvex Games Studio",
+"tft.name":"الأثر الأخير",
+"tft.tag":"تحقيق · أدلة · خيوط",
+"tft.tagline":"قضية واحدة، مكتب واحد، وسبورة كل الخيوط بتربط فيها.",
+"tft.chipLocked":"قريباً",
+"tft.chipOut":"متاحة الآن",
+"tft.lockEyebrow":"موعد الإصدار",
+"tft.lockTitle":"اللعبة بتفتح لوحدها",
+"tft.release":"وقت الإصدار",
+"tft.lockNote":"الصفحة مقفولة لحد الميعاد. أول ما الساعة توصل 7 مساءً يوم 10/12/2026 الصفحة بتفتح لوحدها، وهتلاقي زرار اللعب والتنزيل.",
+"tft.days":"يوم",
+"tft.hours":"ساعة",
+"tft.mins":"دقيقة",
+"tft.secs":"ثانية",
+"tft.about":"أنت محقق في وحدة التحقيق الجنائي. القضية بتوصلك على مكتبك: ملف القضية، تقرير الطب الشرعي، كيس الأدلة، والعدسة. تفتح السبورة من التابات اللي فوق، تربط الصور بخيوط حمرا، وتكتب فرضياتك، وبعدين تحدد المتهم والدليل والدافع.",
+"tft.shot1":"المكتب: ملف القضية وتقارير الطب الشرعي والأدلة.",
+"tft.shot2":"السبورة: الصور مثبتة، والخيوط الحمرا بتربط بينها.",
+"tft.playNote":"اللعبة شغالة على الموبايل بالطول. التقدم بيتحفظ لوحده.",
+"meta.tft":"الأثر الأخير — تحقيق جنائي · Akrvex Games Studio",
 "meta.desc":"Akrvex Games Studio: ألعاب بتشتغل في المتصفح، من صانع 13 سنة وبأدوات ذكاء اصطناعي. العب Outpost Zero وHUSH مجانًا من غير أي تنزيل."
 };
 I18N.en={
@@ -909,7 +1011,7 @@ I18N.en={
 "card.outpost.blurb":"A full battle royale in one file, running on your phone in the browser.",
 "card.tft.name":"The Final Trace",
 "card.tft.tag":"Investigation · Evidence",
-"card.tft.blurb":"A detective's desk under case files, the autopsy report and a glass of tea. The first case is on its way.",
+"card.tft.blurb":"A detective's desk under case files, the autopsy report and a glass of tea.",
 "card.soon":"Coming soon",
 "card.tft.soonNote":"Not playable yet",
 
@@ -977,6 +1079,24 @@ I18N.en={
 "meta.home":"Akrvex Games Studio — browser games by Adam",
 "meta.outpost":"Outpost Zero — 3D battle royale in your browser · Akrvex Games Studio",
 "meta.hush":"HUSH — horror survival across three abandoned buildings · Akrvex Games Studio",
+"tft.name":"The Final Trace",
+"tft.tag":"Investigation · Evidence",
+"tft.tagline":"One case, one desk, and a board where every thread ends.",
+"tft.chipLocked":"Coming soon",
+"tft.chipOut":"Out now",
+"tft.lockEyebrow":"Release",
+"tft.lockTitle":"The game opens by itself",
+"tft.release":"Release time",
+"tft.lockNote":"This page stays locked until release. At 7:00 PM on 10/12/2026 it opens by itself, with the play and download buttons ready.",
+"tft.days":"days",
+"tft.hours":"hours",
+"tft.mins":"minutes",
+"tft.secs":"seconds",
+"tft.about":"You are a detective in the criminal investigation unit. The case lands on your desk: the case file, the autopsy report, the evidence bag and the magnifier. Open the board from the tabs above, run red string between the photographs, write your deductions, then name the culprit, the decisive evidence and the motive.",
+"tft.shot1":"The desk: the case file, the forensic reports and the evidence.",
+"tft.shot2":"The board: photographs pinned, red string running between them.",
+"tft.playNote":"Runs on a phone held upright. Progress saves itself.",
+"meta.tft":"The Final Trace — a forensic case · Akrvex Games Studio",
 "meta.desc":"Akrvex Games Studio: browser games made by a 13-year-old solo creator with AI tools. Play Outpost Zero and HUSH free, right in your browser."
 };
 I18N.fr={
@@ -996,7 +1116,7 @@ I18N.fr={
 "card.outpost.blurb":"Un battle royale complet dans un seul fichier, jouable sur téléphone dans le navigateur.",
 "card.tft.name":"The Final Trace",
 "card.tft.tag":"Enquête · Indices",
-"card.tft.blurb":"Un bureau de détective couvert de dossiers, le rapport d'autopsie et un verre de thé. La première affaire arrive.",
+"card.tft.blurb":"Un bureau de détective couvert de dossiers, le rapport d'autopsie et un verre de thé.",
 "card.soon":"Bientôt",
 "card.tft.soonNote":"Pas encore jouable",
 
@@ -1064,6 +1184,24 @@ I18N.fr={
 "meta.home":"Akrvex Games Studio — des jeux dans le navigateur, par Adam",
 "meta.outpost":"Outpost Zero — battle royale 3D dans votre navigateur · Akrvex Games Studio",
 "meta.hush":"HUSH — survie horrifique dans trois bâtiments abandonnés · Akrvex Games Studio",
+"tft.name":"The Final Trace",
+"tft.tag":"Enquête · Indices",
+"tft.tagline":"Une affaire, un bureau, et un tableau où tous les fils se rejoignent.",
+"tft.chipLocked":"Bientôt",
+"tft.chipOut":"Disponible",
+"tft.lockEyebrow":"Sortie",
+"tft.lockTitle":"Le jeu s'ouvre tout seul",
+"tft.release":"Heure de sortie",
+"tft.lockNote":"Cette page reste verrouillée jusqu'à la sortie. À 19h00 le 10/12/2026 elle s'ouvre toute seule, avec les boutons jouer et télécharger.",
+"tft.days":"jours",
+"tft.hours":"heures",
+"tft.mins":"minutes",
+"tft.secs":"secondes",
+"tft.about":"Vous êtes enquêteur à l'unité criminelle. L'affaire arrive sur votre bureau : le dossier, le rapport d'autopsie, le sachet de preuves et la loupe. Ouvrez le tableau depuis les onglets, tendez la ficelle rouge entre les photos, écrivez vos hypothèses, puis désignez le coupable, la preuve décisive et le mobile.",
+"tft.shot1":"Le bureau : le dossier, les rapports et les preuves.",
+"tft.shot2":"Le tableau : les photos épinglées, la ficelle rouge entre elles.",
+"tft.playNote":"Se joue sur un téléphone à la verticale. La progression s'enregistre toute seule.",
+"meta.tft":"The Final Trace — une affaire criminelle · Akrvex Games Studio",
 "meta.desc":"Akrvex Games Studio : des jeux de navigateur créés par un jeune de 13 ans avec des outils d'IA. Jouez à Outpost Zero et HUSH gratuitement, directement dans le navigateur."
 };
 I18N.es={
@@ -1083,7 +1221,7 @@ I18N.es={
 "card.outpost.blurb":"Un battle royale completo en un solo archivo, funcionando en tu móvil desde el navegador.",
 "card.tft.name":"The Final Trace",
 "card.tft.tag":"Investigación · Pruebas",
-"card.tft.blurb":"Un escritorio de detective con el expediente, el informe de la autopsia y un vaso de té. El primer caso está en camino.",
+"card.tft.blurb":"Un escritorio de detective con el expediente, el informe de la autopsia y un vaso de té.",
 "card.soon":"Muy pronto",
 "card.tft.soonNote":"Aún no jugable",
 
@@ -1151,6 +1289,24 @@ I18N.es={
 "meta.home":"Akrvex Games Studio — juegos de navegador de Adam",
 "meta.outpost":"Outpost Zero — battle royale 3D en tu navegador · Akrvex Games Studio",
 "meta.hush":"HUSH — supervivencia y terror en tres edificios abandonados · Akrvex Games Studio",
+"tft.name":"The Final Trace",
+"tft.tag":"Investigación · Pruebas",
+"tft.tagline":"Un caso, un escritorio y un tablero donde acaban todos los hilos.",
+"tft.chipLocked":"Muy pronto",
+"tft.chipOut":"Ya disponible",
+"tft.lockEyebrow":"Estreno",
+"tft.lockTitle":"El juego se abre solo",
+"tft.release":"Hora de estreno",
+"tft.lockNote":"Esta página sigue cerrada hasta el estreno. A las 19:00 del 10/12/2026 se abre sola, con los botones de jugar y descargar listos.",
+"tft.days":"días",
+"tft.hours":"horas",
+"tft.mins":"minutos",
+"tft.secs":"segundos",
+"tft.about":"Eres detective de la unidad de investigación criminal. El caso llega a tu escritorio: el expediente, el informe de la autopsia, la bolsa de pruebas y la lupa. Abre el tablero desde las pestañas, tiende el hilo rojo entre las fotos, escribe tus deducciones y luego señala al culpable, la prueba decisiva y el móvil.",
+"tft.shot1":"El escritorio: el expediente, los informes y las pruebas.",
+"tft.shot2":"El tablero: las fotos clavadas y el hilo rojo entre ellas.",
+"tft.playNote":"Se juega con el móvil en vertical. El progreso se guarda solo.",
+"meta.tft":"The Final Trace — un caso forense · Akrvex Games Studio",
 "meta.desc":"Akrvex Games Studio: juegos de navegador creados por un chico de 13 años con herramientas de IA. Juega a Outpost Zero y HUSH gratis, directamente en el navegador."
 };
 
@@ -1316,8 +1472,10 @@ LOG=[
 
 /* ===== Akrvex Games Studio ===== */
 /* أسماء ملفات الألعاب. لما ملف HUSH يجهز، حط اسمه هنا في سطر واحد وخلاص. */
-var GAME_FILES={outpost:"OutpostZero-v11.0.html",hush:"hush-v4.0.html"};
+var GAME_FILES={outpost:"OutpostZero-v11.0.html",hush:"hush-v4.0.html",tft:"the-final-trace.html"};
 var HUSH_VERSION="v4.0",OUTPOST_VERSION="v11.0";
+/* The Final Trace opens by itself at this instant. */
+var TFT_RELEASE=Date.parse("2026-12-10T19:00:00+02:00");
 
 var $=function(s,c){return (c||document).querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
@@ -1388,10 +1546,10 @@ function renderLog(){
 }
 
 /* ---------- routing ---------- */
-var VIEWS={home:"#v-home",outpost:"#v-outpost",hush:"#v-hush"};
+var VIEWS={home:"#v-home",outpost:"#v-outpost",hush:"#v-hush",tft:"#v-tft"};
 var current="home";
 function setMeta(){
-  var k=current==="hush"?"meta.hush":current==="outpost"?"meta.outpost":"meta.home";
+  var k=current==="hush"?"meta.hush":current==="outpost"?"meta.outpost":current==="tft"?"meta.tft":"meta.home";
   document.title=t(k);
 }
 function show(name,hash){
@@ -1417,6 +1575,7 @@ function route(){
   var h=location.hash||"#home";
   if(h.indexOf("#/games/hush")===0)show("hush",h);
   else if(h.indexOf("#/games/outpost-zero")===0)show("outpost",h);
+  else if(h.indexOf("#/games/the-final-trace")===0)show("tft",h);
   else show("home",h);
 }
 window.addEventListener("hashchange",route);
@@ -1456,10 +1615,13 @@ $$(".tab").forEach(function(b){
 });
 
 /* game buttons */
-function download(file){
+function download(file,name){
   var a=document.createElement("a");
-  a.href=file;a.download=file;document.body.appendChild(a);a.click();a.remove();
+  a.href=file;a.download=name||file;document.body.appendChild(a);a.click();a.remove();
 }
+/* The Final Trace lives at one fixed path so a new build only replaces the file.
+   A fresh stamp on every open means nobody gets a cached older build. */
+function tftUrl(){return GAME_FILES.tft+"?b="+Date.now()}
 function play(file){
   var w=window.open(file,"_blank");
   if(!w)location.href=file;
@@ -1472,6 +1634,40 @@ wire("op-play2",function(){play(GAME_FILES.outpost)});
 if(GAME_FILES.hush){
   ["hush-dl","hush-dl2"].forEach(function(id){var el=document.getElementById(id);if(el){el.hidden=false;el.disabled=false;el.addEventListener("click",function(){download(GAME_FILES.hush)})}});
   ["hush-play","hush-play2"].forEach(function(id){var el=document.getElementById(id);if(el){el.disabled=false;el.addEventListener("click",function(){play(GAME_FILES.hush)})}});
+}
+
+
+/* ---------- the final trace release gate ---------- */
+function pad2(n){return (n<10?"0":"")+n}
+function setTxt(id,v){var el=document.getElementById(id);if(el&&el.textContent!==v)el.textContent=v}
+function tftGate(){
+  var open=Date.now()>=TFT_RELEASE;
+  document.documentElement.classList.toggle("tft-open",open);
+  var card=document.getElementById("tft-card");
+  if(card){
+    card.classList.toggle("soon",!open);
+    if(open){card.removeAttribute("aria-disabled");card.removeAttribute("tabindex")}
+    else{card.setAttribute("aria-disabled","true");card.setAttribute("tabindex","-1")}
+  }
+  var lock=document.getElementById("tft-lock"),live=document.getElementById("tft-live");
+  if(lock)lock.hidden=open;
+  if(live)live.hidden=!open;
+  if(!open){
+    var s=Math.max(0,Math.floor((TFT_RELEASE-Date.now())/1000));
+    setTxt("cd-d",pad2(Math.floor(s/86400)));
+    setTxt("cd-h",pad2(Math.floor(s%86400/3600)));
+    setTxt("cd-m",pad2(Math.floor(s%3600/60)));
+    setTxt("cd-s",pad2(s%60));
+  }
+}
+tftGate();
+setInterval(tftGate,1000);
+document.addEventListener("visibilitychange",tftGate);
+window.addEventListener("pageshow",tftGate);
+window.addEventListener("focus",tftGate);
+if(GAME_FILES.tft){
+  ["tft-play","tft-play2"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("click",function(){if(Date.now()>=TFT_RELEASE)play(tftUrl())})});
+  ["tft-dl","tft-dl2"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("click",function(){if(Date.now()>=TFT_RELEASE)download(tftUrl(),"the-final-trace.html")})});
 }
 
 /* feedback form -> mailto */
