@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Akrvex Games Studio — ألعاب في المتصفح</title>
 <meta name="description" content="Akrvex Games Studio: ألعاب بتشتغل في المتصفح، من صانع 13 سنة وبأدوات ذكاء اصطناعي. العب Outpost Zero وHUSH مجانًا من غير أي تنزيل.">
-<meta name="theme-color" content="#06070a">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://akrvex.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffb02a'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='%23120a00' font-family='serif' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='%23000000' font-family='serif' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Akrvex Games Studio">
 <meta property="og:title" content="Akrvex Games Studio — games that run in your browser">
@@ -381,6 +381,39 @@ main,footer{position:relative;z-index:1}
 .tab.on{color:#000}
 .ver.latest::before{box-shadow:0 0 0 4px rgba(255,255,255,.18)}
 .gcard:hover{border-color:rgba(255,255,255,.32);box-shadow:0 30px 70px -34px #000,0 0 40px -22px rgba(255,255,255,.35)}
+
+/* ============================================================
+   v4 — no blue anywhere + tap sheen on touch
+   ============================================================ */
+html{-webkit-tap-highlight-color:transparent;tap-highlight-color:transparent}
+*,*::before,*::after{-webkit-tap-highlight-color:transparent}
+::selection{background:#fff;color:#000}
+a:visited{color:inherit}
+a:active,.btn:active,.tab:active,.nav a:active,.langs button:active{color:inherit}
+
+.gcard:active,.card:active,.feat li:active,.facts div:active,.gal figure:active{
+  border-color:rgba(255,255,255,.42);
+  box-shadow:0 0 0 1px rgba(255,255,255,.10),0 22px 50px -30px #000}
+.btn:active{background:linear-gradient(152deg,rgba(255,255,255,.26),rgba(255,255,255,.10))}
+.btn.pri:active,.btn.blood:active{background:linear-gradient(152deg,#fff,#dcdcdc)}
+.tab:active{background:rgba(255,255,255,.16);color:var(--ink);border-color:rgba(255,255,255,.30)}
+.nav a:active{background:rgba(255,255,255,.12);color:var(--ink)}
+.langs button:active{background:rgba(255,255,255,.20);color:var(--ink)}
+:focus-visible{outline:2px solid rgba(255,255,255,.75);outline-offset:2px}
+
+/* the same faint white sheen, now swept by a tap as well as by hover */
+.btn,.tab,.nav a,.langs button,.steps li{position:relative;overflow:hidden}
+.btn::after,.tab::after,.nav a::after,.langs button::after,.steps li::after{
+  content:"";position:absolute;top:-60%;bottom:-60%;left:-75%;right:-75%;pointer-events:none;z-index:4;
+  background:linear-gradient(108deg,transparent 38%,rgba(255,255,255,.30) 47%,rgba(255,255,255,.07) 54%,transparent 64%);
+  transform:translate3d(-46%,0,0);opacity:0}
+.tap::after{animation:lgTap .62s cubic-bezier(.4,0,.2,1) 1!important;opacity:1!important}
+@keyframes lgTap{
+  0%{transform:translate3d(-46%,0,0);opacity:0}
+  22%{opacity:.95}
+  100%{transform:translate3d(46%,0,0);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .tap::after{animation:none!important;opacity:0!important}}
 
 </style>
 </head>
@@ -1362,6 +1395,49 @@ if(/noanim/.test(location.search)){document.body.classList.add("noanim");$$(".rv
 $("#yr").textContent=new Date().getFullYear();
 applyLang(lang);
 route();
+
+/* tap sheen: fire on touch and pen as well as on a mouse press */
+(function(){
+  var SEL='.gcard,.card,.feat li,.facts div,.gal figure,.btn,.tab,.nav a,.langs button,.steps li,a[href],button';
+  var t=null;
+  function fire(el){
+    if(!el||!el.classList)return;
+    el.classList.remove('tap');
+    void el.offsetWidth;
+    el.classList.add('tap');
+    clearTimeout(t);
+    t=setTimeout(function(){el.classList.remove('tap');},700);
+  }
+  function cardOf(e){
+    var a=e.target&&e.target.closest?e.target.closest('a.gcard'):null;
+    if(!a)return null;
+    var h=a.getAttribute('href');
+    return (h&&h.charAt(0)==='#')?a:null;
+  }
+  function pick(e){
+    return e.target&&e.target.closest?e.target.closest(SEL):null;
+  }
+  document.addEventListener('pointerdown',function(e){
+    var card=cardOf(e);
+    if(card){
+      e.preventDefault();
+      fire(card);
+      var h=card.getAttribute('href');
+      setTimeout(function(){location.hash=h.slice(1);},160);
+      return;
+    }
+    var el=pick(e);
+    if(el)fire(el);
+  },{passive:false});
+  document.addEventListener('touchstart',function(e){
+    if(cardOf(e))return;
+    var el=pick(e);
+    if(el)fire(el);
+  },{passive:true});
+  document.addEventListener('click',function(e){
+    if(cardOf(e)){e.preventDefault();e.stopPropagation();}
+  },true);
+})();
 
 </script>
 </body>
