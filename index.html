@@ -191,6 +191,15 @@ html[lang="ar"] .gcard .tag{letter-spacing:0}
 .chip.amber{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.30);color:#ffffff}
 .chip.blood{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.30);color:#ffffff}
 .gcard .go{margin-inline-start:auto;font-size:13.5px;font-weight:800;color:var(--amber);display:inline-flex;align-items:center;gap:6px}
+.gcard.soon{cursor:default}
+.gcard.soon:hover{transform:none;border-color:var(--line);box-shadow:none}
+.gcard.soon:hover .art img{transform:none}
+.gcard .soon-badge{position:absolute;z-index:3;top:12px;right:12px;font-size:11px;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.42);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html[lang="ar"] .gcard .soon-badge{letter-spacing:0;text-transform:none;font-size:12px}
+.gcard .soon-note{font-size:12.5px;font-weight:600;color:var(--muted)}
+
 
 /* ---------- updates ---------- */
 .tabs{display:flex;gap:8px;margin:30px 0 8px;flex-wrap:wrap}
@@ -526,6 +535,22 @@ a:active,.btn:active,.tab:active,.nav a:active,.langs button:active{color:inheri
               </div>
             </div>
           </a>
+
+          <div class="gcard soon rv" style="--d:180ms">
+            <div class="art">
+              <img src="assets/tft-sm.webp" srcset="assets/tft-sm.webp 520w, assets/tft.webp 720w"
+                sizes="(max-width:700px) 100vw, 560px" width="720" height="540" alt="The Final Trace poster" loading="lazy">
+              <span class="soon-badge" data-i18n="card.soon">قريباً</span>
+            </div>
+            <div class="body">
+              <div class="tag" data-i18n="card.tft.tag">تحقيق · أدلة</div>
+              <h3 data-i18n="card.tft.name">الأثر الأخير</h3>
+              <p data-i18n="card.tft.blurb">مكتب محقق عليه ملفات القضية، وتقرير الطب الشرعي، وكوباية الشاي. القضية الأولى في الطريق.</p>
+              <div class="meta">
+                <span class="soon-note" data-i18n="card.tft.soonNote">لسه مش جاهزة للعب</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -795,6 +820,12 @@ I18N.ar={
 "card.hush.blurb":"مستشفى مهجور، وحش بيسمع جريك، وتلات مفاتيح بينك وبين الباب.",
 "card.outpost.tag":"شوتر 3D · باتل رويال",
 "card.outpost.blurb":"باتل رويال كامل في ملف واحد، بيشتغل على موبايلك من المتصفح.",
+"card.tft.name":"الأثر الأخير",
+"card.tft.tag":"تحقيق · أدلة",
+"card.tft.blurb":"مكتب محقق عليه ملفات القضية، وتقرير الطب الشرعي، وكوباية الشاي. القضية الأولى في الطريق.",
+"card.soon":"قريباً",
+"card.tft.soonNote":"لسه مش جاهزة للعب",
+
 "updates.eyebrow":"التحديثات","updates.title":"كل نسخة، وكل تعديل",
 "updates.lead":"سجل التحديثات لكل لعبة، من أول بناء لآخر واحد. الأحدث فوق.","updates.all":"الكل",
 "updates.more":"اعرض كل التحديثات","updates.less":"اقفل القايمة",
@@ -876,6 +907,12 @@ I18N.en={
 "card.hush.blurb":"An abandoned hospital, a creature that hears you run, and three keys between you and the door.",
 "card.outpost.tag":"3D FPS · Battle royale",
 "card.outpost.blurb":"A full battle royale in one file, running on your phone in the browser.",
+"card.tft.name":"The Final Trace",
+"card.tft.tag":"Investigation · Evidence",
+"card.tft.blurb":"A detective's desk under case files, the autopsy report and a glass of tea. The first case is on its way.",
+"card.soon":"Coming soon",
+"card.tft.soonNote":"Not playable yet",
+
 "updates.eyebrow":"Updates","updates.title":"Every version, every fix",
 "updates.lead":"The changelog for each game, from the first build to the last. Newest on top.","updates.all":"All",
 "updates.more":"Show all versions","updates.less":"Show less",
@@ -957,6 +994,12 @@ I18N.fr={
 "card.hush.blurb":"Un hôpital abandonné, une créature qui entend vos pas, et trois clés entre vous et la porte.",
 "card.outpost.tag":"FPS 3D · Battle royale",
 "card.outpost.blurb":"Un battle royale complet dans un seul fichier, jouable sur téléphone dans le navigateur.",
+"card.tft.name":"The Final Trace",
+"card.tft.tag":"Enquête · Indices",
+"card.tft.blurb":"Un bureau de détective couvert de dossiers, le rapport d'autopsie et un verre de thé. La première affaire arrive.",
+"card.soon":"Bientôt",
+"card.tft.soonNote":"Pas encore jouable",
+
 "updates.eyebrow":"Mises à jour","updates.title":"Chaque version, chaque correction",
 "updates.lead":"Le journal des versions de chaque jeu, du premier build au dernier. Les plus récentes en haut.","updates.all":"Tout",
 "updates.more":"Voir toutes les versions","updates.less":"Voir moins",
@@ -1038,6 +1081,12 @@ I18N.es={
 "card.hush.blurb":"Un hospital abandonado, una criatura que oye tus pasos y tres llaves entre tú y la puerta.",
 "card.outpost.tag":"FPS 3D · Battle royale",
 "card.outpost.blurb":"Un battle royale completo en un solo archivo, funcionando en tu móvil desde el navegador.",
+"card.tft.name":"The Final Trace",
+"card.tft.tag":"Investigación · Pruebas",
+"card.tft.blurb":"Un escritorio de detective con el expediente, el informe de la autopsia y un vaso de té. El primer caso está en camino.",
+"card.soon":"Muy pronto",
+"card.tft.soonNote":"Aún no jugable",
+
 "updates.eyebrow":"Novedades","updates.title":"Cada versión, cada arreglo",
 "updates.lead":"El historial de cada juego, desde la primera versión hasta la última. Lo más nuevo arriba.","updates.all":"Todo",
 "updates.more":"Ver todas las versiones","updates.less":"Ver menos",
