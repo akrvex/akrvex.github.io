@@ -459,6 +459,15 @@ html[lang="ar"] .cd-u span{letter-spacing:0;text-transform:none;font-size:12px}
 .shots figcaption{padding:10px 12px 12px;font-size:13px;color:var(--ink-2)}
 @media (max-width:520px){.shots{grid-template-columns:1fr}}
 
+.tft-video{margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000}
+.tft-video video{display:block;width:100%;height:auto;aspect-ratio:844/390;background:#000}
+.shots.tft-g img{aspect-ratio:844/390;object-fit:cover}
+.changelog{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.changelog li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.changelog b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+html[lang="ar"] .changelog b{letter-spacing:0;text-transform:none;font-size:13px}
+.changelog p{margin:0;color:var(--ink-2);font-size:14.5px}
+
 </style>
 </head>
 <body>
@@ -867,12 +876,30 @@ html[lang="ar"] .cd-u span{letter-spacing:0;text-transform:none;font-size:12px}
           </aside>
         </div>
         <div class="gal-wrap rv">
+          <div class="eyebrow" data-i18n="tft.vidEyebrow">من جوه اللعبة</div>
+          <h2 class="gal-h" data-i18n="tft.vidTitle">شوف اللعب قبل ما تفتح</h2>
+          <div class="tft-video">
+            <video id="tft-vid" poster="assets/tft-poster.webp" preload="none" playsinline controls width="844" height="390" data-tft-media="assets/tft-gameplay.mp4"></video>
+          </div>
+          <p class="note" data-i18n="tft.vidNote">كليب قصير من النسخة اللي على الموقع دلوقتي.</p>
+        </div>
+        <div class="gal-wrap rv">
           <div class="eyebrow" data-i18n="gal.eyebrow">من جوه اللعبة</div>
           <h2 class="gal-h" data-i18n="gal.title">اللعبة شكلها إيه فعلاً</h2>
-          <div class="shots">
-            <figure><img src="assets/tft-s1.webp" width="420" height="880" alt="The Final Trace desk" loading="lazy"><figcaption data-i18n="tft.shot1">المكتب: ملف القضية وتقارير الطب الشرعي والأدلة.</figcaption></figure>
-            <figure><img src="assets/tft-s2.webp" width="420" height="880" alt="The Final Trace board" loading="lazy"><figcaption data-i18n="tft.shot2">السبورة: الصور مثبتة، والخيوط الحمرا بتربط بينها.</figcaption></figure>
+          <div class="shots tft-g">
+            <figure><img src="assets/tft-g1.webp" data-tft-media="assets/tft-g1.webp" width="844" height="390" alt="The Final Trace board" loading="lazy"><figcaption data-i18n="tft.g1">السبورة: الأدلة مثبتة، والخيوط الحمرا بينها.</figcaption></figure>
+            <figure><img src="assets/tft-g2.webp" data-tft-media="assets/tft-g2.webp" width="844" height="390" alt="The Final Trace suspects" loading="lazy"><figcaption data-i18n="tft.g2">المتهمون: أربعة ملفات، وواحد بس عملها.</figcaption></figure>
+            <figure><img src="assets/tft-g3.webp" data-tft-media="assets/tft-g3.webp" width="844" height="390" alt="The Final Trace documents" loading="lazy"><figcaption data-i18n="tft.g3">الوثائق: ملف القضية وتقرير الطب الشرعي.</figcaption></figure>
+            <figure><img src="assets/tft-g4.webp" data-tft-media="assets/tft-g4.webp" width="844" height="390" alt="The Final Trace opening screen" loading="lazy"><figcaption data-i18n="tft.g4">شاشة البداية: القضية بتبدأ من هنا.</figcaption></figure>
           </div>
+        </div>
+        <div class="gal-wrap rv">
+          <div class="eyebrow" data-i18n="tft.logEyebrow">آخر التحديثات</div>
+          <h2 class="gal-h" data-i18n="tft.logTitle">اللعبة بتتطور</h2>
+          <ul class="changelog">
+            <li><b data-i18n="tft.log1v">v0.4 · 7/12/2026</b><p data-i18n="tft.log1t">اللعبة بقت بتظبط على أي شاشة موبايل: بتتصغر وتكبر لوحدها، فمفيش حاجة بتتقص حتى والبريز بتاع المتصفح ظاهر. ولو ماسك الموبايل بالطول بتطلب منك تلفه.</p></li>
+            <li><b data-i18n="tft.log2v">النسخة الأولى · 7/12/2026</b><p data-i18n="tft.log2t">أول نسخة على الموقع: قضية كاملة، مكتب، سبورة بخيوط حمرا، أربعة متهمين، وحكم في الآخر.</p></li>
+          </ul>
         </div>
       </section>
     </div>
@@ -992,6 +1019,19 @@ I18N.ar={
 "tft.shot1":"المكتب: ملف القضية وتقارير الطب الشرعي والأدلة.",
 "tft.shot2":"السبورة: الصور مثبتة، والخيوط الحمرا بتربط بينها.",
 "tft.playNote":"خد الموبايل بالعرض عشان تلعب. التقدم بيتحفظ لوحده.",
+"tft.vidEyebrow":"كليب",
+"tft.vidTitle":"شوف اللعب قبل ما تفتح",
+"tft.vidNote":"كليب قصير من النسخة اللي على الموقع دلوقتي.",
+"tft.g1":"السبورة: الأدلة مثبتة، والخيوط الحمرا بينها.",
+"tft.g2":"المتهمون: أربعة ملفات، وواحد بس عملها.",
+"tft.g3":"الوثائق: ملف القضية وتقرير الطب الشرعي.",
+"tft.g4":"شاشة البداية: القضية بتبدأ من هنا.",
+"tft.logEyebrow":"آخر التحديثات",
+"tft.logTitle":"اللعبة بتتطور",
+"tft.log1v":"v0.4 · 7/12/2026",
+"tft.log1t":"اللعبة بقت بتظبط على أي شاشة موبايل: بتتصغر وتكبر لوحدها، فمفيش حاجة بتتقص حتى والبريز بتاع المتصفح ظاهر. ولو ماسك الموبايل بالطول بتطلب منك تلفه.",
+"tft.log2v":"النسخة الأولى · 7/12/2026",
+"tft.log2t":"أول نسخة على الموقع: قضية كاملة، مكتب، سبورة بخيوط حمرا، أربعة متهمين، وحكم في الآخر.",
 "meta.tft":"الأثر الأخير — تحقيق جنائي · Akrvex Games Studio",
 "meta.desc":"Akrvex Games Studio: ألعاب بتشتغل في المتصفح، من صانع 13 سنة وبأدوات ذكاء اصطناعي. العب Outpost Zero وHUSH مجانًا من غير أي تنزيل."
 };
@@ -1097,6 +1137,19 @@ I18N.en={
 "tft.shot1":"The desk: the case file, the forensic reports and the evidence.",
 "tft.shot2":"The board: photographs pinned, red string running between them.",
 "tft.playNote":"Turn your phone sideways to play. Progress saves itself.",
+"tft.vidEyebrow":"Video",
+"tft.vidTitle":"See it before you open it",
+"tft.vidNote":"A short clip from the build that is on the site right now.",
+"tft.g1":"The board: evidence pinned, red string between it.",
+"tft.g2":"The suspects: four files, and one of them did it.",
+"tft.g3":"The documents: the case file and the autopsy report.",
+"tft.g4":"The opening screen: the case starts here.",
+"tft.logEyebrow":"Latest updates",
+"tft.logTitle":"The game keeps changing",
+"tft.log1v":"v0.4 · 7 Dec 2026",
+"tft.log1t":"The game now fits any phone screen: it scales itself, so nothing gets cut off even when the browser bars are showing. Hold the phone upright and it asks you to turn it.",
+"tft.log2v":"First build · 7 Dec 2026",
+"tft.log2t":"First build on the site: one full case, a desk, a board with red string, four suspects and a verdict at the end.",
 "meta.tft":"The Final Trace — a forensic case · Akrvex Games Studio",
 "meta.desc":"Akrvex Games Studio: browser games made by a 13-year-old solo creator with AI tools. Play Outpost Zero and HUSH free, right in your browser."
 };
@@ -1202,6 +1255,19 @@ I18N.fr={
 "tft.shot1":"Le bureau : le dossier, les rapports et les preuves.",
 "tft.shot2":"Le tableau : les photos épinglées, la ficelle rouge entre elles.",
 "tft.playNote":"Tourne ton téléphone à l’horizontale pour jouer. La progression s’enregistre toute seule.",
+"tft.vidEyebrow":"Vidéo",
+"tft.vidTitle":"À voir avant d'ouvrir",
+"tft.vidNote":"Un court extrait de la version qui est sur le site en ce moment.",
+"tft.g1":"Le tableau : les preuves épinglées, la ficelle rouge entre elles.",
+"tft.g2":"Les suspects : quatre dossiers, et un seul est coupable.",
+"tft.g3":"Les documents : le dossier et le rapport d'autopsie.",
+"tft.g4":"L'écran d'ouverture : l'affaire commence ici.",
+"tft.logEyebrow":"Dernières mises à jour",
+"tft.logTitle":"Le jeu évolue",
+"tft.log1v":"v0.4 · 7 déc. 2026",
+"tft.log1t":"Le jeu s'adapte maintenant à tous les écrans de téléphone : il se met à l'échelle, donc rien n'est coupé même quand les barres du navigateur sont visibles. Téléphone à la verticale, il demande de le tourner.",
+"tft.log2v":"Première version · 7 déc. 2026",
+"tft.log2t":"Première version sur le site : une affaire complète, un bureau, un tableau avec de la ficelle rouge, quatre suspects et un verdict à la fin.",
 "meta.tft":"The Final Trace — une affaire criminelle · Akrvex Games Studio",
 "meta.desc":"Akrvex Games Studio : des jeux de navigateur créés par un jeune de 13 ans avec des outils d'IA. Jouez à Outpost Zero et HUSH gratuitement, directement dans le navigateur."
 };
@@ -1307,6 +1373,19 @@ I18N.es={
 "tft.shot1":"El escritorio: el expediente, los informes y las pruebas.",
 "tft.shot2":"El tablero: las fotos clavadas y el hilo rojo entre ellas.",
 "tft.playNote":"Gira el móvil en horizontal para jugar. El progreso se guarda solo.",
+"tft.vidEyebrow":"Vídeo",
+"tft.vidTitle":"Míralo antes de abrirlo",
+"tft.vidNote":"Un clip corto de la versión que está ahora en el sitio.",
+"tft.g1":"El tablero: pruebas clavadas e hilo rojo entre ellas.",
+"tft.g2":"Los sospechosos: cuatro fichas y solo uno lo hizo.",
+"tft.g3":"Los documentos: el expediente y el informe de la autopsia.",
+"tft.g4":"La pantalla de inicio: el caso empieza aquí.",
+"tft.logEyebrow":"Últimas novedades",
+"tft.logTitle":"El juego va cambiando",
+"tft.log1v":"v0.4 · 7 dic 2026",
+"tft.log1t":"El juego ya se ajusta a cualquier pantalla de móvil: se escala solo, así que nada se corta aunque se vean las barras del navegador. Si lo tienes en vertical, te pide girarlo.",
+"tft.log2v":"Primera versión · 7 dic 2026",
+"tft.log2t":"Primera versión en el sitio: un caso completo, un escritorio, un tablero con hilo rojo, cuatro sospechosos y un veredicto al final.",
 "meta.tft":"The Final Trace — un caso forense · Akrvex Games Studio",
 "meta.desc":"Akrvex Games Studio: juegos de navegador creados por un chico de 13 años con herramientas de IA. Juega a Outpost Zero y HUSH gratis, directamente en el navegador."
 };
@@ -1476,6 +1555,7 @@ LOG=[
 var GAME_FILES={outpost:"OutpostZero-v11.0.html",hush:"hush-v4.0.html",tft:"the-final-trace.html"};
 var HUSH_VERSION="v4.0",OUTPOST_VERSION="v11.0";
 /* The Final Trace opens by itself at this instant. */
+var TFT_MEDIA_V=1;
 var TFT_RELEASE=Date.parse("2026-12-10T19:00:00+02:00");
 
 var $=function(s,c){return (c||document).querySelector(s)};
@@ -1661,6 +1741,13 @@ function tftGate(){
     setTxt("cd-s",pad2(s%60));
   }
 }
+function tftMedia(){
+  var v="?v="+TFT_MEDIA_V,els=document.querySelectorAll("[data-tft-media]");
+  for(var i=0;i<els.length;i++){var e=els[i],u=e.getAttribute("data-tft-media");if(u)e.setAttribute("src",u+v);}
+  var vid=document.getElementById("tft-vid");
+  if(vid)vid.setAttribute("poster","assets/tft-poster.webp"+v);
+}
+tftMedia();
 tftGate();
 setInterval(tftGate,1000);
 document.addEventListener("visibilitychange",tftGate);
