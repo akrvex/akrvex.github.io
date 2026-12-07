@@ -35,7 +35,7 @@
 html[lang="ar"]{--display:var(--sans)}
 /* brand name is a Latin wordmark: keep the studio face in every language */
 .brand b,.mark{font-family:'Colister','Impact',var(--sans)!important}
-html[lang="ar"] .brand .sub{letter-spacing:0;text-transform:none;font-size:11px;color:var(--ink-2);font-weight:600}
+html[lang="ar"] .brand .sub{font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:11px;color:var(--ink-2);font-weight:600}
 html[lang="ar"] .brand b{font-size:20px;letter-spacing:.05em;color:var(--ink)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -62,7 +62,7 @@ p{margin:0 0 1em}
   box-shadow:0 6px 20px -8px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.9)}
 .brand .txt{display:block}
 .brand b{display:block;font-family:var(--display);font-size:19px;letter-spacing:.06em;font-weight:400;line-height:1.1}
-.brand .sub{display:block;font-size:9.5px;letter-spacing:.28em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+.brand .sub{display:block;font-family:'Colister','Impact',var(--sans);font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:none;margin-top:1px}
 .nav{display:flex;gap:2px;margin-inline-start:auto}
 .nav a{padding:8px 13px;border-radius:9px;font-size:14.5px;color:var(--ink-2);font-weight:600;transition:.2s}
 .nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
@@ -139,8 +139,8 @@ html[lang="ar"] .sec-h{letter-spacing:0;font-weight:800}
 .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
 .h1{font-family:var(--display);font-size:clamp(52px,10vw,116px);line-height:.86;letter-spacing:.02em;margin:18px 0 0;font-weight:400}
 html[lang="ar"] .h1{font-family:'Colister','Impact',var(--sans);font-weight:400;letter-spacing:.02em;font-size:clamp(46px,10vw,116px);line-height:1.02}
-.h1 em{display:block;font-style:normal;font-size:.33em;letter-spacing:.34em;color:var(--amber);margin-top:.5em;
-  font-family:var(--sans);font-weight:800}
+.h1 em{display:block;font-style:normal;font-size:.4em;letter-spacing:.04em;color:var(--amber);margin-top:.42em;
+  font-family:'Colister','Impact',var(--sans);font-weight:400}
 html[lang="ar"] .h1 em{font-family:var(--sans);font-weight:800;font-size:.36em;letter-spacing:0;color:var(--ink-2);margin-top:.55em}
 .hero .lead{margin-top:22px}
 .hero .row{margin-top:30px}
@@ -247,6 +247,7 @@ html[lang="ar"] label.f{letter-spacing:0}
 footer{border-top:1px solid var(--line);padding:36px 0 46px;color:var(--muted);font-size:13.5px}
 .f-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
 .f-in .brand b{font-size:16px}
+.f-in .cr{font-family:'Colister','Impact',var(--sans);font-size:14px;letter-spacing:.03em;color:var(--ink-2)}
 
 /* ---------- game page ---------- */
 .ghero{position:relative;min-height:clamp(420px,62vh,620px);display:flex;align-items:flex-end;overflow:hidden;
@@ -772,7 +773,7 @@ a:active,.btn:active,.tab:active,.nav a:active,.langs button:active{color:inheri
   <div class="wrap f-in">
     <div class="brand"><span class="mark">A</span><span class="txt"><b>AKRVEX</b><span class="sub" data-i18n="brand.sub">GAMES STUDIO</span></span></div>
     <div data-i18n="footer.tag">ألعاب مستقلة من مصر، تلعب في المتصفح.</div>
-    <div dir="ltr">© <span id="yr">2026</span> Akrvex Games Studio</div>
+    <div dir="ltr" class="cr">© <span id="yr">2026</span> Akrvex Games Studio</div>
   </div>
 </footer>
 
