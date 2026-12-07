@@ -764,6 +764,74 @@ html,body{overflow:hidden!important;background:#070402;height:100%;width:100%}
 #rotate{position:fixed;inset:auto;left:0;top:0;width:100%;height:100%}
 #rotate.on{display:flex}
 
+/* ===================== DESIGN PASS (v0.5) ===================== */
+:root{
+  --t-xs:9px; --t-sm:10.5px; --t-md:12.5px; --t-lg:15px; --t-xl:19px;
+  --shadow-1:0 2px 6px rgba(0,0,0,.30);
+  --shadow-2:0 10px 22px rgba(0,0,0,.42), 0 2px 4px rgba(0,0,0,.28);
+  --shadow-3:0 18px 40px rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.35);
+  --brass:linear-gradient(180deg,#f4dda6 0%,#d9b25a 42%,#b3872c 78%,#8f6a1f 100%);
+  --hair:rgba(255,240,205,.16);
+}
+.paper{box-shadow:var(--shadow-2), inset 0 1px 0 rgba(255,255,255,.55)}
+.paper::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.16;
+  background-image:radial-gradient(rgba(90,64,30,.55) .6px, transparent .7px);background-size:3px 3px;
+  mix-blend-mode:multiply}
+.print{box-shadow:var(--shadow-2)}
+.print .ph::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -18px 26px rgba(40,26,8,.25)}
+.folder{box-shadow:var(--shadow-2), inset 0 1px 0 rgba(255,255,255,.35)}
+.folder::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(120deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%)}
+.obj{filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.obj .paper,.obj .print,.obj .folder{transition:transform .22s cubic-bezier(.2,.8,.3,1), box-shadow .22s ease}
+.obj:active .paper,.obj:active .print,.obj:active .folder{box-shadow:var(--shadow-3)}
+.glassbar{box-shadow:0 12px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -1px 0 rgba(0,0,0,.35)}
+.glassbar::after{content:'';position:absolute;inset:1px 1px auto 1px;height:42%;border-radius:16px 16px 40% 40%;
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0));pointer-events:none}
+.gtab{transition:background .18s ease, color .18s ease, transform .18s ease}
+.gtab:active{transform:scale(.97)}
+.btn{background:var(--brass);box-shadow:0 4px 0 #7d5f1e, 0 10px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.65);
+  border:1px solid rgba(255,240,200,.35)}
+.btn.ghost{background:rgba(80,60,30,.10);border:1px solid rgba(120,96,60,.35);box-shadow:0 2px 8px rgba(0,0,0,.25);color:#e8dcc0}
+.dock-btn{background:var(--brass);box-shadow:0 3px 0 #7d5f1e, 0 8px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.55)}
+.iconbtn{box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 4px 10px rgba(0,0,0,.30)}
+header{box-shadow:0 1px 0 var(--hair)}
+.pin .card{box-shadow:var(--shadow-2);border:1px solid rgba(120,96,60,.30)}
+.pin:hover .card{box-shadow:var(--shadow-3)}
+.shopcard,.mis-card{box-shadow:var(--shadow-2), inset 0 1px 0 rgba(255,255,255,.10)}
+.shopcard .art::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 20px rgba(0,0,0,.30)}
+.cam{box-shadow:0 16px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(180,220,210,.14)}
+@keyframes screenIn{from{opacity:0;transform:translateY(7px) scale(.995)}to{opacity:1;transform:none}}
+#stage.in{animation:screenIn .26s cubic-bezier(.2,.8,.3,1) both}
+@keyframes cardIn{from{opacity:0}to{opacity:1}}
+.paper,.print,.folder,.pin,.shopcard,.mis-card,.cam,.box,.verdict>*{animation:cardIn .3s ease both}
+.desk-inner>*:nth-child(2),.shopgrid>*:nth-child(2),.camgrid>*:nth-child(2),.stagger>*:nth-child(2){animation-delay:.05s}
+.desk-inner>*:nth-child(3),.shopgrid>*:nth-child(3),.camgrid>*:nth-child(3),.stagger>*:nth-child(3){animation-delay:.1s}
+.desk-inner>*:nth-child(4),.shopgrid>*:nth-child(4),.stagger>*:nth-child(4){animation-delay:.15s}
+.desk-inner>*:nth-child(5),.shopgrid>*:nth-child(5){animation-delay:.2s}
+.desk-inner>*:nth-child(6),.shopgrid>*:nth-child(6){animation-delay:.24s}
+.desk-inner>*:nth-child(7),.shopgrid>*:nth-child(7){animation-delay:.28s}
+.desk-inner>*:nth-child(8),.shopgrid>*:nth-child(8){animation-delay:.32s}
+.p-photo svg,.print .ph svg,.mis-card .thumb svg,.cam .frame svg{filter:contrast(1.05) saturate(1.04)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* شاشة العنوان جوه إطار ٨٤٤×٣٩٠ */
+.title{padding:10px 20px;justify-content:center;text-align:center}
+.title .kicker{font-size:9px;letter-spacing:4px}
+.title h1{font-size:32px!important;letter-spacing:-.5px;margin-top:2px;line-height:1}
+.title h2{font-size:16px;margin-top:2px}
+.title .sub{font-size:9.5px;margin-top:4px;letter-spacing:.6px}
+.title .rule{margin:7px auto;width:120px}
+.title .blurb{font-size:10.8px;line-height:1.75;max-width:600px;margin:0 auto}
+.title .go{margin-top:9px;align-self:center;padding:9px 28px;font-size:13px;box-shadow:0 4px 0 #7d5f1e,0 8px 18px rgba(0,0,0,.4)}
+.title .resume{margin-top:5px;align-self:center;font-size:10px}
+.title .stamp2{font-size:14px;padding:2px 8px;border-width:2px;top:10px;inset-inline-start:14px;letter-spacing:2px}
+.title-foot{margin-top:9px;padding-top:0;gap:20px;justify-content:center;border-top:none}
+.title-foot b{font-size:13px}
+.title-foot span{font-size:7.5px}
+.title-ver{margin-top:5px;font-size:7.5px;letter-spacing:1px}
+
 </style>
 </head>
 <body>
@@ -777,6 +845,7 @@ html,body{overflow:hidden!important;background:#070402;height:100%;width:100%}
       <button class="iconbtn" id="btnFull" aria-label="تكبير الشاشة"></button>
       <button class="iconbtn" id="btnSound" aria-label="الصوت"></button>
       <button class="iconbtn" id="btnHelp" aria-label="مساعدة"></button>
+      <button class="iconbtn" id="btnSave" aria-label="حفظ"></button>
       <button class="iconbtn" id="btnMenu" aria-label="القضية"></button>
     </div>
   </header>
@@ -828,7 +897,7 @@ html,body{overflow:hidden!important;background:#070402;height:100%;width:100%}
    القضية كلها بيانات هنا. أي طبقة عرض (2D النهاردة، 3D بكره)
    بتقرا من CASE وما بتلمسش غيرها.
    ========================================================================= */
-const CASE = {
+let CASE = {
   id: '047',
   code: 'قضية ٠٤٧',
   title: 'غرفة التحميض',
@@ -1534,6 +1603,724 @@ ART.magnifier = () => `<svg viewBox="0 0 120 120" style="width:100%;display:bloc
 </script>
 <script>
 /* =========================================================================
+   GEN — مولّد القضايا. حتمي: GEN.case(n) بيرجّع نفس القضية لنفس n.
+   نفس بنية CASE القديمة بالحرف (نفس الـ ids) عشان كل طبقات العرض تشتغل.
+   ========================================================================= */
+const GEN = (function () {
+  const AR = '٠١٢٣٤٥٦٧٨٩';
+  const N = x => String(x).replace(/[0-9]/g, c => AR[+c]);
+  const clk = m => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mi = m % 60; return N(h) + ':' + N((mi < 10 ? '0' : '') + mi); };
+
+  const DAYS = ['الأحد', 'الاتنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+  function rng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), 1 | t);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ---------------- الأسماء ---------------- */
+  const MALE = ['كريم', 'سامي', 'رجب', 'فؤاد', 'حسام', 'طارق', 'عمرو', 'شريف', 'ياسر', 'مصطفى',
+    'أحمد', 'محمود', 'إبراهيم', 'خالد', 'سيد', 'عبد الرحمن', 'هشام', 'وليد', 'أيمن', 'جمال',
+    'رمضان', 'سعيد', 'عصام', 'فتحي', 'كمال', 'لطفي', 'مدحت', 'نبيل', 'هاني', 'أشرف',
+    'بسام', 'تامر', 'ثروت', 'جابر', 'حاتم', 'رفعت', 'سليم', 'صابر', 'عادل', 'مراد'];
+  const FEMALE = ['هدى', 'نور', 'منى', 'سارة', 'دينا', 'مي', 'ياسمين', 'رانيا', 'شيماء', 'أمل',
+    'إيمان', 'هبة', 'نادية', 'سلمى', 'فرح', 'لبنى', 'مروة', 'نهى', 'رشا', 'عبير',
+    'غادة', 'فاطمة', 'كوثر', 'لمياء', 'ماجدة', 'نجوى', 'هند', 'وفاء', 'آية', 'بسنت',
+    'تسنيم', 'جميلة', 'حسناء', 'دعاء', 'رحاب', 'زينب', 'سمر', 'شروق', 'صفاء', 'عزة'];
+  const FAM = ['الشريف', 'فؤاد', 'عبد الحميد', 'عبد الله', 'منصور', 'سليم', 'شاكر', 'حجازي',
+    'الشاذلي', 'بدوي', 'الجندي', 'الخولي', 'الديب', 'رشدي', 'زكي', 'سعد',
+    'شلبي', 'صادق', 'عبد العال', 'عرفة', 'غانم', 'قنديل', 'كامل', 'متولي',
+    'نجيب', 'هلال', 'واصل', 'يوسف', 'أبو زيد', 'البنا', 'التوني', 'الجمل',
+    'الحلواني', 'الخطيب', 'الدسوقي', 'الرشيدي', 'الزيات', 'السقا', 'الشامي', 'الصياد',
+    'الضبع', 'الطاهر', 'العشري', 'الغزالي', 'الفقي', 'القاضي', 'المهدي', 'النجار',
+    'الهواري', 'الوصيف', 'بركات', 'تادرس', 'جرجس', 'حنين', 'درويش', 'رزق',
+    'عوض', 'فرج', 'مبارك', 'نصار'];
+
+  /* ---------------- المهن ---------------- */
+  const JOBS = ['مصور ومؤرشف', 'صاحب استوديو تصوير', 'شريك ووكيل أعمال', 'مساعدة إدارية',
+    'صحفية مستقلة', 'بواب عمارة', 'محاسب قانوني', 'محامي', 'طبيب أسنان', 'صيدلي',
+    'مهندس مدني', 'نجار', 'حداد', 'كهربائي', 'سباك', 'سائق تاكسي',
+    'مندوب مبيعات', 'بائع أقمشة', 'جواهرجي', 'صاحب مقهى', 'طباخ', 'جزار',
+    'خباز', 'ممرض', 'مدرس لغة عربية', 'مدرس رياضيات', 'أستاذ جامعي', 'باحث أثري',
+    'مبرمج', 'مصمم جرافيك', 'خطاط', 'موسيقي', 'ممثل', 'مخرج',
+    'ناقد سينمائي', 'أمين مكتبة', 'موظف أرشيف', 'موظف بنك', 'وسيط عقاري', 'حارس أمن'];
+
+  /* ---------------- أنواع أماكن الجريمة ---------------- */
+  const VENUES = [
+    { name: 'استوديو تصوير', room: 'غرفة التحميض' },
+    { name: 'شقة سكنية', room: 'الصالة' },
+    { name: 'سطح عمارة', room: 'السطح' },
+    { name: 'مستودع', room: 'غرفة البضاعة' },
+    { name: 'مزرعة', room: 'العنبر' },
+    { name: 'مطبعة', room: 'غرفة الماكينات' },
+    { name: 'سينما قديمة', room: 'غرفة العرض' },
+    { name: 'مكتبة', room: 'غرفة المخطوطات' },
+    { name: 'مصنع', room: 'خط الإنتاج' },
+    { name: 'فندق', room: 'الغرفة ٤١٢' },
+    { name: 'معمل تحاليل', room: 'المعمل' },
+    { name: 'سوق', room: 'المخزن الخلفي' },
+    { name: 'نادي ليلي', room: 'غرفة الكاشير' },
+    { name: 'جراج', room: 'الورشة' },
+    { name: 'مدرسة', room: 'غرفة المدرسين' },
+    { name: 'مستشفى', room: 'غرفة الملفات' },
+    { name: 'صيدلية', room: 'المخزن الخلفي' },
+    { name: 'مقهى', room: 'المطبخ' },
+    { name: 'محمصة بن', room: 'المخزن' },
+    { name: 'صالة أفراح', room: 'الممر الخلفي' },
+    { name: 'محطة وقود', room: 'الكشك' },
+    { name: 'مكتب محاماة', room: 'غرفة الأرشيف' },
+    { name: 'شركة مقاولات', room: 'مكتب المدير' },
+    { name: 'مسرح', room: 'غرفة الملابس' },
+    { name: 'برج سكني', room: 'الشقة ٩' }
+  ];
+
+  /* ---------------- الدوافع ---------------- */
+  const MOTIVES = [
+    { id: 'money', label: 'المال والشراكة', hint: 'شريك عايز يخرج من الشركة بفلوس' },
+    { id: 'debt', label: 'دين متأخر', hint: 'قرض مش عارف يسدده' },
+    { id: 'inheritance', label: 'الميراث', hint: 'حصة في بيت قديم' },
+    { id: 'theft', label: 'سرقة', hint: 'حاجة من المكان' },
+    { id: 'revenge', label: 'انتقام شخصي', hint: 'خلاف قديم' },
+    { id: 'coverup', label: 'تغطية فضيحة', hint: 'حاجة مكنتش تطلع' },
+    { id: 'jealousy', label: 'غيرة', hint: 'علاقة قديمة' },
+    { id: 'blackmail', label: 'ابتزاز', hint: 'حد كان بيهدد' },
+    { id: 'land', label: 'أرض متنازع عليها', hint: 'حدود وأوراق' },
+    { id: 'contract', label: 'عقد هيضيع', hint: 'صفقة على وشك' },
+    { id: 'promotion', label: 'ترقية', hint: 'مكان واحد لاتنين' },
+    { id: 'silence', label: 'إسكات شاهد', hint: 'حاجة اتقالت' },
+    { id: 'affair', label: 'علاقة سرية', hint: 'حد عرف' },
+    { id: 'custody', label: 'حضانة', hint: 'خلاف على ولد' },
+    { id: 'gambling', label: 'خسارة قمار', hint: 'ديون متكررة' },
+    { id: 'smuggling', label: 'تهريب', hint: 'شحنة في الطريق' },
+    { id: 'forgery', label: 'تزوير', hint: 'توقيع مش بتاعه' },
+    { id: 'betrayal', label: 'خيانة شراكة', hint: 'اتسرق منه شغله' },
+    { id: 'humiliation', label: 'إهانة قديمة', hint: 'موقف محصلش رد' },
+    { id: 'rivalry', label: 'منافسة', hint: 'نفس العميل' },
+    { id: 'rent', label: 'خلاف إيجار', hint: 'إنذار بالطرد' },
+    { id: 'wages', label: 'أجور متأخرة', hint: 'شهور مش مدفوعة' },
+    { id: 'dismissal', label: 'فصل من الشغل', hint: 'ورقة إنهاء خدمة' },
+    { id: 'secret', label: 'سر قديم', hint: 'ملف مقفول' },
+    { id: 'drugs', label: 'تجارة ممنوعة', hint: 'شحنة مش قانونية' },
+    { id: 'counterfeit', label: 'بضاعة مغشوشة', hint: 'خط إنتاج مقلد' },
+    { id: 'embezzlement', label: 'اختلاس', hint: 'أرقام مش مظبوطة' },
+    { id: 'passport', label: 'أوراق سفر', hint: 'جواز محجوز' },
+    { id: 'extortion', label: 'تهديد', hint: 'رسالة مكتوبة' },
+    { id: 'property', label: 'ملكية محل', hint: 'عقد باطل' }
+  ];
+
+  /* ---------------- أدوات ووثائق ---------------- */
+  const WEAPONS = [
+    { obj: 'تمثال نحاسي', kind: 'blunt' }, { obj: 'مفتاح ربط كبير', kind: 'blunt' },
+    { obj: 'قاعدة مصباح معدنية', kind: 'blunt' }, { obj: 'شمعدان ثقيل', kind: 'blunt' },
+    { obj: 'مطرقة', kind: 'blunt' }, { obj: 'قطعة رخام', kind: 'blunt' },
+    { obj: 'أنبوبة حديد', kind: 'blunt' }, { obj: 'حجر طاحونة', kind: 'blunt' },
+    { obj: 'سكين مطبخ', kind: 'sharp' }, { obj: 'مقص حديقة', kind: 'sharp' },
+    { obj: 'ساطور', kind: 'sharp' }, { obj: 'قطعة زجاج', kind: 'sharp' },
+    { obj: 'سلك معدني رفيع', kind: 'cord' }, { obj: 'حبل قنب', kind: 'cord' },
+    { obj: 'كابل كهرباء', kind: 'cord' }, { obj: 'رباط ستارة', kind: 'cord' }
+  ];
+  const CAUSES = {
+    blunt: ['ضربة واحدة على مؤخرة الراس', 'ضربة على الجانب الشمال من الراس', 'ضربة بأداة ثقيلة على أعلى الراس',
+      'ضربة على الصدر أثرت على القلب', 'ضربة على الكتف نزلت للرقبة'],
+    sharp: ['طعنة واحدة تحت الضلوع', 'جرح قطعي في الرقبة', 'طعنتين في البطن', 'جرح قطعي في الساعد والصدر'],
+    cord: ['خنق بسلك رفيع', 'خنق من الخلف بحبل', 'ضغط على الرقبة بكابل']
+  };
+  const DOC_TYPES = [
+    { id: 'sale', name: 'خطاب بيع', line: 'بيع الحصة وتصفية الشركة' },
+    { id: 'contract', name: 'عقد شراكة', line: 'بند فسخ الشراكة' },
+    { id: 'debt', name: 'إنذار بدين', line: 'مطالبة بسداد قرض' },
+    { id: 'will', name: 'وصية', line: 'تعديل في الورثة' },
+    { id: 'rent', name: 'عقد إيجار', line: 'إنهاء الإيجار' },
+    { id: 'dismiss', name: 'خطاب فصل', line: 'إنهاء خدمة' },
+    { id: 'threat', name: 'رسالة تهديد', line: 'كلام مكتوب بخط اليد' },
+    { id: 'bank', name: 'كشف حساب', line: 'تحويلات مش مبررة' },
+    { id: 'insurance', name: 'وثيقة تأمين', line: 'مبلغ التأمين على المكان' },
+    { id: 'cheque', name: 'شيك مرتجع', line: 'شيك بدون رصيد' },
+    { id: 'blackmail', name: 'ورقة ابتزاز', line: 'مبلغ مطلوب كل شهر' },
+    { id: 'email', name: 'بريد مطبوع', line: 'مراسلات عن الصفقة' }
+  ];
+
+  /* ---------------- المدن والأحياء والشوارع ---------------- */
+  const CITIES = [
+    { name: 'القاهرة', d: ['وسط البلد', 'المعادي', 'الزمالك', 'مدينة نصر', 'مصر الجديدة', 'شبرا', 'الدقي', 'حلوان'] },
+    { name: 'الجيزة', d: ['المهندسين', 'الهرم', 'فيصل', 'إمبابة', 'العجوزة', 'الدقي', 'الشيخ زايد', 'البدرشين'] },
+    { name: 'الإسكندرية', d: ['العطارين', 'المنشية', 'سيدي جابر', 'سبورتنج', 'العجمي', 'المنتزه', 'محرم بك', 'كرموز'] },
+    { name: 'المنصورة', d: ['المشاية', 'شارع الجيش', 'توريل', 'المنصورة الجديدة', 'طلخا', 'ميت حدر', 'دكرنس', 'أجا'] },
+    { name: 'طنطا', d: ['حي البحر', 'سعيد', 'المحطة', 'الجمهورية', 'سيجر', 'حسن راضي', 'كفر الزيات', 'بسيون'] },
+    { name: 'بورسعيد', d: ['الشرق', 'المناخ', 'العرب', 'الزهور', 'بورفؤاد', 'الجنوب', 'الضواحي', 'الغربي'] },
+    { name: 'أسيوط', d: ['الوليدية', 'حي شرطة', 'غرب البلد', 'أبنوب', 'منفلوط', 'ديروط', 'القوصية', 'البداري'] },
+    { name: 'الفيوم', d: ['الحواتم', 'المسلة', 'سنهور', 'إطسا', 'طامية', 'سنورس', 'يوسف الصديق', 'أبشواي'] }
+  ];
+  const STREETS = ['شارع عبد الخالق ثروت', 'شارع طلعت حرب', 'شارع قصر النيل', 'شارع شريف',
+    'شارع عماد الدين', 'شارع الأزهر', 'شارع المعز', 'شارع الجيش',
+    'شارع بورسعيد', 'شارع رمسيس', 'شارع الهرم', 'شارع فيصل',
+    'شارع التحرير', 'شارع البحر الأعظم', 'شارع النيل', 'شارع الجمهورية',
+    'شارع سعد زغلول', 'شارع صفية زغلول', 'شارع محرم بك', 'شارع النبي دانيال',
+    'شارع شامبليون', 'شارع المدابغ', 'شارع الشيخ ريحان', 'شارع الجلاء',
+    'شارع أحمد عرابي', 'شارع ٢٣ يوليو', 'شارع صلاح سالم', 'شارع المنصور',
+    'شارع السد', 'شارع الجيزة'];
+
+  const COATS = ['بيج', 'أسود', 'أزرق كحلي', 'رمادي', 'بني', 'أخضر زيتي'];
+  const HEIGHTS = ['طويل ونحيف', 'متوسط الطول', 'عريض شوية', 'قصير ونحيف'];
+
+  const TITLES = ['{room}', 'ملف {room}', 'ليلة {room}', 'آخر {room}', '{room} — {district}', '{district} — {room}'];
+
+  const SIDS = ['karim', 'huda', 'nour', 'ragab'];
+  const ARTS = ['karim', 'huda', 'nour', 'ragab'];
+
+  /* ---------------- التاريخ ---------------- */
+  function makeDate(n) {
+    const off = (n * 1013) % 4000;
+    const d = new Date(Date.UTC(2019, 0, 1) + off * 86400000);
+    const wd = d.getUTCDay(), day = d.getUTCDate(), mon = d.getUTCMonth(), yr = d.getUTCFullYear();
+    const hours = [21 * 60 + 40, 20 * 60 + 50, 22 * 60 + 15, 23 * 60 + 5, 19 * 60 + 35, 22 * 60 + 40, 21 * 60 + 10];
+    const t0 = hours[n % hours.length];
+    const night = t0 >= 17 * 60;
+    const text = DAYS[wd] + ' ' + N(day) + ' ' + MONTHS[mon] + (night ? '، ليلة ' + DAYS[(wd + 1) % 7] : '');
+    return { d: d, t0: t0, text: text, day: day, mon: mon, year: yr, wd: wd };
+  }
+
+  /* ---------------- المكان ---------------- */
+  function makePlace(n) {
+    const idx = (n * 7919) % 3840000;
+    const cobj = CITIES[idx % CITIES.length];
+    const city = cobj.name;
+    const dist = cobj.d[Math.floor(idx / 8) % cobj.d.length];
+    const st = STREETS[Math.floor(idx / 64) % STREETS.length];
+    const b = 1 + (Math.floor(idx / 1920) % 80);
+    const venue = VENUES[Math.floor(idx / 153600) % 25];
+    return {
+      venue: venue, b: b, street: st, district: dist, city: city,
+      short: 'مبنى ' + N(b) + '، ' + st + '، ' + dist,
+      text: 'مبنى ' + N(b) + '، ' + st + '، ' + dist + '، ' + city,
+      full: venue.name + ' — مبنى ' + N(b) + '، ' + st + '، ' + dist + '، ' + city
+    };
+  }
+
+  /* ---------------- الحالة ---------------- */
+  function build(n) {
+    const r = rng(((n + 1) * 2654435761) >>> 0);
+    const pick = a => a[Math.floor(r() * a.length)];
+    const ri = (a, b) => a + Math.floor(r() * (b - a + 1));
+    const D = makeDate(n), P = makePlace(n), t0 = D.t0, room = P.venue.room;
+
+    const culpritIdx = Math.floor(r() * 4);
+    const famV = pick(FAM);
+    const vg = r() < 0.5 ? 'm' : 'f';
+    const victim = {
+      name: (vg === 'm' ? pick(MALE) : pick(FEMALE)) + ' ' + famV,
+      age: ri(32, 68),
+      job: pick(JOBS)
+    };
+    victim.home = 'شقة صغيرة قريبة من ' + P.venue.name;
+    victim.note = r() < 0.5 ? 'عايش لوحده. مفيش خلافات مسجلة في القسم.' : 'عايش لوحده. عنده ولد واحد بعيد عنه.';
+
+    const weapon = pick(WEAPONS);
+    const cause = pick(CAUSES[weapon.kind]);
+
+    const usedNames = {};
+    usedNames[victim.name] = 1;
+    const mkName = (gender, fam) => {
+      for (let k = 0; k < 80; k++) {
+        const nm = (gender === 'f' ? pick(FEMALE) : pick(MALE)) + ' ' + (fam || pick(FAM));
+        if (!usedNames[nm] && nm !== victim.name) { usedNames[nm] = 1; return nm; }
+      }
+      return 'شخص ' + N(ri(10, 99));
+    };
+
+    const roleDefs = [
+      { rel: 'شريك في المكان', gender: 'm', jobs: ['شريك ووكيل أعمال', 'شريك مؤسس', 'مدير الحسابات'] },
+      { rel: 'قريب الضحية', gender: r() < 0.5 ? 'f' : 'm', jobs: ['مساعدة إدارية', 'طالب دراسات عليا', 'محاسب في شركة'], fam: famV },
+      { rel: 'من معارف الشغل', gender: r() < 0.5 ? 'f' : 'm', jobs: ['صحفي مستقل', 'محامي', 'وسيط عقاري', 'موظف بنك'] },
+      { rel: 'موظف في المكان', gender: 'm', jobs: ['بواب العمارة', 'حارس أمن', 'عامل صيانة'] }
+    ];
+
+    const shoes = [40, 41, 42, 43, 44, 45];
+    const coats = COATS.slice();
+    const heights = HEIGHTS.slice();
+    const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    shuffle(shoes); shuffle(coats); shuffle(heights);
+
+    const alibiPlaces = ['قهوة الندى', 'مقهى النور', 'كافيه وسط البلد', 'مطعم البحر', 'قهوة المحطة'];
+    const otherPlaces = ['الجامعة الأمريكية', 'الشركة', 'المستشفى العام', 'الوردية الليلية', 'محطة القطار', 'بيت العيلة'];
+
+    const suspects = roleDefs.map((rd, i) => {
+      const isC = i === culpritIdx;
+      const nm = mkName(rd.gender, rd.fam);
+      let alibi;
+      if (isC) {
+        alibi = { label: 'حجة القهوة', place: pick(alibiPlaces), from: t0 - 55, to: t0 + 65, kind: 'false', record: 'إيصال طلب واحد', corr: 'الويتر' };
+      } else {
+        const k = pick(['attendance', 'videocall', 'shift', 'hospital', 'travel']);
+        if (k === 'attendance') alibi = { label: 'سجل الحضور', place: pick(otherPlaces), from: t0 - 160, to: t0 + 50, kind: k, record: 'سجل البوابة الإلكتروني', corr: 'زميل' };
+        else if (k === 'videocall') alibi = { label: 'مكالمة فيديو', place: 'أونلاين مع فريق الشغل', from: t0 - 5, to: t0 + 42, kind: k, record: 'تسجيل على سيرفر الشركة', corr: 'محرر' };
+        else if (k === 'shift') alibi = { label: 'وردية ليلية', place: pick(otherPlaces), from: t0 - 120, to: t0 + 120, kind: k, record: 'ماكينة البصمة', corr: 'المشرف' };
+        else if (k === 'hospital') alibi = { label: 'زيارة مستشفى', place: pick(otherPlaces), from: t0 - 90, to: t0 + 70, kind: k, record: 'تذكرة دخول موقعة', corr: 'ممرض' };
+        else alibi = { label: 'رحلة', place: 'قطار الإسكندرية', from: t0 - 200, to: t0 + 100, kind: k, record: 'تذكرة قطار مختومة', corr: 'كمسري' };
+      }
+      return {
+        i: i, id: SIDS[i], name: nm, age: ri(24, 62), job: pick(rd.jobs), rel: rd.rel,
+        isC: isC, alibi: alibi, motive: pick(MOTIVES),
+        shoe: shoes[i], coat: coats[i], height: heights[i],
+        phone: '٠١٠' + N(ri(10000000, 99999999)),
+        red: r() < 0.5,
+        home: i === 1 ? 'قريب من ' + victim.name : pick(['الجيزة', 'المعادي', 'شبرا', 'مدينة نصر', 'الدقي']) + ' — ' + N(ri(10, 40)) + ' دقيقة بالعربية'
+      };
+    });
+
+    const C = suspects[culpritIdx];
+    const docType = pick(DOC_TYPES);
+    const others = suspects.filter(s => !s.isC);
+
+    const T = {
+      deathFrom: t0, deathTo: t0 + 30,
+      lastCall: t0 - 2, phoneOff: t0 + 1,
+      entry: t0 + 4, exit: t0 + 26,
+      register: t0 + 2, order: t0 - 35, left: t0 - 10,
+      seenIn: t0 + 5, seenOut: t0 + 24,
+      earlier: t0 - 134
+    };
+
+    const wrongText = {};
+    others.forEach(s => {
+      wrongText[s.id] = s.name + ' كان في ' + s.alibi.place + ' من ' + clk(s.alibi.from) + ' لـ ' + clk(s.alibi.to) +
+        '، و' + s.alibi.record + ' بيثبت كده، و' + s.alibi.corr + ' شاهد عليه. مفيش أي أثر من أثره في ' + room + '.';
+    });
+
+    const link = (id, a, b, thread, color, title, text) => ({ id: id, a: a, b: b, thread: thread, color: color, title: title, text: text });
+    const items = [];
+
+    suspects.forEach(s => {
+      const alibiQ = s.isC
+        ? '«كنت في ' + s.alibi.place + ' اللي قصاد المكان من ' + clk(s.alibi.from) + ' لحد ' + clk(s.alibi.to) + '. الفاتورة معايا. ' + victim.name + ' كان صاحبي، وآخر مكالمة بينا كانت في شغل الأسبوع الجاي.»'
+        : '«كنت في ' + s.alibi.place + ' من ' + clk(s.alibi.from) + ' لـ ' + clk(s.alibi.to) + '. ' + s.alibi.record + ' هيوريك بنفسك، و' + s.alibi.corr + ' كان معايا.»';
+      items.push({
+        id: s.id, kind: 'suspect', tab: 'suspects', art: ARTS[s.i],
+        label: s.name, title: s.name, sub: N(s.age) + ' سنة · ' + s.rel,
+        chip: 'ملف متهم',
+        snip: s.isC
+          ? 'بيقول إنه كان في ' + s.alibi.place + ' وقت الحادثة. عارف تفاصيل مكانش المفروض يعرفها.'
+          : 'عنده دافع قديم، بس سجله بيقول إنه كان بعيد وقت الوفاة.',
+        body: [
+          { t: 'kv', k: 'السن', v: N(s.age) + ' سنة' },
+          { t: 'kv', k: 'المهنة', v: s.job },
+          { t: 'kv', k: 'السكن', v: s.home },
+          { t: 'p', x: s.i === 0 ? 'شريك ' + victim.name + ' في ' + P.venue.name + ' من ' + N(ri(4, 12)) + ' سنين، ومموّل جزء كبير من المكان.'
+                    : s.i === 1 ? 'قريب ' + victim.name + '، بيساعده في الشغل وبيسأل عليه كل أسبوع.'
+                    : s.i === 2 ? 'اتعرف على ' + victim.name + ' قبل ' + N(ri(1, 5)) + ' سنين، وعلاقتهم شغل مش أكتر.'
+                    : 'بيشتغل في ' + P.venue.name + ' من ' + N(ri(1, 9)) + ' سنين، وماسك مفاتيح المكان.' },
+          { t: 'q', x: alibiQ },
+          { t: 'kv', k: 'مقاس الجزمة', v: N(s.shoe) },
+          { t: 'kv', k: 'الوصف', v: s.height + ' — بيلبس معطف ' + s.coat },
+          { t: 'kv', k: 'الرقم', v: s.phone },
+          { t: 'note', x: s.isC
+              ? 'سألته عن ' + weapon.obj + ' قبل ما حد يقوله إن ده اللي ضرب به. الحاجة دي مكانتش في أي بيان.'
+              : (s.red ? 'عليه ديون صغيرة (' + N(ri(15, 90)) + ' ألف) ومتشاكل مع ' + victim.name + ' على فلوس، بس ده مش وقته.' : 'بصماته في المكان عادي، لأنه بيتردد عليه كتير.') }
+        ]
+      });
+    });
+
+    items.push({
+      id: 'call_log', kind: 'doc', tab: 'docs', art: 'calllog',
+      label: 'سجل المكالمات', title: 'سجل مكالمات ' + victim.name,
+      sub: 'خط ' + victim.name + ' — ' + D.text.split('،')[0], chip: 'وثيقة',
+      snip: 'آخر مكالمة واردة ' + clk(T.lastCall) + ' من رقم مسجل باسم ' + C.name + '.',
+      body: [
+        { t: 'kv', k: clk(T.earlier - 40), v: 'صادر — ' + others[0].name + ' — ' + N(ri(1, 5)) + ':' + N(ri(10, 59)) + ' دقيقة' },
+        { t: 'kv', k: clk(T.lastCall), v: 'وارد — ' + C.phone + ' — ' + C.name + ' — ٠:٤٠ ثانية' },
+        { t: 'kv', k: clk(T.phoneOff), v: 'التليفون اتقفل — إغلاق يدوي' },
+        { t: 'kv', k: clk(T.exit + 4), v: 'وارد من ' + others[1].name + ' — ' + N(ri(1, 3)) + ' دقيقة' },
+        { t: 'p', x: 'المكالمة الأخيرة جت من رقم ' + C.name + '، واللي كلمه كان قريب منه في نفس الدقايق.' },
+        { t: 'note', x: 'المكالمة مدتها ٤٠ ثانية بس — مش مكالمة شغل، دي مكالمة «أنا تحت، افتح».' }
+      ]
+    });
+
+    items.push({
+      id: 'cafe_receipt', kind: 'doc', tab: 'docs', art: 'receipt',
+      label: 'إيصال ' + C.alibi.place, title: 'إيصال ' + C.alibi.place,
+      sub: 'طاولة ' + N(ri(2, 12)) + ' — ' + D.text.split('،')[0], chip: 'وثيقة',
+      snip: 'طلب واحد الساعة ' + clk(T.order) + '. مفيش أي طلب تاني بعد كده.',
+      body: [
+        { t: 'kv', k: 'المكان', v: C.alibi.place + ' — ' + N(ri(150, 600)) + ' متر من ' + P.short },
+        { t: 'kv', k: 'الوقت', v: clk(T.order) },
+        { t: 'kv', k: 'الطلب', v: pick(['شاي + قهوة تركي', 'قهوة مظبوط + ساندوتش', 'شاي بالنعناع', 'نسكافيه + مياه']) + ' — ' + N(ri(35, 120)) + ' جنيه — كاش' },
+        { t: 'p', x: 'الإيصال بيثبت إن ' + C.name + ' دخل ' + C.alibi.place + '، مش إنه قعد فيها.' },
+        { t: 'note', x: 'طلب واحد في ' + N(ri(60, 90)) + ' دقيقة قعدة، والجاكت فضل على الكرسي. حد ساب مكانه ورجع.' }
+      ]
+    });
+
+    items.push({
+      id: 'visitor_register', kind: 'doc', tab: 'docs', art: 'register',
+      label: 'دفتر الزوار', title: 'دفتر زوار ' + P.venue.name,
+      sub: P.short + ' — ' + D.text.split('،')[0], chip: 'وثيقة',
+      snip: 'سطر الساعة ' + clk(T.register) + ' مكتوب بقلم تاني: «زائر — ' + C.name.charAt(0) + '. …».',
+      body: [
+        { t: 'kv', k: clk(T.earlier), v: others[1].name + ' — زيارة عادية — خروج ' + clk(T.earlier + 24) },
+        { t: 'kv', k: clk(T.register), v: 'زائر — «' + C.name.charAt(0) + '. …» — السطر ناقص' },
+        { t: 'kv', k: clk(T.exit + 2), v: 'زائر — البطاقة اتسلّمت' },
+        { t: 'p', x: 'السطر اللي فيه اسم ' + C.name + ' مكتوب بقلم مختلف وبخط مستعجل، وكأن اللي كتبه كان متوتر.' },
+        { t: 'note', x: 'البواب قال إنه ميعرفهوش. الدفتر بيقول العكس.' }
+      ]
+    });
+
+    items.push({
+      id: 'sale_letter', kind: 'doc', tab: 'docs', art: 'letter',
+      label: docType.name, title: docType.name + ' — ' + victim.name,
+      sub: 'مكتب المحامي — ' + MONTHS[D.mon] + ' ' + N(D.day), chip: 'وثيقة',
+      snip: docType.line + ' — والاسم اللي في الوثيقة ' + C.name + '.',
+      body: [
+        { t: 'kv', k: 'النوع', v: docType.name },
+        { t: 'kv', k: 'الطرف التاني', v: C.name },
+        { t: 'kv', k: 'المبلغ', v: N(ri(2, 90)) + '٠ ألف جنيه' },
+        { t: 'p', x: docType.line + '. الوثيقة بتورّي إن ' + C.name + ' كان هيخسر حاجة كبيرة لو الحكاية كمّلت.' },
+        { t: 'kv', k: 'التاريخ', v: N(D.day) + ' ' + MONTHS[D.mon] + ' ' + N(D.year) },
+        { t: 'note', x: 'الوثيقة دي بتدي الدافع، مش بتدي إدانة. لازم اللي في الوثيقة يبقى هو نفسه اللي في المكان.' }
+      ]
+    });
+
+    items.push({
+      id: 'waiter_statement', kind: 'doc', tab: 'docs', art: 'waiter',
+      label: 'أقوال الويتر', title: 'أقوال ويتر ' + C.alibi.place,
+      sub: 'محضر استماع — ' + D.text.split('،')[0], chip: 'وثيقة',
+      snip: '«طلب واحد الساعة ' + clk(T.order) + '، وساب الجاكت على الكرسي ومشي ' + clk(T.left) + '.»',
+      body: [
+        { t: 'q', x: '«قاعد في الركن من ' + clk(T.order) + '. طلب حاجة واحدة بس. حوالي ' + clk(T.left) + ' شفته بيمشي بسرعة، والجاكت فضل على الكرسي لحد ما المحل قفل.»' },
+        { t: 'kv', k: 'الوصف', v: C.height + '، معطف ' + C.coat },
+        { t: 'p', x: 'الوصف اللي قاله الويتر مطابق لوصف ' + C.name + ' بالحرف.' },
+        { t: 'note', x: 'الويتر ميعرفش إن اللي مشي رجع تاني بعد ساعة ياخد الجاكت.' }
+      ]
+    });
+
+    items.push({
+      id: 'doorman_statement', kind: 'doc', tab: 'docs', art: 'doorman',
+      label: 'أقوال البواب', title: 'أقوال ' + suspects[3].name,
+      sub: 'محضر استماع — ' + D.text.split('،')[0], chip: 'وثيقة',
+      snip: 'شاف راجل بمعطف ' + C.coat + ' يدخل ' + clk(T.seenIn) + ' ويخرج ' + clk(T.seenOut) + ' شايل حاجة.',
+      body: [
+        { t: 'q', x: '«قاعد في الكشك زي كل يوم. حوالي ' + clk(T.seenIn) + ' شفت راجل ' + C.height + ' بمعطف ' + C.coat + ' داخل. خرج تاني ' + clk(T.seenOut) + ' شايل حاجة تحت إبطه. مفتكرش إني شفته قبل كده.»' },
+        { t: 'kv', k: 'الوصف', v: 'معطف ' + C.coat + ' — ' + C.height },
+        { t: 'p', x: 'البواب بيقول إنه ميعرفش الراجل، بس دفتر الزوار فيه اسمه في نفس الدقيقة.' },
+        { t: 'note', x: 'البواب بيحكي عن ' + weapon.obj + ' وكأنه شافه، وهو مكانش في ' + room + '.' }
+      ]
+    });
+
+    items.push({
+      id: 'photo_door', kind: 'photo', tab: 'scene', art: 'door',
+      label: 'صورة الباب', title: 'صورة باب ' + room,
+      sub: 'مسرح الجريمة — ' + P.short, chip: 'صورة',
+      snip: 'الباب سليم، مفيش كسر ولا أثر عنف على القفل.',
+      body: [
+        { t: 'kv', k: 'القفل', v: 'سليم — مفيش خدوش ولا أثر عتلة' },
+        { t: 'kv', k: 'الإطار', v: 'مفيش أي كسر في الخشب' },
+        { t: 'p', x: 'اللي دخل ' + room + ' دخل من الباب، والباب مكانش مقفول بالسلسلة. يعني ' + victim.name + ' فتح له بنفسه.' },
+        { t: 'note', x: 'اللي الضحية بيفتح له بنفسه في الوقت ده بالليل، يبقى يعرفه.' }
+      ]
+    });
+
+    items.push({
+      id: 'photo_darkroom', kind: 'photo', tab: 'scene', art: 'darkroom',
+      label: 'صورة ' + room, title: 'صورة ' + room,
+      sub: 'مسرح الجريمة — ' + P.short, chip: 'صورة',
+      snip: 'الدرج مفتوح، والأوراق مبعترة، وحاجة شخصية اتكسرت على المكتب.',
+      body: [
+        { t: 'kv', k: 'الدرج', v: 'مفتوح — مفيهوش أثر عنف' },
+        { t: 'kv', k: 'الأوراق', v: 'مبعترة على المكتب، ناقص ملف واحد' },
+        { t: 'p', x: 'اللي دخل كان بيدور على حاجة معينة وعارف مكانها. الدرج اتفتح بسرعة، من غير ما يتكسر.' },
+        { t: 'note', x: 'في ' + room + ' صورة قديمة لـ ' + victim.name + ' مع ' + C.name + '، والوش اتشطّب بقلم أحمر.' }
+      ]
+    });
+
+    items.push({
+      id: 'cctv', kind: 'photo', tab: 'scene', art: 'cctv',
+      label: 'لقطة الكاميرا', title: 'تسجيل كاميرا ' + P.venue.name,
+      sub: 'كاميرا المدخل — ' + D.text.split('،')[0], chip: 'تسجيل',
+      snip: clk(T.entry) + ' راجل بمعطف ' + C.coat + ' يدخل. ' + clk(T.exit) + ' يخرج شايل حاجة.',
+      body: [
+        { t: 'kv', k: clk(T.entry), v: 'راجل بمعطف ' + C.coat + ' — ' + C.height + ' — يدخل من الباب الرئيسي' },
+        { t: 'kv', k: clk(T.exit), v: 'نفس الراجل يخرج شايل حاجة تحت إبطه' },
+        { t: 'kv', k: 'الوش', v: 'مش واضح — الكاميرا قديمة ومثبتة على ارتفاع عالي' },
+        { t: 'p', x: 'اللقطة بتثبت إن راجل بمعطف ' + C.coat + ' دخل وخرج في نفس الدقايق. لوحدها بتقول «حد»، مش «مين».' },
+        { t: 'note', x: 'المعطف اللي في الكاميرا هو نفس المعطف اللي عليه أثر في المعمل.' }
+      ]
+    });
+
+    items.push({
+      id: 'photo_camera', kind: 'photo', tab: 'scene', art: 'camera',
+      label: 'أداة الجريمة', title: 'أداة الجريمة — ' + weapon.obj,
+      sub: 'مسرح الجريمة — ' + P.short, chip: 'صورة',
+      snip: weapon.obj + ' اتلقى في ' + room + '، وعليه دم ' + victim.name + '.',
+      body: [
+        { t: 'kv', k: 'الأداة', v: weapon.obj },
+        { t: 'kv', k: 'عليها', v: 'دم — متوافق مع ' + victim.name },
+        { t: 'kv', k: 'مكانها', v: 'على الأرض جنب المكتب، متغطية شوية' },
+        { t: 'p', x: 'الأداة دي مش من عدة الشغل. اللي جابها دخل بيها، أو خدها من المكان نفسه.' },
+        { t: 'note', x: 'اللي ضرب نزل مرة واحدة بس. مفيش أثر مقاومة على إيد ' + victim.name + '.' }
+      ]
+    });
+
+    items.push({
+      id: 'autopsy', kind: 'report', tab: 'files', art: 'autopsy',
+      label: 'تقرير الطب الشرعي', title: 'تقرير الطب الشرعي',
+      sub: 'مصلحة الطب الشرعي — د. ' + pick(FAM), chip: 'ملف القضية',
+      snip: 'الوفاة بين ' + clk(T.deathFrom) + ' و' + clk(T.deathTo) + '. ' + cause + '. مفيش مقاومة.',
+      body: [
+        { t: 'kv', k: 'الوفاة', v: 'بين ' + clk(T.deathFrom) + ' و' + clk(T.deathTo) },
+        { t: 'kv', k: 'السبب', v: cause },
+        { t: 'kv', k: 'الأداة', v: 'متوافقة مع ' + weapon.obj },
+        { t: 'kv', k: 'المقاومة', v: 'مفيش أثر مقاومة تحت الأظافر ولا في الساعد' },
+        { t: 'p', x: 'الضربة واحدة. اللي عملها كان واقف ورا ' + victim.name + ' وقريب منه، وده اللي خلى المقاومة مستحيلة.' },
+        { t: 'note', x: 'الوفاة جوه نص ساعة. أي حركة بعد ' + clk(T.deathTo) + ' مش بتخص الجريمة.' }
+      ]
+    });
+
+    items.push({
+      id: 'lab_report', kind: 'report', tab: 'files', art: 'lab',
+      label: 'المعمل الجنائي', title: 'تقرير المعمل الجنائي',
+      sub: 'قسم الألياف والآثار — معمل الأدلة', chip: 'ملف القضية',
+      snip: 'ألياف معطف ' + C.coat + ' على حلقة الباب، وأثر حذاء مقاس ' + N(C.shoe) + ' في المكان.',
+      body: [
+        { t: 'kv', k: 'ألياف', v: 'صوف لونه ' + C.coat + '، عالقة في حلقة الباب — مطابق لمعطف شتوي رجالي' },
+        { t: 'kv', k: 'أثر حذاء', v: 'مقاس ' + N(C.shoe) + '، نقش نعل مستورد، في أرضية ' + room },
+        { t: 'kv', k: 'الأداة', v: 'آثار معدنية متوافقة مع ' + weapon.obj },
+        { t: 'kv', k: 'بصمات', v: victim.name + ' و' + others[0].name.split(' ')[0] + ' و' + others[1].name.split(' ')[0] + ' على المكتب — مفيش بصمة رابعة واضحة' },
+        { t: 'p', x: 'اللي دخل كان لابس معطف ' + C.coat + ' ومقاس جزمة ' + N(C.shoe) + '، ومشي في أرضية ' + room + ' وهو خارج.' },
+        { t: 'note', x: 'مقاس ' + N(C.shoe) + ' ولون ' + C.coat + ' — الاتنين موجودين في ملف واحد بس من الأربعة.' }
+      ]
+    });
+
+    const links = [
+      link('d1', 'photo_door', 'autopsy', 'access', 'red', 'الضيف كان يعرفه',
+        'الباب مكانش مكسور و' + victim.name + ' مكانش بيقاوم. يعني هو اللي فتح الباب، واللي ضربه كان واقف وراه وقريب منه.'),
+      link('d2', 'call_log', 'autopsy', 'time', 'red', 'آخر مكالمة جوه نافذة الوفاة',
+        'آخر مكالمة ' + clk(T.lastCall) + '، التليفون اتقفل ' + clk(T.phoneOff) + '، والوفاة بين ' + clk(T.deathFrom) + ' و' + clk(T.deathTo) + '. اللي كلمه آخر مرة كان قريب منه في نفس الدقايق.'),
+      link('d3', 'call_log', 'sale_letter', 'motive', 'brown', 'الدافع: ' + docType.line,
+        'الرقم اللي اتصل مسجل باسم ' + C.name + '، والوثيقة بتقول إن ' + docType.line + '. عنده سبب يوقف الحكاية قبل ما تخلص.'),
+      link('d4', 'sale_letter', 'photo_darkroom', 'motive', 'brown', 'الخلاف مش فلوس بس',
+        'في ' + room + ' صورة قديمة لـ ' + victim.name + ' مع ' + C.name + '، والوش اتشطّب بقلم أحمر. اللي كان باصص على الصورة دي كان بيفكر في حاجة تانية غير الفلوس.'),
+      link('d5', 'doorman_statement', 'cctv', 'access', 'red', 'الراجل اللي البواب شافه',
+        'نفس الوصف بالحرف: معطف ' + C.coat + '، ' + C.height + '، دخل ' + clk(T.entry) + ' وخرج ' + clk(T.exit) + '. البواب والكاميرا بيتكلموا عن نفس الشخص.'),
+      link('d6', 'visitor_register', 'doorman_statement', 'access', 'red', 'البواب مش دقيق',
+        'قال إنه ميعرفهوش، بس دفتر الزوار فيه سطر ' + clk(T.register) + ': «زائر — ' + C.name.charAt(0) + '. …». يعني الراجل المجهول ليه اسم، والبواب شافه بيتكتب.'),
+      link('d7', 'cafe_receipt', 'waiter_statement', 'alibi', 'red', 'حجة القهوة وقعت',
+        'طلب واحد الساعة ' + clk(T.order) + '، والجاكت فضل على الكرسي. الفاتورة بتثبت إن ' + C.name + ' دخل ' + C.alibi.place + '، مش إنه قعد فيها لحد ما الحكاية خلصت.'),
+      link('d8', 'lab_report', 'cctv', 'trace', 'red', 'المعطف دخل ' + room,
+        'ألياف معطف ' + C.coat + ' في حلقة الباب، وأثر حذاء مقاس ' + N(C.shoe) + ' في أرضية ' + room + '. نفس المعطف اللي في الكاميرا كان جوه الغرفة.'),
+      link('d9', 'photo_camera', 'lab_report', 'trace', 'brown', 'أداة الجريمة',
+        weapon.obj + ' اتلقى في ' + room + ' وعليه دم ' + victim.name + '، وآثاره المعدنية متوافقة مع الأداة اللي في تقرير المعمل.'),
+      link('d10', 'waiter_statement', 'call_log', 'time', 'brown', 'اتصل وهو في الطريق',
+        'ساب ' + C.alibi.place + ' ' + clk(T.left) + '، واتصل بـ ' + victim.name + ' ' + clk(T.lastCall) + '، ودخل ' + P.short + ' ' + clk(T.entry) + '. المكالمة كانت «أنا تحت، افتح».')
+    ];
+
+    const threads = [
+      { id: 'access', title: 'مين دخل ' + P.venue.name + '؟', links: ['d1', 'd5', 'd6'] },
+      { id: 'time', title: 'آخر خمس دقايق', links: ['d2', 'd10'] },
+      { id: 'trace', title: 'اللي فضل في ' + room, links: ['d8', 'd9'] },
+      { id: 'alibi', title: 'حجة ' + C.alibi.place, links: ['d7'] },
+      { id: 'motive', title: 'الدافع', links: ['d3', 'd4'] }
+    ];
+
+    const evOptions = [
+      { id: 'visitor_register', label: 'دفتر الزوار', hint: 'سطر ' + clk(T.register) },
+      { id: 'lab_report', label: 'تقرير المعمل', hint: 'ألياف ' + C.coat + ' ومقاس ' + N(C.shoe) },
+      { id: 'cctv', label: 'لقطة الكاميرا', hint: clk(T.entry) + ' و' + clk(T.exit) },
+      { id: 'cafe_receipt', label: 'الإيصال', hint: 'طلب واحد ' + clk(T.order) },
+      { id: 'call_log', label: 'سجل الاتصالات', hint: clk(T.lastCall) },
+      { id: 'sale_letter', label: docType.name, hint: docType.line }
+    ];
+    const wrongEvidence = {};
+    evOptions.forEach(e => {
+      if (e.id === 'lab_report' || e.id === 'visitor_register') return;
+      if (e.id === 'cctv') wrongEvidence.cctv = 'اللقطة بتثبت إن راجل بمعطف ' + C.coat + ' دخل، بس الوش مش واضح. لوحدها بتقول «حد» مش «مين».';
+      if (e.id === 'cafe_receipt') wrongEvidence.cafe_receipt = 'الإيصال بيسقط حجة ' + C.name + '، بس مش بيثبت إنه كان في ' + room + '.';
+      if (e.id === 'call_log') wrongEvidence.call_log = 'المكالمة بتثبت إنه كلمه قبل الوفاة بدقيقتين. ده قريب، بس مش دليل إنه دخل.';
+      if (e.id === 'sale_letter') wrongEvidence.sale_letter = 'الوثيقة بتدي الدافع، مش بتدي إدانة. محتاج حاجة تربط ' + C.name + ' بالمكان نفسه.';
+    });
+
+    const uniqM = [];
+    [C.motive].concat(others.map(s => s.motive)).forEach(m => { if (!uniqM.find(x => x.id === m.id)) uniqM.push({ id: m.id, label: m.label, hint: m.hint }); });
+    while (uniqM.length < 4) { const m = MOTIVES.find(x => !uniqM.find(y => y.id === x.id)); uniqM.push({ id: m.id, label: m.label, hint: m.hint }); }
+
+    const wrongMotive = {};
+    uniqM.forEach(m => {
+      if (m.id === C.motive.id) return;
+      const owner = others.find(s => s.motive.id === m.id);
+      wrongMotive[m.id] = owner
+        ? 'الدافع ده بتاع ' + owner.name + '، مش بتاع اللي دخل ' + room + '.'
+        : 'مفيش أي ورقة ولا شهادة تربط الدافع ده بـ ' + C.name + '.';
+    });
+
+    return {
+      generated: true,
+      n: n,
+      id: 'C' + (1000 + n),
+      code: 'قضية ' + N(1000 + ((n * 7919) % 9000)),
+      title: pick(TITLES).replace('{room}', room).replace('{district}', P.district),
+      unit: 'وحدة التحقيق الجنائي — مكتب المحقق',
+      date: D.text,
+      place: P.text,
+      venue: P.venue.name,
+      room: room,
+      brief: [
+        victim.name + '، ' + N(victim.age) + ' سنة، ' + victim.job + '. اتلقى ' + cause + ' جوه ' + room + ' في ' + P.venue.name + '، بين ' + clk(T.deathFrom) + ' و' + clk(T.deathTo) + '.',
+        'الباب مكانش مكسور، والشباك مقفول من جوه، وأداة الجريمة (' + weapon.obj + ') اتلقيت في المكان. اللي عملها كان عارف المكان.',
+        'أربعة أسماء على مكتبك. واحد منهم بس الدليل بيقفل عليه. رتّب الخيوط على السبورة، وبعدين وجّه الاتهام.'
+      ],
+      victim: {
+        name: victim.name, age: N(victim.age) + ' سنة', job: victim.job,
+        home: victim.home, note: victim.note
+      },
+      items: items,
+      links: links,
+      threads: threads,
+      accusation: {
+        suspects: SIDS.slice(),
+        evidence: evOptions,
+        motives: uniqM,
+        solution: { suspect: C.id, evidence: ['lab_report', 'visitor_register'], motive: C.motive.id },
+        wrongEvidence: wrongEvidence,
+        wrongSuspect: wrongText,
+        wrongMotive: wrongMotive
+      },
+      truth: {
+        n: n, culprit: C.id, culpritName: C.name, motive: C.motive.id, decisive: 'lab_report',
+        supports: ['visitor_register', 'cctv', 'call_log'],
+        date: D.text, dateKey: D.year + '-' + (D.mon + 1) + '-' + D.day + ' ' + clk(t0),
+        place: P.text, placeKey: [P.venue.name, P.b, P.street, P.district, P.city].join('|'),
+        weapon: weapon.obj, cause: cause
+      },
+      look: suspects.map(s => ({ shoe: s.shoe, coat: s.coat, height: s.height })),
+      theme: {
+        paper: ['#f3e9d6', '#f6efdd', '#ece2c9', '#f4ecd8', '#efe3c8'][n % 5],
+        paper2: ['#e8dcc2', '#ece2cc', '#dfd2b2', '#e7dabd', '#e2d5b6'][n % 5],
+        stamp: ['#8d2a20', '#7a2b1f', '#6f2f22', '#5d2a1e'][n % 4]
+      },
+      court: [
+        { q: 'المحقق بيقول إن المتهم كان في ' + C.alibi.place + ' وقت الجريمة. عندك إيه؟',
+          a: ['الإيصال ' + clk(T.order) + ' وطلب واحد بس. الجاكت فضل على الكرسي، والويتر شاهد إنه مشي ' + clk(T.left) + '.',
+              'عندي كاميرا المحل، بس مش واضحة.',
+              'عندي إنه كان بيكلم الضحية قبلها بدقيقتين، وده طبيعي بين شركاء.',
+              'مش محتاج أقول حاجة، المحضر كفاية.'],
+          s: [1, 0, 0, 0],
+          r: ['النيابة سكتت. الإيصال بقى دليل على الغياب مش الحضور.', 'الدفاع هيسأل: مين في الصورة؟', 'ده مش بيحطّه في المكان.', 'المحكمة مش بتقرا محاضر من غير شاهد.'] },
+        { q: 'الدفاع: البواب قال إنه ميعرفش الراجل اللي طلع. يعني مفيش إثبات إن المتهم دخل.',
+          a: ['دفتر الزوار فيه سطر ' + clk(T.register) + ' باسمه، والبواب سجّله بعد ما أنكر.',
+              'البواب راجل كبير وممكن ينسى.',
+              'المتهم نفسه قال إنه ميعرفش البواب.',
+              'مفيش داعي نصدق البواب أصلاً.'],
+          s: [1, 0, 0, 0],
+          r: ['القاعة سمعت السطر ده. البواب اتلخبط.', 'ده بيخدم الدفاع.', 'ده مش بيرد على السؤال.', 'كده بتشكك في شاهدك انت.'] },
+        { q: 'الدفاع: الألياف ممكن تكون من أي معطف ' + C.coat + ' في البلد. ده مش دليل.',
+          a: ['الألياف في حلقة الباب، وأثر مقاس ' + N(C.shoe) + ' في أرضية ' + room + '، والراجل في الكاميرا بنفس الوصف.',
+              'الألياف نادرة ومش موجودة غير عنده.',
+              'المتهم عنده معطف ' + C.coat + '، وده كفاية.',
+              'التحليل بتاع المعمل مش دقيق دايماً.'],
+          s: [1, 0, 0, 0],
+          r: ['تلات حاجات مع بعض بقت سلسلة، مش حاجة واحدة.', 'ده ادعاء مش موجود في التقرير.', 'الدفاع هيقول نص البلد عنده معطف.', 'كده بتهدّي دليلك بنفسك.'] }
+      ],
+      verdict: {
+        guiltyTitle: C.name + ' — ' + C.motive.label,
+        g1: 'في ' + D.text + '، ' + C.name + ' ساب معطفه على كرسي في ' + C.alibi.place + ' وقال للويتر «هتصل وأرجع». بعدها بكام دقيقة اتصل بـ ' + victim.name + ' (' + clk(T.lastCall) + ') وقاله «أنا تحت». ' + victim.name + ' فتح له الباب بنفسه — مكانش غريب عليه. طلعوا ' + room + '، ولقى الورقة اللي فيها ' + docType.line + '، ففهم إن الحكاية مش هتعدي.',
+        g2: 'الضربة جت من ورا. ' + weapon.obj + ' نزل مرة واحدة، ومشي معاه هو والملف. نزل ' + clk(T.exit) + '، رجّع بطاقة الزائر ' + clk(T.exit + 2) + '، ورجع ' + C.alibi.place + ' يقعد خمس دقايق عشان الفاتورة تبان دليل حضور.',
+        chain: [
+          'الإيصال الساعة ' + clk(T.order) + ' — طلب واحد، والجاكت قعد على الكرسي لوحده.',
+          'دفتر الزوار فيه سطر ' + clk(T.register) + ' باسمه، والبواب قال إنه ميعرفهوش.',
+          'ألياف معطف ' + C.coat + ' في حلقة الباب، وأثر حذاء مقاس ' + N(C.shoe) + ' في أرضية ' + room + '.'
+        ]
+      }
+    };
+  }
+
+
+  /* ---------------- صورة المتهم من صفاته ---------------- */
+  const COAT_HEX = { 'بيج': '#b9a889', 'أسود': '#2b2b2b', 'أزرق كحلي': '#2b3340', 'رمادي': '#6b6b6b', 'بني': '#5a3f2a', 'أخضر زيتي': '#4a5240' };
+  function portrait(L, i) {
+    const skins = ['#d3b08c', '#c9a883', '#e0c09c', '#b98a63', '#8d6446'];
+    const hairs = ['#221c17', '#2a1d16', '#3a2a1c', '#4a3a28', '#1f1a14'];
+    const bgs = ['#6d6357', '#6b5f57', '#5e6259', '#5d5546'];
+    const skin = skins[(L.shoe + i) % skins.length];
+    const hair = hairs[(L.shoe + i * 2) % hairs.length];
+    const coat = COAT_HEX[L.coat] || '#3a3a3a';
+    const bg = bgs[i % bgs.length];
+    const glasses = (L.shoe + i) % 3 === 0;
+    const beard = (L.shoe + i) % 2 === 0;
+    const wrap = (typeof svgWrap === 'function') ? svgWrap : (inner, b) => '<svg viewBox="0 0 200 150">' + inner + '</svg>';
+    return wrap(
+      '<rect width="200" height="150" fill="' + bg + '"/>' +
+      '<path d="M48 150 q2 -44 52 -44 t52 44 z" fill="' + coat + '"/>' +
+      '<path d="M88 92 h24 v14 h-24 z" fill="' + skin + '"/>' +
+      '<ellipse cx="100" cy="68" rx="29" ry="34" fill="' + skin + '"/>' +
+      '<path d="M71 60 q4 -32 29 -32 t29 32 q-8 -14 -29 -14 t-29 14 z" fill="' + hair + '"/>' +
+      '<path d="M78 74 q6 -3 12 0 M110 74 q6 -3 12 0" stroke="#2a2016" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="84" cy="78" r="2.4" fill="#2a2016"/><circle cx="116" cy="78" r="2.4" fill="#2a2016"/>' +
+      '<path d="M100 78 v10 q-4 3 -7 1" stroke="#8a6a4a" stroke-width="1.8" fill="none"/>' +
+      (glasses ? '<path d="M76 74 h16 v10 h-16 z M108 74 h16 v10 h-16 z" fill="none" stroke="#2a2016" stroke-width="1.6"/><path d="M92 78 h16" stroke="#2a2016" stroke-width="1.6"/>' : '') +
+      (beard ? '<path d="M86 93 q14 -4 28 0 q-4 14 -14 14 t-14 -14 z" fill="' + hair + '" opacity=".85"/>' : '') +
+      '<path d="M90 98 q10 4 20 0" stroke="#7a5a3e" stroke-width="2.2" fill="none"/>' +
+      '<path d="M100 112 l-7 18 h14 z" fill="#8d2a20"/><path d="M96 130 h8 l4 20 h-16 z" fill="#8d2a20"/>',
+      bg);
+  }
+
+  function verify(n) {
+    const c = build(n), t = c.truth, issues = [];
+    if (c.items.length !== 16) issues.push('items != 16: ' + c.items.length);
+    if (c.links.length !== 10) issues.push('links != 10');
+    if (c.accusation.suspects.length !== 4) issues.push('suspects != 4');
+    const sol = c.accusation.solution;
+    if (sol.suspect !== t.culprit) issues.push('solution suspect mismatch');
+    const lab = c.items.find(i => i.id === 'lab_report');
+    const labText = JSON.stringify(lab.body);
+    const ci = c.accusation.suspects.indexOf(t.culprit);
+    c.look.forEach((L, i) => {
+      if (i === ci) return;
+      if (labText.indexOf('مقاس ' + N(L.shoe)) >= 0) issues.push('lab shoe fits non-culprit ' + i);
+      if (labText.indexOf('لونه ' + L.coat) >= 0) issues.push('lab coat fits non-culprit ' + i);
+    });
+    c.accusation.suspects.forEach(id => {
+      const it = c.items.find(x => x.id === id);
+      if (!it) issues.push('missing suspect ' + id);
+      else if (!it.body.find(b => b.t === 'q')) issues.push('no alibi quote ' + id);
+    });
+    if (!c.accusation.motives.find(m => m.id === sol.motive)) issues.push('solution motive not in options');
+    sol.evidence.forEach(e => { if (!c.accusation.evidence.find(x => x.id === e)) issues.push('solution evidence missing: ' + e); });
+    c.links.forEach(l => {
+      if (!c.items.find(i => i.id === l.a) || !c.items.find(i => i.id === l.b)) issues.push('link dangling ' + l.id);
+    });
+    return { ok: issues.length === 0, issues: issues, c: c };
+  }
+
+  function stats(count) {
+    const dates = {}, places = {}, titles = {}, evsets = {};
+    let same = 0, prev = null;
+    for (let i = 0; i < count; i++) {
+      const c = build(i);
+      dates[c.truth.dateKey] = 1; places[c.truth.placeKey] = 1; titles[c.title] = 1;
+      evsets[c.truth.culprit + '|' + c.truth.motive + '|' + c.truth.weapon + '|' + c.truth.cause] = 1;
+      const sig = JSON.stringify([c.truth.dateKey, c.truth.placeKey, c.truth.culpritName, c.title]);
+      if (prev === sig) same++;
+      prev = sig;
+    }
+    return {
+      count: count,
+      distinctDates: Object.keys(dates).length,
+      distinctPlaces: Object.keys(places).length,
+      distinctTitles: Object.keys(titles).length,
+      distinctEvidenceSets: Object.keys(evsets).length,
+      consecutiveDuplicates: same
+    };
+  }
+
+  return { case: build, verify: verify, stats: stats, makeDate: makeDate, makePlace: makePlace, portrait: portrait, N: N, clk: clk };
+})();
+</script>
+<script>
+/* =========================================================================
    i18n — أربع لغات. أي مفتاح ناقص بيرجع للعربي.
    ========================================================================= */
 const LANGS = [
@@ -1653,7 +2440,7 @@ Object.assign(S, {
   'title.f1':      ['دليل ووثيقة', 'documents and exhibits', 'pièces et preuves', 'documentos y pruebas'],
   'title.f2':      ['متهمين', 'suspects', 'suspects', 'sospechosos'],
   'title.f3':      ['خيوط تنربط', 'threads to tie', 'liens à nouer', 'hilos por atar'],
-  'title.ver':     ['نسخة ٢D · قضية واحدة كاملة · v0.2', '2D edition · one complete case · v0.2', 'Édition 2D · une affaire complète · v0.2', 'Edición 2D · un caso completo · v0.2'],
+  'title.ver':     ['نسخة ٢D · قضايا بتتولد · v0.5', '2D edition · generated cases · v0.5', 'Édition 2D · affaires générées · v0.5', 'Edición 2D · casos generados · v0.5'],
   'set.reset':     ['ابدأ القضية من الأول', 'Restart the case', 'Recommencer l\'affaire', 'Reiniciar el caso'],
   'set.resetOk':   ['هتخسر كل الخيوط والعملات. متأكد؟', 'You lose every thread and all coins. Sure?', 'Vous perdez tout. Sûr ?', 'Perderás todo. ¿Seguro?'],
   'board.title':   ['لوحة الأدلة', 'Evidence board', 'Tableau des preuves', 'Tablero de pruebas'],
@@ -1700,6 +2487,7 @@ Object.assign(S, {
   'desk.pen':      ['قلم حبر. اللي كتب المحضر كان مستعجل.', 'A fountain pen. Whoever wrote the report was in a hurry.', 'Un stylo. Celui qui a rédigé était pressé.', 'Una pluma. Quien escribió el informe tenía prisa.'],
   'brief.victim':  ['الضحية', 'Victim', 'Victime', 'Víctima'],
   'brief.open':    ['افتح المكتب', 'Open the desk', 'Ouvrir le bureau', 'Abrir el escritorio'],
+  'save.ok':       ['القضية اتحفظت', 'Case saved', 'Affaire enregistrée', 'Caso guardado'],
   'boot.resume':   ['متابعة التحقيق ({n} خيط)', 'Resume ({n} links)', 'Reprendre ({n} liens)', 'Continuar ({n} hilos)'],
   'boot.result':   ['شوف نتيجة القضية', 'See the case result', 'Voir le résultat', 'Ver el resultado'],
   'help.title':    ['إزاي تلعب', 'How to play', 'Comment jouer', 'Cómo jugar'],
@@ -2040,6 +2828,23 @@ function applyLangData() {
     };
   }
   const A = CASE._ar, li = LI[state.lang] || 0;
+  /* القضية المولّدة: محتواها عربي دايمًا، وبس واجهة اللعبة بتترجم */
+  if (CASE.generated) {
+    CASE.code = A.meta.code; CASE.title = A.meta.title; CASE.unit = A.meta.unit;
+    CASE.date = A.meta.date; CASE.place = A.meta.place;
+    CASE.victim.name = A.meta.vname; CASE.victim.age = A.meta.vage; CASE.victim.job = A.meta.vjob;
+    CASE.brief = A.brief;
+    A.items.forEach(o => {
+      const it = CASE.items.find(i2 => i2.id === o.id); if (!it) return;
+      it.label = o.label; it.title = o.title; it.sub = o.sub; it.snip = o.snip; it.body = o.body;
+    });
+    A.links.forEach(o => { const l = CASE.links.find(x => x.id === o.id); if (l) { l.title = o.title; l.text = o.text; } });
+    A.threads.forEach(o => { const t2 = CASE.threads.find(x => x.id === o.id); if (t2) t2.title = o.title; });
+    A.ev.forEach((o, i2) => { const e = CASE.accusation.evidence[i2]; if (e) { e.label = o.label; e.hint = o.hint; } });
+    A.mo.forEach((o, i2) => { const m = CASE.accusation.motives[i2]; if (m) { m.label = o.label; m.hint = o.hint; } });
+    CASE.accusation.wrongSuspect = A.ws; CASE.accusation.wrongEvidence = A.we; CASE.accusation.wrongMotive = A.wm;
+    return;
+  }
   const M = LOCM[state.lang] || LOCM.ar;
   CASE.code = M.code; CASE.title = M.title; CASE.unit = M.unit; CASE.date = M.date; CASE.place = M.place;
   CASE.victim.name = M.vname; CASE.victim.age = M.vage; CASE.victim.job = M.vjob;
@@ -2474,7 +3279,7 @@ const COURT_EN = [
     s: [1, 0, 0, 0],
     r: ['Three things together make a chain, not one.', 'That claim is not in the report.', 'The defence will say half the city owns one.', 'You just weakened your own evidence.'] }
 ];
-function courtLines() { return (state.lang === 'ar') ? COURT_AR : COURT_EN; }
+function courtLines() { if (CASE.court) return CASE.court; return (state.lang === 'ar') ? COURT_AR : COURT_EN; }
 
 const COURT_ART = () => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
   <defs>
@@ -2628,9 +3433,9 @@ EXTRA.menu = function () {
     <div class="menu-en">THE FINAL TRACE · SHADOW PROTOCOL</div>
     <div class="menu-rule"></div>
     <div class="casecard">
-      <div class="cc-no">${t('menu.case')}</div>
+      <div class="cc-no">${CASE.code}</div>
       <div class="cc-title">${CASE.title}</div>
-      <div class="cc-sub">${t('menu.caseSub')}</div>
+      <div class="cc-sub">${CASE.victim.name} · ${CASE.date.split('،')[0]} · ${CASE.place.split('،').slice(-2).join('، ')}</div>
       <div class="cc-bar"><i style="width:${pct}%"></i></div>
       <div class="cc-meta"><span>${done}/${total} ${t('menu.progress')}</span><span>${t('menu.tag')}</span></div>
       <div class="stamp">سري</div>
@@ -2803,7 +3608,7 @@ function toggleFullscreen() {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const byId = id => CASE.items.find(i => i.id === id);
-const SAVE_KEY = 'finaltrace.case047.v1';
+const SAVE_KEY = 'finaltrace.v3';
 
 const state = {
   screen: 'desk',        // desk | board | accuse | court | verdict | menu | shop | missions | cctv | settings
@@ -2827,7 +3632,10 @@ const state = {
   cctvSeen: [],          // cam ids reviewed
   court: null,           // { round, score, log }
   music: true,
-  sfx: true
+  sfx: true,
+  /* v0.5 — المولّد والحفظ */
+  caseIndex: null,
+  closed: 0
 };
 
 /* ---------- persistence ---------- */
@@ -2839,7 +3647,8 @@ function save() {
       result: state.result, startedAt: state.startedAt, tab: state.tab,
       lang: state.lang, coins: state.coins, owned: state.owned, decor: state.decor,
       missions: state.missions, cctvSeen: state.cctvSeen, court: state.court,
-      music: state.music, sfx: state.sfx
+      music: state.music, sfx: state.sfx,
+      caseIndex: state.caseIndex, closed: state.closed
     }));
   } catch (e) {}
 }
@@ -2854,10 +3663,43 @@ function loadSave() {
       result: s.result || null, startedAt: s.startedAt || Date.now(), tab: s.tab || 'desk',
       lang: s.lang || 'ar', coins: s.coins || 0, owned: s.owned || [], decor: s.decor || [],
       missions: s.missions || [], cctvSeen: s.cctvSeen || [], court: s.court || null,
-      music: s.music !== false, sfx: s.sfx !== false
+      music: s.music !== false, sfx: s.sfx !== false,
+      caseIndex: (s.caseIndex === 0 || s.caseIndex) ? s.caseIndex : null,
+      closed: s.closed || 0
     });
     return true;
   } catch (e) { return false; }
+}
+
+/* ---------- القضية المولّدة ---------- */
+function pickCaseIndex() { return Math.floor(Math.random() * 500000); }
+function applyCase() {
+  if (typeof GEN === 'undefined') return;
+  CASE = GEN.case(state.caseIndex);
+  const ids = ['karim', 'huda', 'nour', 'ragab'];
+  if (typeof ART !== 'undefined' && CASE.look) {
+    CASE.look.forEach((L, i) => { ART[ids[i]] = () => GEN.portrait(L, i); });
+  }
+  const app = document.getElementById('app');
+  if (app && CASE.theme) {
+    app.style.setProperty('--paper', CASE.theme.paper);
+    app.style.setProperty('--paper2', CASE.theme.paper2 || CASE.theme.paper);
+    app.style.setProperty('--stamp', CASE.theme.stamp);
+  }
+  document.title = CASE.code + ' — ' + CASE.title;
+  try { if (typeof applyLangData === 'function') applyLangData(); } catch (e) {}
+}
+function newCase() {
+  state.caseIndex = pickCaseIndex();
+  state.found = []; state.read = []; state.sel = null;
+  state.wrong = 0; state.hints = 0;
+  state.accused = { suspect: null, evidence: null, motive: null, text: '' };
+  state.result = null; state.finished = false; state.court = null;
+  state.missions = []; state.cctvSeen = [];
+  state.startedAt = Date.now();
+  applyCase();
+  save();
+  try { renderTabs(); } catch (e) {}
 }
 
 /* ---------- sound ---------- */
@@ -3091,6 +3933,13 @@ function renderDesk() {
     }).join('')}
   </div></div>`;
   reflowDesk(stage);
+  /* تنويع بسيط لكل قضية: ميل الورق ودرجة لونه */
+  const _seed = (CASE && CASE.n) || 0;
+  $$('.obj .paper, .obj .print, .obj .folder', stage).forEach((el, i) => {
+    const a = (((_seed >> (i + 1)) % 7) - 3) * 0.22;
+    el.style.transform = 'rotate(' + a.toFixed(2) + 'deg)';
+    el.style.filter = 'brightness(' + (0.975 + ((_seed + i) % 4) * 0.012).toFixed(3) + ')';
+  });
   stage.scrollTop = 0;
   $$('.obj', stage).forEach(o => {
     o.addEventListener('click', () => {
@@ -3405,7 +4254,8 @@ function go(screen) {
   else if (screen === 'verdict') { renderVerdict(); renderDock(); }
   else if (typeof EXTRA !== 'undefined' && EXTRA[screen]) { EXTRA[screen](); renderDock(); }
   else { state.screen = 'desk'; renderDesk(); renderDock(); }
-  const st = $('#stage'); if (st) st.scrollTop = 0;
+  const st = $('#stage');
+  if (st) { st.scrollTop = 0; st.classList.remove('in'); void st.offsetWidth; st.classList.add('in'); }
 }
 
 function renderAccuse() {
@@ -3489,6 +4339,7 @@ function submitAccuse() {
   save();
   SFX.stamp(); buzz([20, 60, 30]);
   if (state.result.ok) {
+    state.closed = (state.closed || 0) + 1;
     state.court = { round: 0, score: 0, log: [] };
     addCoins(40);
     toast(t('accuse.ok'), 'good');
@@ -3511,6 +4362,7 @@ const ARV = {
   ]
 };
 function VV(k) {
+  if (CASE.verdict && CASE.verdict[k] && (state.lang === 'ar' || CASE.generated)) return CASE.verdict[k];
   const LA = (typeof LOCA !== 'undefined') ? LOCA[state.lang] : null;
   if (state.lang === 'ar' || !LA) return ARV[k];
   if (k === 'g1') return LA.guiltyBody[0];
@@ -3552,7 +4404,8 @@ function renderVerdict() {
         <div><div style="font-size:19px;font-weight:900;color:#e6c478">${mins}′</div><div style="font-size:10px;color:#9c8a6c">${V('timeLbl')}</div></div>
       </div>
       <div class="acts">
-        <button class="btn" id="vAgain">${V('backDesk')}</button>
+        <button class="btn" id="vNew">${t('menu.newcase')}</button>
+        <button class="btn ghost" id="vAgain">${V('backDesk')}</button>
         <button class="btn ghost" id="vNext">${t('menu.shop')} · ${t('menu.missions')}</button>
       </div>
     </div>`;
@@ -3576,6 +4429,7 @@ function renderVerdict() {
       </div>
     </div>`;
   }
+  if ($('#vNew')) $('#vNew').onclick = () => { newCase(); go('desk'); toast(t('menu.newcase'), 'good'); };
   if ($('#vAgain')) $('#vAgain').onclick = () => go('desk');
   if ($('#vNext')) $('#vNext').onclick = () => go('menu');
   if ($('#vRetry')) $('#vRetry').onclick = () => go('accuse');
@@ -3660,6 +4514,10 @@ function renderTitle() {
 
 function boot() {
   const hasSave = loadSave();
+  if (state.caseIndex === null || state.caseIndex === undefined) state.caseIndex = pickCaseIndex();
+  const _q0 = new URLSearchParams(location.search);
+  if (_q0.has('ci')) state.caseIndex = +_q0.get('ci');
+  applyCase();
   const q = new URLSearchParams(location.search);
   if (q.get('lang') && LANGS.some(l => l.id === q.get('lang'))) state.lang = q.get('lang');
   applyLang();
@@ -3687,18 +4545,27 @@ function boot() {
   setTimeout(fitFrame, 120); setTimeout(fitFrame, 600);
   const brand = $('.brand');
   if (brand) brand.innerHTML = `<b>${t('menu.title')}</b><i>SHADOW PROTOCOL</i>`;
-  $('#title').classList.toggle('gone', hasSave && state.finished);
-  if (hasSave && (state.found.length || state.finished)) {
+  const hasProg = hasSave && (state.found.length || state.read.length || state.finished || !!state.accused.suspect);
+  if (hasProg) {
+    $('#startBtn').textContent = t('menu.continue');
     $('#resumeBtn').style.display = 'block';
-    $('#resumeBtn').textContent = state.finished ? t('boot.result') : fill(t('boot.resume'), { n: state.found.length });
+    $('#resumeBtn').textContent = t('menu.newcase');
+  } else {
+    $('#startBtn').textContent = t('menu.play');
   }
   $('#startBtn').onclick = () => {
     ac(); SFX.paper();
-    if (hasSave && (state.found.length || state.finished)) { resume(); return; }
+    if (hasProg) { resume(); return; }
     $('#title').classList.add('gone');
     setTimeout(openBrief, 380);
   };
-  $('#resumeBtn').onclick = () => { ac(); resume(); };
+  $('#resumeBtn').onclick = () => {
+    ac(); SFX.paper();
+    newCase();
+    $('#title').classList.add('gone');
+    toast(t('menu.newcase'), 'good');
+    setTimeout(openBrief, 320);
+  };
   function resume() {
     $('#title').classList.add('gone');
     setTimeout(() => {
@@ -3712,6 +4579,8 @@ function boot() {
     $('#btnSound').innerHTML = state.muted ? ICO.soundOff : ICO.soundOn;
     if (!state.muted) SFX.tap();
   };
+  $('#btnSave').innerHTML = ICO.save;
+  $('#btnSave').onclick = () => { save(); SFX.tap(); buzz(12); toast(t('save.ok'), 'good'); };
   $('#btnHelp').onclick = openHelp;
   $('#btnMenu').onclick = () => { SFX.tap(); go('menu'); };
   $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') $('#modal').classList.remove('open'); });
@@ -3813,6 +4682,7 @@ const ICO = {
   soundOn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg>`,
   soundOff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m17 9 5 6M22 9l-5 6"/></svg>`,
   help: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.8-.9 1.5v.3"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></svg>`,
+  save: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><rect x="8" y="13" width="8" height="7" rx="1"/></svg>`,
   menu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,
   desk: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 9h18v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 9l2-4h14l2 4"/><path d="M9 13h6"/></svg>`,
   board: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21l2-4M16 21l-2-4"/><circle cx="8" cy="9" r="1.4" fill="currentColor"/><circle cx="15" cy="12" r="1.4" fill="currentColor"/></svg>`,
