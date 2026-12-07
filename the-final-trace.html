@@ -639,7 +639,7 @@ textarea.hyp:focus{outline:none;border-color:#b8912f;box-shadow:0 0 0 3px rgba(1
 #rotate .arw{margin-top:4px;font-size:11px;color:#8a755a}
 @media (orientation:portrait){#rotate.on{display:flex}}
 
-@media (orientation:landscape){
+@media all{
   #app{max-width:none;box-shadow:none}
   header{padding:calc(3px + var(--safeT)) 12px 2px;gap:8px}
   .brand{flex-direction:row;align-items:baseline;gap:7px}
@@ -749,17 +749,25 @@ textarea.hyp:focus{outline:none;border-color:#b8912f;box-shadow:0 0 0 3px rgba(1
   .opt{padding:7px 9px;font-size:11px}
   .hyp{height:60px}
 }
-@media (orientation:landscape) and (max-height:340px){
-  .gtab{font-size:8.6px;padding:4px 4px}
-  .menu-title{font-size:28px}
-  .mtile{min-height:64px}
-  .shopcard .art{height:54px}
-}
 
+
+/* ===================== FIXED DESIGN FRAME (v0.4) =====================
+   The whole game is laid out once at 844x390 and scaled uniformly to the
+   real window. Nothing depends on the viewport meta, so browsers that
+   ignore it (Samsung Internet on content:// URLs) cannot crop the layout. */
+html,body{overflow:hidden!important;background:#070402;height:100%;width:100%}
+#frame{position:fixed;left:0;top:0;width:844px;height:390px;transform-origin:0 0;
+  overflow:hidden;background:#0a0603;contain:strict}
+#frame>#app{position:absolute;inset:0;width:844px;height:390px;max-width:none;margin:0;box-shadow:none}
+#frame .modal-box{max-height:340px}
+#frame .sheet-body{max-width:none;width:100%;height:100%;border-radius:0}
+#rotate{position:fixed;inset:auto;left:0;top:0;width:100%;height:100%}
+#rotate.on{display:flex}
 
 </style>
 </head>
 <body>
+<div id="frame">
 <div id="app">
   <div class="noise"></div>
   <header>
@@ -776,8 +784,6 @@ textarea.hyp:focus{outline:none;border-color:#b8912f;box-shadow:0 0 0 3px rgba(1
   <main id="stage"></main>
   <footer id="dock"></footer>
 </div>
-
-<div id="rotate"><div class="ph"></div><div class="p">لف الموبايل</div><div class="small">اللعبة بتتفتح بالعرض</div></div>
 
 <div class="sheet" id="sheet"><div class="sheet-body" id="sheetBody"></div></div>
 <div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
@@ -800,6 +806,9 @@ textarea.hyp:focus{outline:none;border-color:#b8912f;box-shadow:0 0 0 3px rgba(1
   </div>
   <div class="title-ver">نسخة ٢D · قضية واحدة كاملة · v1.0</div>
 </div>
+</div>
+
+<div id="rotate"><div class="ph"></div><div class="p">لف الموبايل</div><div class="small">اللعبة بتتفتح بالعرض</div></div>
 
 <svg id="defs" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
   <defs>
@@ -2086,11 +2095,15 @@ function addCoins(n, ev) {
   try {
     const p = document.createElement('div');
     p.className = 'coinpop';
-    const x = ev && ev.clientX ? ev.clientX : window.innerWidth / 2;
-    const y = ev && ev.clientY ? ev.clientY : window.innerHeight * 0.42;
-    p.style.left = x + 'px'; p.style.top = y + 'px';
+    const fr = document.getElementById('frame') || document.body;
+    const rc = fr.getBoundingClientRect();
+    const k = (rc.width / 844) || 1;
+    const cx = ev && ev.clientX ? ev.clientX : rc.left + rc.width / 2;
+    const cy = ev && ev.clientY ? ev.clientY : rc.top + rc.height * 0.42;
+    p.style.left = ((cx - rc.left) / k) + 'px';
+    p.style.top = ((cy - rc.top) / k) + 'px';
     p.textContent = '+' + n;
-    document.body.appendChild(p);
+    fr.appendChild(p);
     setTimeout(() => p.remove(), 1150);
   } catch (e) {}
   if (typeof renderHeader === 'function') renderHeader();
@@ -3586,11 +3599,27 @@ function openHelp() {
 }
 
 /* ---------- boot ---------- */
-function checkOrient() {
-  const rt = $('#rotate'); if (!rt) return;
-  const portrait = window.innerHeight > window.innerWidth * 1.02;
-  rt.classList.toggle('on', portrait);
+/* ---------- fixed design frame: 844x390 scaled to the real window ---------- */
+const FW = 844, FH = 390;
+function fitFrame() {
+  const fr = $('#frame'); if (!fr) return;
+  const vv = window.visualViewport;
+  const vx = vv ? vv.offsetLeft : 0, vy = vv ? vv.offsetTop : 0;
+  const vw = vv ? vv.width : window.innerWidth;
+  const vh = vv ? vv.height : window.innerHeight;
+  let k = Math.min(vw / FW, vh / FH);
+  if (!isFinite(k) || k <= 0) k = 1;
+  const tx = vx + (vw - FW * k) / 2, ty = vy + (vh - FH * k) / 2;
+  fr.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+  fr.dataset.k = String(k);
+  const rt = $('#rotate');
+  if (rt) {
+    rt.style.left = vx + 'px'; rt.style.top = vy + 'px';
+    rt.style.width = vw + 'px'; rt.style.height = vh + 'px';
+    rt.classList.toggle('on', vh > vw * 1.02);
+  }
 }
+function checkOrient() { fitFrame(); }
 function goFullscreen() {
   const el = document.documentElement;
   try {
@@ -3648,9 +3677,14 @@ function boot() {
     rt.querySelector('.p').textContent = t('rot.title');
     rt.querySelector('.small').textContent = t('rot.sub');
   }
-  checkOrient();
-  window.addEventListener('resize', checkOrient);
-  window.addEventListener('orientationchange', () => setTimeout(checkOrient, 220));
+  fitFrame();
+  window.addEventListener('resize', fitFrame);
+  window.addEventListener('orientationchange', () => setTimeout(fitFrame, 220));
+  if (window.visualViewport) {
+    visualViewport.addEventListener('resize', fitFrame);
+    visualViewport.addEventListener('scroll', fitFrame);
+  }
+  setTimeout(fitFrame, 120); setTimeout(fitFrame, 600);
   const brand = $('.brand');
   if (brand) brand.innerHTML = `<b>${t('menu.title')}</b><i>SHADOW PROTOCOL</i>`;
   $('#title').classList.toggle('gone', hasSave && state.finished);
