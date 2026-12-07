@@ -273,8 +273,8 @@ footer#dock{position:relative;z-index:31;flex:0 0 auto;padding:8px 12px calc(9px
   border-radius:5px;padding:2px 6px;white-space:nowrap}
 .sheet-head h3{margin:0;font-size:17px;font-weight:900;line-height:1.25;color:#2b2013}
 .sheet-head .meta{font-size:10px;color:#7d6a4e;margin-top:3px}
-.sheet-art{margin:6px -16px 10px;height:150px;overflow:hidden;position:relative;background:#ded0b0}
-.sheet-art svg{width:100%;height:100%;display:block}
+.sheet-art{margin:6px -16px 10px;height:168px;overflow:hidden;position:relative;background:#2b2620;display:flex;align-items:center;justify-content:center}
+.sheet-art svg{display:block;height:100%;width:auto;max-width:100%;box-shadow:0 6px 22px rgba(0,0,0,.45)}
 .sheet-art::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 40px rgba(50,32,10,.45);pointer-events:none}
 .doc{font-size:13px;line-height:2.0;color:#2e2417}
 .doc p{margin:0 0 9px}
@@ -1681,6 +1681,12 @@ const GEN = (function () {
     { name: 'برج سكني', room: 'الشقة ٩' }
   ];
 
+  /* مجموعة المشهد لكل مكان */
+  const VGROUPS = ['interior','interior','outdoor','industrial','rural','industrial','interior','interior',
+    'industrial','interior','interior','street','interior','industrial','interior','interior',
+    'interior','interior','industrial','interior','street','interior','interior','interior','interior'];
+  VENUES.forEach((v, i) => { v.group = VGROUPS[i] || 'interior'; });
+
   /* ---------------- الدوافع ---------------- */
   const MOTIVES = [
     { id: 'money', label: 'المال والشراكة', hint: 'شريك عايز يخرج من الشركة بفلوس' },
@@ -1774,6 +1780,7 @@ const GEN = (function () {
 
   const SIDS = ['karim', 'huda', 'nour', 'ragab'];
   const ARTS = ['karim', 'huda', 'nour', 'ragab'];
+
 
   /* ---------------- التاريخ ---------------- */
   function makeDate(n) {
@@ -2196,6 +2203,24 @@ const GEN = (function () {
         weapon: weapon.obj, cause: cause
       },
       look: suspects.map(s => ({ shoe: s.shoe, coat: s.coat, height: s.height })),
+      victimLook: {
+        gender: vg, age: victim.age, seed: n,
+        skin: ['#d3b08c', '#c9a883', '#e0c09c', '#b98a63', '#8d6446', '#e6cba6'][ri(0, 5)],
+        hair: victim.age > 52 ? ['#b9b3a8', '#8f8a80', '#d6d1c6', '#a8a29a'][ri(0, 3)]
+                              : ['#221c17', '#2a1d16', '#3a2a1c', '#4a3a28', '#5a4632'][ri(0, 4)],
+        cloth: ['#33302a', '#3a3f4a', '#4a3a2a', '#2f3a36', '#5a4a3a', '#4a4550', '#3c3a44'][ri(0, 6)],
+        scarf: ['#7a4a4a', '#3f4f6a', '#5a5a3a', '#6a4a5a', '#4a5a4a'][ri(0, 4)],
+        bg: ['#5a5348', '#4f5a55', '#5c4f4a', '#545246', '#4a5158', '#5b5548'][ri(0, 5)],
+        face: ri(0, 3),
+        hairStyle: ri(0, 3),
+        mouth: ri(0, 2),
+        glasses: r() < 0.34,
+        glassStyle: ri(0, 1),
+        beard: vg === 'm' && r() < 0.42,
+        moustache: vg === 'm' && r() < 0.3
+      },
+      weaponKind: weapon.kind,
+      venueGroup: P.venue.group,
       theme: {
         paper: ['#f3e9d6', '#f6efdd', '#ece2c9', '#f4ecd8', '#efe3c8'][n % 5],
         paper2: ['#e8dcc2', '#ece2cc', '#dfd2b2', '#e7dabd', '#e2d5b6'][n % 5],
@@ -2267,6 +2292,218 @@ const GEN = (function () {
       bg);
   }
 
+
+  /* ---------------- رسومات بتتغير مع القضية ---------------- */
+  function wrapSvg(inner, bg) {
+    if (typeof svgWrap === 'function') return svgWrap(inner, bg);
+    return '<svg viewBox="0 0 200 150">' + inner + '</svg>';
+  }
+  function vpShade(h, a) {
+    const n = parseInt(String(h).replace('#', ''), 16);
+    const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    const f = v => Math.max(0, Math.min(255, Math.round(a > 0 ? v + (255 - v) * a : v * (1 + a))));
+    return '#' + ((1 << 24) + (f(r) << 16) + (f(g) << 8) + f(b)).toString(16).slice(1);
+  }
+  /* غطاء الراس: قوس فوق البيضاوي + خط شعر منحني */
+  function vpCap(rx, ry, cy, k) {
+    return 'M' + (100 - rx) + ' ' + cy + ' A' + rx + ' ' + ry + ' 0 0 1 ' + (100 + rx) + ' ' + cy +
+      ' Q100 ' + (cy - k * ry) + ' ' + (100 - rx) + ' ' + cy + ' Z';
+  }
+  function victimPortrait(L) {
+    if (!L) L = { skin: '#cfae89', hair: '#2b2520', cloth: '#33302a', glasses: false, beard: false, age: 45, gender: 'm' };
+    const fem = L.gender === 'f';
+    const age = L.age || 45;
+    const old = age > 55, aged = age > 66;
+    const face = L.face | 0, hs = L.hairStyle | 0, mo = L.mouth | 0;
+    const bg = L.bg || '#5a5348';
+    const skin = L.skin || '#cfae89';
+    const skinD = vpShade(skin, -0.15), skinS = vpShade(skin, -0.34), skinL = vpShade(skin, 0.10);
+    const hairC = L.hair || '#2b2520', hairD = vpShade(hairC, -0.32);
+    const cloth = L.cloth || '#33302a', clothL = vpShade(cloth, 0.14);
+    const scarf = L.scarf || '#7a4a4a', scarfL = vpShade(scarf, 0.16);
+
+    const rx = [28, 30.5, 25.5, 29.5][face];
+    const ry = [34, 32.5, 37.5, 33.5][face];
+    const cy = 64;
+    const xl = 100 - rx, xr = 100 + rx;
+    const eyeY = cy - 1;
+    const edx = [11, 12.5, 9.8, 11.6][face];
+    const er = [2.5, 2.3, 2.7, 2.4][face];
+    const browY = eyeY - 9;
+    const mouthY = cy + 15;
+    const hijab = fem && hs === 3;
+    const jaw = cy + ry * 0.42;
+
+    let s = '<circle cx="100" cy="62" r="64" fill="#ffffff" opacity=".05"/>';
+
+    /* ---- شعر خلف الراس / طرحة ---- */
+    if (hijab) {
+      s += '<rect x="' + (xl - 11) + '" y="' + (cy - ry - 10) + '" width="' + (2 * rx + 22) + '" height="' + (ry * 2 + 120) + '" rx="' + (rx * 0.78) + '" fill="' + scarf + '"/>';
+    } else if (fem) {
+      const hh = hs === 0 ? ry * 2 + 40 : hs === 1 ? ry * 2 + 12 : ry * 1.9;
+      s += '<rect x="' + (xl - 4) + '" y="' + (cy - ry - 4) + '" width="' + (2 * rx + 8) + '" height="' + hh + '" rx="' + (rx * 0.6) + '" fill="' + hairC + '"/>';
+      if (hs === 2) s += '<circle cx="100" cy="' + (cy - ry - 9) + '" r="' + (rx * 0.46) + '" fill="' + hairC + '"/>' +
+        '<path d="M' + (100 - rx * 0.46) + ' ' + (cy - ry - 9) + ' q' + (rx * 0.46) + ' -6 ' + (rx * 0.92) + ' 0" stroke="' + hairD + '" stroke-width="1.6" fill="none" opacity=".5"/>';
+    } else {
+      const hh = hs === 3 ? ry * 1.8 : hs === 1 ? ry * 1.35 : ry * 1.55;
+      s += '<rect x="' + (xl - 3) + '" y="' + (cy - ry - 3) + '" width="' + (2 * rx + 6) + '" height="' + hh + '" rx="' + (rx * 0.52) + '" fill="' + hairC + '"/>';
+    }
+
+    /* ---- الكتاف والهدوم ---- */
+    s += '<path d="M20 205 q8 -102 80 -104 q72 2 80 104 z" fill="' + cloth + '"/>' +
+      '<path d="M20 205 q8 -102 80 -104 l0 10 q-68 3 -72 94 z" fill="' + clothL + '" opacity=".5"/>';
+
+    /* ---- خصل شعر قدام الكتاف (للشعر الطويل) ---- */
+    if (fem && !hijab && hs === 0) {
+      s += '<path d="M' + (xl - 3) + ' ' + (cy - ry * 0.5) + ' q-7 ' + (ry * 1.2) + ' -3 ' + (ry * 2.0) + ' l11 0 q-5 -' + (ry * 1.1) + ' 0 -' + (ry * 1.9) + ' z" fill="' + hairC + '"/>' +
+        '<path d="M' + (xr + 3) + ' ' + (cy - ry * 0.5) + ' q7 ' + (ry * 1.2) + ' 3 ' + (ry * 2.0) + ' l-11 0 q5 -' + (ry * 1.1) + ' 0 -' + (ry * 1.9) + ' z" fill="' + hairC + '"/>';
+    }
+
+    /* ---- الرقبة ---- */
+    s += '<path d="M' + (100 - rx * 0.46) + ' ' + (cy + ry - 8) + ' h' + (rx * 0.92) + ' v' + (ry * 0.42) + ' q-' + (rx * 0.46) + ' 8 -' + (rx * 0.92) + ' 0 z" fill="' + skinD + '"/>';
+
+    /* ---- القبة (ياقة) ---- */
+    s += '<path d="M' + (100 - rx * 0.8) + ' ' + (cy + ry + 6) + ' q' + (rx * 0.8) + ' ' + (ry * 0.62) + ' ' + (rx * 1.6) + ' 0 q-' + (rx * 0.34) + ' 10 -' + (rx * 0.8) + ' 10 t-' + (rx * 0.8) + ' -10 z" fill="' + clothL + '"/>';
+
+    /* ---- الوش ---- */
+    s += '<ellipse cx="100" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + skin + '"/>';
+    s += '<ellipse cx="' + (100 - rx * 0.62) + '" cy="' + (cy + ry * 0.34) + '" rx="' + (rx * 0.3) + '" ry="' + (ry * 0.3) + '" fill="' + skinL + '" opacity=".35"/>';
+    s += '<ellipse cx="100" cy="' + jaw + '" rx="' + (rx * 0.66) + '" ry="' + (ry * 0.34) + '" fill="' + skinD + '" opacity=".16"/>';
+
+    /* ---- ودان ---- */
+    if (!hijab) {
+      s += '<ellipse cx="' + (xl + 1) + '" cy="' + (cy + 4) + '" rx="3.4" ry="5.2" fill="' + skinD + '"/>' +
+        '<ellipse cx="' + (xr - 1) + '" cy="' + (cy + 4) + '" rx="3.4" ry="5.2" fill="' + skinD + '"/>';
+    }
+
+    /* ---- خط الشعر / الطرحة ---- */
+    if (hijab) {
+      s += '<path d="' + vpCap(rx, ry, cy, 1.0) + '" fill="' + scarfL + '"/>';
+    } else if (fem) {
+      s += '<path d="' + vpCap(rx, ry, cy, hs === 1 ? 0.78 : 0.56) + '" fill="' + hairC + '"/>';
+      if (hs === 0) s += '<path d="M100 ' + (cy - ry + 4) + ' q-' + (rx * 0.2) + ' ' + (ry * 0.5) + ' -' + (rx * 0.14) + ' ' + (ry * 0.74) + ' q' + (rx * 0.14) + ' -' + (ry * 0.3) + ' ' + (rx * 0.14) + ' -' + (ry * 0.74) + ' z" fill="' + hairD + '" opacity=".5"/>';
+    } else if (hs === 1) {
+      s += '<path d="' + vpCap(rx, ry, cy, 0.30) + '" fill="' + skinL + '" opacity=".55"/>' +
+        '<path d="M' + (xl + 2) + ' ' + (cy - ry * 0.30) + ' q4 -' + (ry * 0.34) + ' ' + (rx * 0.5) + ' -' + (ry * 0.44) + ' q-' + (rx * 0.34) + ' ' + (ry * 0.12) + ' -' + (rx * 0.5) + ' ' + (ry * 0.44) + ' z" fill="' + hairC + '"/>' +
+        '<path d="M' + (xr - 2) + ' ' + (cy - ry * 0.30) + ' q-4 -' + (ry * 0.34) + ' -' + (rx * 0.5) + ' -' + (ry * 0.44) + ' q' + (rx * 0.34) + ' ' + (ry * 0.12) + ' ' + (rx * 0.5) + ' ' + (ry * 0.44) + ' z" fill="' + hairC + '"/>';
+    } else {
+      s += '<path d="' + vpCap(rx, ry, cy, hs === 2 ? 0.44 : 0.62) + '" fill="' + hairC + '"/>';
+      if (hs === 2) s += '<path d="M' + (xl + 5) + ' ' + (cy - ry * 0.52) + ' q' + (rx * 0.7) + ' -' + (ry * 0.4) + ' ' + (rx * 1.5) + ' -' + (ry * 0.2) + '" stroke="' + hairD + '" stroke-width="2" fill="none" opacity=".6"/>';
+    }
+
+    /* ---- حواجب ---- */
+    const tilt = [0, -0.7, 1.1, 0.4][face];
+    s += '<path d="M' + (100 - edx - 6) + ' ' + (browY + 1.2 + tilt) + ' q6 -' + (3 + tilt) + ' 12 0" stroke="' + hairD + '" stroke-width="2.3" stroke-linecap="round" fill="none"/>' +
+      '<path d="M' + (100 + edx - 6) + ' ' + (browY + 1.2 + tilt) + ' q6 -' + (3 + tilt) + ' 12 0" stroke="' + hairD + '" stroke-width="2.3" stroke-linecap="round" fill="none"/>';
+
+    /* ---- عينين ---- */
+    s += '<ellipse cx="' + (100 - edx) + '" cy="' + eyeY + '" rx="4.7" ry="3.3" fill="#f7f2e7"/>' +
+      '<ellipse cx="' + (100 + edx) + '" cy="' + eyeY + '" rx="4.7" ry="3.3" fill="#f7f2e7"/>' +
+      '<circle cx="' + (100 - edx) + '" cy="' + eyeY + '" r="' + er + '" fill="#2a2016"/>' +
+      '<circle cx="' + (100 + edx) + '" cy="' + eyeY + '" r="' + er + '" fill="#2a2016"/>' +
+      '<circle cx="' + (100 - edx + 0.9) + '" cy="' + (eyeY - 1) + '" r="0.9" fill="#fff" opacity=".85"/>' +
+      '<circle cx="' + (100 + edx + 0.9) + '" cy="' + (eyeY - 1) + '" r="0.9" fill="#fff" opacity=".85"/>' +
+      '<path d="M' + (100 - edx - 5) + ' ' + (eyeY - 3.4) + ' q5 -2 10 0" stroke="' + skinS + '" stroke-width="1.3" fill="none" opacity=".75"/>' +
+      '<path d="M' + (100 + edx - 5) + ' ' + (eyeY - 3.4) + ' q5 -2 10 0" stroke="' + skinS + '" stroke-width="1.3" fill="none" opacity=".75"/>';
+
+    /* ---- مناخير ---- */
+    s += '<path d="M100 ' + (eyeY + 3) + ' v' + (ry * 0.22) + ' q-2.6 2.8 -5.6 2" stroke="' + skinD + '" stroke-width="1.7" fill="none" stroke-linecap="round"/>';
+
+    /* ---- دقن / شنب ---- */
+    if (L.beard) {
+      s += '<ellipse cx="100" cy="' + (cy + ry * 0.56) + '" rx="' + (rx * 0.78) + '" ry="' + (ry * 0.42) + '" fill="' + hairC + '" opacity=".93"/>';
+    }
+    if (L.moustache) {
+      s += '<path d="M' + (100 - 9.5) + ' ' + (mouthY - 3.5) + ' q9.5 -4 19 0 q-4.5 5 -9.5 5 t-9.5 -5 z" fill="' + hairD + '"/>';
+    }
+
+    /* ---- بق ---- */
+    if (mo === 0) s += '<path d="M' + (100 - 7.5) + ' ' + (mouthY - 1) + ' q7.5 6 15 0" stroke="#8c4b3e" stroke-width="2.3" fill="none" stroke-linecap="round"/>';
+    else if (mo === 1) s += '<path d="M' + (100 - 7) + ' ' + mouthY + ' h14" stroke="#8c4b3e" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+    else s += '<path d="M' + (100 - 7.5) + ' ' + (mouthY + 2.5) + ' q7.5 -5.5 15 0" stroke="#8c4b3e" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+
+    /* ---- تجاعيد ---- */
+    if (old) {
+      s += '<path d="M' + (100 - 6) + ' ' + (jaw + 4) + ' q6 3 12 0" stroke="' + skinS + '" stroke-width="1.2" fill="none" opacity=".5"/>';
+      s += '<path d="M' + (100 - 9) + ' ' + (eyeY + 8) + ' q-3 5 -1 9" stroke="' + skinS + '" stroke-width="1.2" fill="none" opacity=".45"/>' +
+        '<path d="M' + (100 + 9) + ' ' + (eyeY + 8) + ' q3 5 1 9" stroke="' + skinS + '" stroke-width="1.2" fill="none" opacity=".45"/>';
+    }
+    if (aged) {
+      s += '<path d="M' + (100 - rx * 0.55) + ' ' + (cy - ry * 0.72) + ' q' + (rx * 0.55) + ' -4 ' + (rx * 1.1) + ' 0" stroke="' + skinS + '" stroke-width="1.1" fill="none" opacity=".4"/>' +
+        '<path d="M' + (100 - rx * 0.5) + ' ' + (cy - ry * 0.55) + ' q' + (rx * 0.5) + ' -3 ' + (rx * 1.0) + ' 0" stroke="' + skinS + '" stroke-width="1.1" fill="none" opacity=".35"/>';
+    }
+
+    /* ---- نضارة ---- */
+    if (L.glasses) {
+      const st = '#2f2620';
+      if (L.glassStyle) {
+        s += '<rect x="' + (100 - edx - 7.5) + '" y="' + (eyeY - 5.5) + '" width="15" height="11" rx="2" fill="none" stroke="' + st + '" stroke-width="1.6"/>' +
+          '<rect x="' + (100 + edx - 7.5) + '" y="' + (eyeY - 5.5) + '" width="15" height="11" rx="2" fill="none" stroke="' + st + '" stroke-width="1.6"/>';
+      } else {
+        s += '<circle cx="' + (100 - edx) + '" cy="' + eyeY + '" r="7.2" fill="none" stroke="' + st + '" stroke-width="1.6"/>' +
+          '<circle cx="' + (100 + edx) + '" cy="' + eyeY + '" r="7.2" fill="none" stroke="' + st + '" stroke-width="1.6"/>';
+      }
+      s += '<path d="M' + (100 - edx + 7) + ' ' + eyeY + ' h' + (2 * edx - 14) + '" stroke="' + st + '" stroke-width="1.5"/>' +
+        '<path d="M' + (100 - edx - 7.2) + ' ' + (eyeY - 1) + ' h-4" stroke="' + st + '" stroke-width="1.5"/>' +
+        '<path d="M' + (100 + edx + 7.2) + ' ' + (eyeY - 1) + ' h4" stroke="' + st + '" stroke-width="1.5"/>';
+    }
+
+    /* ---- حلق (للستات) ---- */
+    if (fem && !hijab && face !== 2) {
+      s += '<circle cx="' + (xl + 1) + '" cy="' + (cy + 9.5) + '" r="1.6" fill="#c9a962"/>' +
+        '<circle cx="' + (xr - 1) + '" cy="' + (cy + 9.5) + '" r="1.6" fill="#c9a962"/>';
+    }
+    return wrapSvg('<g transform="translate(100 96) scale(0.78) translate(-100 -96)">' + s + '</g>', bg);
+  }
+
+  function weaponArt(kind) {
+    if (kind === 'sharp') return wrapSvg(
+      '<rect width="200" height="150" fill="#3b342b"/>' +
+      '<path d="M30 118 L150 58 q10 -5 16 4 q4 8 -6 13 L44 132 q-10 4 -14 -4 z" fill="#b9c0c6"/>' +
+      '<path d="M30 118 L150 58 q6 -3 10 1 L40 124 z" fill="#e6ecef" opacity=".75"/>' +
+      '<rect x="140" y="52" width="34" height="14" rx="4" transform="rotate(-26 157 59)" fill="#4a3a28"/>' +
+      '<path d="M52 112 q26 8 52 -4" stroke="#7d2a20" stroke-width="4" fill="none" opacity=".8"/>' +
+      '<ellipse cx="112" cy="128" rx="46" ry="12" fill="#7d2a20" opacity=".45"/>', '#3b342b');
+    if (kind === 'cord') return wrapSvg(
+      '<rect width="200" height="150" fill="#2e332f"/>' +
+      '<path d="M40 120 q10 -60 50 -46 q46 16 62 -12" stroke="#8d7f5e" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M40 120 q10 -60 50 -46 q46 16 62 -12" stroke="#c9b98c" stroke-width="2" fill="none" opacity=".6"/>' +
+      '<ellipse cx="70" cy="128" rx="38" ry="10" fill="#000" opacity=".35"/>', '#2e332f');
+    return wrapSvg(
+      '<rect width="200" height="150" fill="#463c30"/>' +
+      '<path d="M62 128 q0 -22 12 -22 q-6 -20 10 -20 q16 0 10 20 q12 0 12 22 z" fill="#b8912f"/>' +
+      '<path d="M62 128 q0 -22 12 -22 q-6 -20 10 -20 q16 0 10 20 q12 0 12 22 z" fill="#e3c98a" opacity=".45"/>' +
+      '<rect x="60" y="126" width="48" height="9" rx="3" fill="#6b4f1e"/>' +
+      '<ellipse cx="130" cy="132" rx="40" ry="11" fill="#7d2a20" opacity=".5"/>' +
+      '<path d="M112 118 q22 8 40 2" stroke="#7d2a20" stroke-width="3.5" fill="none" opacity=".7"/>', '#463c30');
+  }
+  function roomArt(group) {
+    if (group === 'industrial') return wrapSvg(
+      '<rect width="200" height="150" fill="#2b2b2b"/>' +
+      '<rect y="96" width="200" height="54" fill="#3a3a3a"/>' +
+      '<rect x="14" y="16" width="26" height="110" rx="4" fill="#4a4a4a"/>' +
+      '<rect x="16" y="16" width="6" height="110" fill="#6a6a6a" opacity=".5"/>' +
+      '<rect x="120" y="52" width="66" height="46" rx="3" fill="#5a4a32"/>' +
+      '<path d="M120 98 h66" stroke="#2a2016" stroke-width="3"/>' +
+      '<circle cx="60" cy="40" r="12" fill="#d8b25a" opacity=".35"/>', '#2b2b2b');
+    if (group === 'outdoor') return wrapSvg(
+      '<rect width="200" height="150" fill="#1d2733"/>' +
+      '<rect y="90" width="200" height="60" fill="#2c3642"/>' +
+      '<path d="M0 90 h200" stroke="#8a9aa8" stroke-width="2" opacity=".5"/>' +
+      '<rect x="18" y="70" width="34" height="22" fill="#3a4652"/><rect x="62" y="60" width="26" height="32" fill="#33404c"/>' +
+      '<rect x="96" y="74" width="40" height="18" fill="#3a4652"/>' +
+      '<path d="M0 96 h200" stroke="#000" stroke-width="1" opacity=".3"/>' +
+      '<circle cx="168" cy="30" r="16" fill="#c9b98c" opacity=".25"/>', '#1d2733');
+    return wrapSvg(
+      '<rect width="200" height="150" fill="#3d3128"/>' +
+      '<rect y="98" width="200" height="52" fill="#4a3b2c"/>' +
+      '<rect x="22" y="58" width="70" height="40" rx="3" fill="#6b5236"/>' +
+      '<rect x="28" y="64" width="58" height="28" fill="#8a6a44" opacity=".7"/>' +
+      '<rect x="120" y="30" width="46" height="68" rx="2" fill="#2a2016"/>' +
+      '<rect x="126" y="36" width="34" height="56" fill="#c9b98c" opacity=".18"/>' +
+      '<circle cx="143" cy="24" r="7" fill="#d8b25a" opacity=".5"/>', '#3d3128');
+  }
+
   function verify(n) {
     const c = build(n), t = c.truth, issues = [];
     if (c.items.length !== 16) issues.push('items != 16: ' + c.items.length);
@@ -2316,8 +2553,9 @@ const GEN = (function () {
     };
   }
 
-  return { case: build, verify: verify, stats: stats, makeDate: makeDate, makePlace: makePlace, portrait: portrait, N: N, clk: clk };
+  return { case: build, verify: verify, stats: stats, makeDate: makeDate, makePlace: makePlace, portrait: portrait, victimPortrait: victimPortrait, weaponArt: weaponArt, roomArt: roomArt, N: N, clk: clk };
 })();
+
 </script>
 <script>
 /* =========================================================================
@@ -3677,6 +3915,10 @@ function applyCase() {
   if (typeof GEN === 'undefined') return;
   CASE = GEN.case(state.caseIndex);
   const ids = ['karim', 'huda', 'nour', 'ragab'];
+  if (typeof ART !== 'undefined' && typeof GEN !== 'undefined') {
+    if (CASE.weaponKind) ART.camera = () => GEN.weaponArt(CASE.weaponKind);
+    if (CASE.venueGroup) ART.darkroom = () => GEN.roomArt(CASE.venueGroup);
+  }
   if (typeof ART !== 'undefined' && CASE.look) {
     CASE.look.forEach((L, i) => { ART[ids[i]] = () => GEN.portrait(L, i); });
   }
@@ -3851,6 +4093,7 @@ function victimCard() {
   </div>`;
 }
 function victimArt() {
+  if (typeof GEN !== 'undefined' && CASE && CASE.victimLook) return GEN.victimPortrait(CASE.victimLook);
   return `<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice">
     <rect width="200" height="150" fill="#5a5348"/>
     <circle cx="100" cy="60" r="46" fill="#000" opacity=".12"/>
@@ -3867,15 +4110,32 @@ function victimArt() {
   </svg>`;
 }
 function bagCard() {
+  const k = ((CASE && CASE.n) || 0) % 4;
+  const seal = `<rect x="24" y="30" width="70" height="44" rx="3" fill="none" stroke="#8a755a" stroke-width="1" opacity=".5"/>`;
+  const arts = [
+    { lbl: 'عينة ألياف — معطف صوف بيج', art: `<g stroke="#c9a25a" stroke-width="1.6" fill="none" opacity=".95">
+        <path d="M30 44 q14 -14 28 0 t24 6"/><path d="M34 54 q12 -10 24 2 t26 2"/>
+        <path d="M38 64 q10 -8 22 0 t22 4"/></g>` },
+    { lbl: 'عينة شعر — ٤ شَعَرات سودا', art: `<g stroke="#2a2118" stroke-width="1.8" fill="none" opacity=".9" stroke-linecap="round">
+        <path d="M32 70 q16 -34 30 -30 q12 4 6 24"/><path d="M42 72 q14 -30 28 -26"/>
+        <path d="M52 70 q10 -22 22 -18"/><path d="M36 66 q12 -26 24 -24"/></g>` },
+    { lbl: 'عينة تربة — من تحت الباب', art: `<g fill="#6a5a42" opacity=".9">
+        <circle cx="40" cy="52" r="1.6"/><circle cx="48" cy="60" r="1.2"/><circle cx="58" cy="48" r="1.8"/>
+        <circle cx="66" cy="58" r="1.3"/><circle cx="74" cy="50" r="1.5"/><circle cx="84" cy="60" r="1.2"/>
+        <circle cx="44" cy="68" r="1.4"/><circle cx="62" cy="66" r="1.1"/><circle cx="78" cy="68" r="1.6"/></g>
+        <path d="M34 62 q18 10 44 2" stroke="#7d6a4c" stroke-width="1.4" fill="none" opacity=".6"/>` },
+    { lbl: 'عينة دهان — قشرة من الحافة', art: `<g fill="#8d7f6a" opacity=".92">
+        <path d="M40 46 l12 -4 6 10 -9 6 -10 -4 z"/><path d="M62 58 l14 -3 5 9 -11 6 -9 -5 z"/>
+        <path d="M50 68 l10 -3 4 8 -8 5 -7 -4 z"/></g>
+        <path d="M38 58 q20 8 44 0" stroke="#6f6350" stroke-width="1.2" fill="none" opacity=".5"/>` }
+  ];
+  const a = arts[k];
   return `<div class="bag" style="aspect-ratio:1.15">
     <svg viewBox="0 0 120 100" style="position:absolute;inset:0">
-      <g stroke="#c9a25a" stroke-width="1.6" fill="none" opacity=".95">
-        <path d="M30 44 q14 -14 28 0 t24 6"/><path d="M34 54 q12 -10 24 2 t26 2"/>
-        <path d="M38 64 q10 -8 22 0 t22 4"/>
-      </g>
-      <rect x="24" y="30" width="70" height="44" rx="3" fill="none" stroke="#8a755a" stroke-width="1" opacity=".5"/>
+      ${a.art}
+      ${seal}
     </svg>
-    <div class="baglbl">عينة ألياف — معطف صوف بيج<br>معمل الأدلة · ٠٢/١٢</div>
+    <div class="baglbl">${a.lbl}<br>معمل الأدلة · ٠٢/١٢</div>
   </div>`;
 }
 function deskObjectHTML(p) {
@@ -3921,6 +4181,12 @@ function renderDesk() {
       const s = SHOP.find(x => x.id === id);
       if (s) layout.push({ id: 'd:' + id, w: s.pos.w, x: s.pos.x, y: s.pos.y, rot: s.pos.rot, decor: true });
     });
+  }
+  /* ترتيب المكتب بيتغير مع كل قضية (حتمي) */
+  if (CASE && CASE.n != null) {
+    let sd = (CASE.n * 2654435761) >>> 0;
+    const rnd = () => { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; };
+    for (let i = layout.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const tmp = layout[i]; layout[i] = layout[j]; layout[j] = tmp; }
   }
   const stage = $('#stage');
   const h = DESK_HEIGHT[state.tab] || 700;
