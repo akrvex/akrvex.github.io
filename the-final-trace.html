@@ -2026,12 +2026,6 @@ ART.pen = () => `<svg viewBox="0 0 200 60" style="width:100%;display:block">
   </g>
 </svg>`;
 
-ART.magnifier = () => `<svg viewBox="0 0 120 120" style="width:100%;display:block">
-  <circle cx="52" cy="52" r="34" fill="rgba(255,255,255,.16)" stroke="#8a6a3c" stroke-width="7"/>
-  <circle cx="52" cy="52" r="34" fill="none" stroke="#c9a962" stroke-width="2"/>
-  <path d="M76 76 l26 26" stroke="#5a3f1e" stroke-width="9" stroke-linecap="round"/>
-  <path d="M40 40 q10 -10 22 -6" stroke="#fff" stroke-width="3" fill="none" opacity=".55"/>
-</svg>`;
 </script>
 <script>
 /* =========================================================================
@@ -3545,7 +3539,6 @@ Object.assign(S, {
   'accuse.theory': ['الفرضية (١٥ حرف على الأقل)', 'theory (15 characters min)', 'hypothèse (15 caractères)', 'hipótesis (15 caracteres)'],
   'accuse.ok':     ['المحضر اتحوّل للمحكمة. الجلسة بتبدأ.', 'The file goes to court. Session starting.', 'Le dossier part au tribunal.', 'El caso va al tribunal.'],
   'desk.tea':      ['الشاي لسه سخن. حد قعد هنا قبل ما تنزل الجثة بساعة.', 'The tea is still warm. Someone sat here an hour before the body was found.', 'Le thé est encore chaud. Quelqu\'un était là une heure avant.', 'El té aún está caliente. Alguien estuvo aquí una hora antes.'],
-  'desk.mag':      ['عدسة مكبرة. مش هتلاقي فيها حاجة المستندات مذكرتهاش.', 'A magnifier. It will not show you what the documents leave out.', 'Une loupe. Elle ne montre pas ce que les documents taisent.', 'Una lupa. No muestra lo que los documentos callan.'],
   'desk.pen':      ['قلم حبر. اللي كتب المحضر كان مستعجل.', 'A fountain pen. Whoever wrote the report was in a hurry.', 'Un stylo. Celui qui a rédigé était pressé.', 'Una pluma. Quien escribió el informe tenía prisa.'],
   'brief.victim':  ['الضحية', 'Victim', 'Victime', 'Víctima'],
   'brief.open':    ['افتح المكتب', 'Open the desk', 'Ouvrir le bureau', 'Abrir el escritorio'],
@@ -4896,7 +4889,6 @@ const DESKS = {
     { id: 'v:folder', w: 48, x: 48, y: 6, rot: 2 },
     { id: 'autopsy', w: 45, x: 4, y: 250, rot: 4 },
     { id: 'lab_report', w: 45, x: 51, y: 262, rot: -3 },
-    { id: 'v:mag', w: 20, x: 6, y: 516, rot: 6 },
     { id: 'v:bag', w: 28, x: 28, y: 556, rot: 4 },
     { id: 'v:pen', w: 32, x: 58, y: 640, rot: -6 }
   ],
@@ -5025,7 +5017,6 @@ function deskObjectHTML(p) {
     if (k === 'folder') return folderCard();
     if (k === 'tea') return ART.tea();
     if (k === 'pen') return ART.pen();
-    if (k === 'mag') return ART.magnifier();
     if (k === 'bag') return bagCard();
     if (k === 'box') return '<div class="box3d"><div class="bx-flap l"></div><div class="bx-flap r"></div><div class="bx-body"><span>التقارير</span></div></div>';
     if (k === 'suspects') return '<div class="paper" style="min-height:112px;background:linear-gradient(178deg,#f6efdd,#e6d9bb)"><div class="p-kind">' + t('dock.suspects') + '</div><div class="p-title" style="font-size:15px">' + (CASE.suspects ? CASE.suspects.length : 4) + ' متهمين</div><div class="doc" style="font-size:11px;line-height:1.8;margin-top:4px">افتح الملف تشوف كل متهم وملفه.</div><div class="p-foot"><span class="tag">اضغط تفتح</span></div></div>';
@@ -5092,7 +5083,6 @@ function renderDesk() {
         const k = id.slice(2);
         if (k === 'folder' || k === 'casefile') openCaseFile();
         else if (k === 'tea') toast(t('desk.tea'), 'good');
-        else if (k === 'mag') toast(t('desk.mag'), '');
         else if (k === 'bag') openItem('lab_report');
         else if (k === 'pen') toast(t('desk.pen'), '');
         else if (k === 'card') openItem('autopsy');
@@ -8072,7 +8062,7 @@ window.DESKROOM = { css: CSS, room: ROOM, light: LIGHT, hand: HAND, mug: MUG };
 #d3wrap.moving #d3hand{transition:none}
 #d3wrap.moving .d3-obj{transition:none}
 
-/* العدسة */
+/* الأداة الممسوكة */
 #d3held{position:absolute;left:0;top:96px;width:44px;height:52px;z-index:16;pointer-events:none;opacity:0;
   transition:opacity .22s ease,transform .5s cubic-bezier(.4,.1,.3,1);transform-origin:50% 100%}
 #d3held.on{opacity:1}
@@ -8099,12 +8089,6 @@ window.DESKROOM = { css: CSS, room: ROOM, light: LIGHT, hand: HAND, mug: MUG };
 .bx-flap{position:absolute;top:0;width:52%;height:30%;background:linear-gradient(180deg,#d8ab74,#b98a52);border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
 .bx-flap.l{left:0;transform:rotate(-6deg) skewX(-8deg);transform-origin:left bottom}
 .bx-flap.r{right:0;transform:rotate(6deg) skewX(8deg);transform-origin:right bottom}
-#d3lens{position:absolute;inset:0;z-index:17;pointer-events:none;opacity:0;transition:opacity .25s;
-  background:radial-gradient(circle at ${RX}px ${RY}px, rgba(0,0,0,0) 0 122px, rgba(0,0,0,.55) 128px, rgba(0,0,0,.78) 100%);
-  box-shadow:inset 0 0 0 0 rgba(0,0,0,0)}
-#d3wrap.zoomed #d3lens{opacity:1}
-#d3wrap.zoomed #d3lens::after{content:'';position:absolute;left:${RX - 126}px;top:${RY - 126}px;width:252px;height:252px;
-  border-radius:50%;border:2px solid rgba(232,196,120,.55);box-shadow:0 0 26px rgba(232,196,120,.25) inset}
 .rm-mug.steam-on .steam{opacity:.95}
 
 /* نظرة حرة */
@@ -8230,7 +8214,6 @@ CSS += `
     suspects: ['ملف المتهمين', 'Suspects file'],
     card: ['بطاقة الضحية', 'Victim card'],
     pen: ['قلم', 'Pen'],
-    mag: ['عدسة', 'Magnifier']
   };
   function nameOf(p) {
     if (p.id.startsWith('v:')) {
@@ -8248,7 +8231,7 @@ CSS += `
       if (k === 'bag') return 'دليل في شنطة';
       if (k === 'card') return 'بطاقة';
       if (k === 'casefile' || k === 'folder') return 'ملف';
-      if (k === 'pen' || k === 'mag') return 'أداة';
+      if (k === 'pen') return 'أداة';
       if (k === 'box') return 'صندوق كرتون';
       if (k === 'suspects') return 'ملف';
       return 'على المكتب';
@@ -8260,7 +8243,6 @@ CSS += `
     if (k === 'tea') return [{ label: 'اشرب', cls: '', fn: sipTea }, { label: 'سيب', cls: 'ghost', fn: hideGaze }];
     if (k === 'pc') return [{ label: 'افتح', cls: '', fn: () => openPC && openPC() }, { label: 'سيب', cls: 'ghost', fn: hideGaze }];
     if (k === 'casefile' || k === 'folder') return [{ label: 'افتح', cls: '', fn: openCaseFile }, { label: 'سيب', cls: 'ghost', fn: hideGaze }];
-    if (k === 'mag') return [{ label: S.zoom > 1 ? 'صغّر' : 'كبّر', cls: '', fn: zoomToggle }, { label: 'سيب', cls: 'ghost', fn: hideGaze }];
     if (k === 'pen') return [{ label: 'اكتب', cls: '', fn: openNotebook }, { label: 'سيب', cls: 'ghost', fn: hideGaze }];
     if (k === 'bag') return [{ label: 'افتح', cls: '', fn: () => openItem('lab_report') }, { label: 'سيب', cls: 'ghost', fn: hideGaze }];
     if (k === 'box') return [{ label: 'افتح الصندوق', cls: '', fn: openBox }, { label: 'سيب', cls: 'ghost', fn: hideGaze }];
@@ -8344,7 +8326,6 @@ CSS += `
       if (id === 'v:folder' || id === 'v:casefile') return 214;
       if (id === 'v:card') return 196;
       if (id === 'v:bag') return 94;
-      if (id === 'v:mag') return 62;
       if (id === 'v:pen') return 44;
       if (id === 'v:tea') return 50;
       if (id === 'v:box') return 172;
@@ -8385,7 +8366,6 @@ CSS += `
         <div class="d3-row" id="d3row">${html}</div>
       </div>
       ${RM.light || ''}
-      <div id="d3lens"></div>
       <div class="d3-dust"></div>
       <div class="d3-dof"></div>
       <div class="d3-chair"></div>
@@ -8448,9 +8428,8 @@ CSS += `
 
   function applyPlane() {
     const p = plane(); if (!p) return;
-    const z = S.zoom > 1 ? S.zoom : 1;
     p.style.transformOrigin = `${RX}px ${RY}px`;
-    p.style.transform = `translate3d(${(-S.yaw).toFixed(1)}px,0,0) perspective(1100px) rotateX(6deg) scale(${z})`;
+    p.style.transform = `translate3d(${(-S.yaw).toFixed(1)}px,0,0) perspective(1100px) rotateX(6deg)`;
     const rm = $('#d3room');
     if (rm) rm.style.transform = `translate3d(${(-S.yaw * 0.34).toFixed(1)}px,0,0)`;
     const lg = $('#d3light');
@@ -8657,15 +8636,6 @@ CSS += `
   }
   window.d3FreeOn = () => !!S.free;
   window.d3ExitFree = () => { if (S.free) setFree(false); };
-
-  function zoomToggle() {
-    S.zoom = S.zoom > 1 ? 1 : 1.9;
-    const w = $('#d3wrap');
-    if (w) w.classList.toggle('zoomed', S.zoom > 1);
-    applyPlane();
-    hideGaze();
-    try { SFX.tap(); } catch (e) {}
-  }
 
   /* ---------------- انتقال الكاميرا desk <-> board ---------------- */
   let CAM = null;
