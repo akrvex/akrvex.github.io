@@ -21,18 +21,18 @@
 <link rel="preload" href="assets/colister.woff" as="font" type="font/woff" crossorigin>
 <style>
 /* Akrvex Games Studio — single-file site styles */
-@font-face{font-family:'Colister';src:url('assets/colister.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Colister Black';src:url('assets/colister.woff') format('woff');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Colister';src:url('assets/colister.woff') format('woff');font-weight:400 900;font-display:swap}
 :root{
   --bg:#000000;--bg-2:#080808;--panel:#0b0b0b;--panel-2:#111111;
   --line:rgba(255,255,255,.10);--line-2:rgba(255,255,255,.22);
   --ink:#ffffff;--ink-2:#c6c6c6;--muted:#8c8c8c;
   --amber:#ffffff;--amber-2:#cfcfcf;--blood:#ffffff;--teal:#ffffff;
   --wrap:1180px;--r:20px;--r-sm:12px;
-  --display:'Colister','Impact',system-ui,sans-serif;
+  --display:'Colister Black','Colister','Cloister Black',Georgia,serif;
   --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans Arabic','Geeza Pro',sans-serif;
   --ease:cubic-bezier(.22,.72,.2,1);
 }
-html[lang="ar"]{--display:var(--sans)}
 /* brand name is a Latin wordmark: keep the studio face in every language */
 .brand b,.mark{font-family:'Colister','Impact',var(--sans)!important}
 html[lang="ar"] .brand .sub{font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:11px;color:var(--ink-2);font-weight:600}
@@ -109,8 +109,8 @@ p{margin:0 0 1em}
 html[lang="ar"] .eyebrow{letter-spacing:.02em;font-size:12.5px}
 .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;margin-top:.55em;flex-shrink:0}
 .sec{padding:clamp(56px,8vw,110px) 0;position:relative}
-.sec-h{font-size:clamp(30px,5.4vw,54px);margin:14px 0 16px;letter-spacing:-.03em}
-html[lang="ar"] .sec-h{letter-spacing:0;font-weight:800}
+.sec-h{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.4vw,54px);margin:14px 0 16px;letter-spacing:-.03em}
+html[lang="ar"] .sec-h{letter-spacing:0;font-weight:400}
 .lead{color:var(--ink-2);font-size:clamp(15px,1.6vw,17.5px);max-width:62ch;margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:12px;
   font-weight:700;font-size:15px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);
@@ -141,13 +141,11 @@ html[lang="ar"] .sec-h{letter-spacing:0;font-weight:800}
 html[lang="ar"] .h1{font-family:'Colister','Impact',var(--sans);font-weight:400;letter-spacing:.02em;font-size:clamp(46px,10vw,116px);line-height:1.02}
 .h1 em{display:block;font-style:normal;font-size:.4em;letter-spacing:.04em;color:var(--amber);margin-top:.42em;
   font-family:'Colister','Impact',var(--sans);font-weight:400}
-html[lang="ar"] .h1 em{font-family:var(--sans);font-weight:800;font-size:.36em;letter-spacing:0;color:var(--ink-2);margin-top:.55em}
 .hero .lead{margin-top:22px}
 .hero .row{margin-top:30px}
 .stats{display:flex;gap:clamp(18px,3vw,40px);margin-top:38px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
 .stats b{display:block;font-size:clamp(22px,3vw,30px);font-family:var(--display);letter-spacing:.02em;font-weight:400;
   line-height:1;color:var(--ink)}
-html[lang="ar"] .stats b{font-family:var(--sans);font-weight:800}
 .stats span{display:block;font-size:12px;color:var(--muted);margin-top:7px;letter-spacing:.04em}
 html[lang="ar"] .stats span{letter-spacing:0}
 
@@ -180,8 +178,8 @@ html[lang="ar"] .stats span{letter-spacing:0}
 .gcard:hover .art img{transform:scale(1.05)}
 .gcard .art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--panel) 2%,rgba(14,19,27,.35) 45%,transparent 80%)}
 .gcard .body{padding:0 20px 20px;position:relative;margin-top:-46px;z-index:2}
-.gcard h3{font-size:26px;letter-spacing:-.02em}
-html[lang="ar"] .gcard h3{letter-spacing:0}
+.gcard h3{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:-.02em}
+html[lang="ar"] .gcard h3{letter-spacing:0;font-weight:400}
 .gcard .tag{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 html[lang="ar"] .gcard .tag{letter-spacing:0}
 .gcard p{color:var(--ink-2);font-size:14.5px;margin:8px 0 16px}
@@ -267,7 +265,6 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px;color:var(--muted);f
   background:linear-gradient(to top,var(--bg) 1%,rgba(0,0,0,.72) 38%,rgba(0,0,0,.25) 72%,rgba(0,0,0,.55) 100%)}
 .ghero .in{position:relative;z-index:1;padding-block:clamp(30px,5vw,56px);margin-inline:auto}
 .ghero h1{font-family:var(--display);font-size:clamp(46px,9vw,96px);font-weight:400;letter-spacing:.03em;margin:12px 0 6px;line-height:.95}
-html[lang="ar"] .ghero h1{font-family:var(--sans);font-weight:800;letter-spacing:0}
 .ghero .tagline{color:var(--ink-2);font-size:clamp(15px,2vw,19px);max-width:52ch;margin:6px 0 22px}
 .gbody{display:grid;grid-template-columns:1.55fr .95fr;gap:clamp(24px,4vw,52px);padding-block:clamp(34px,5vw,60px);align-items:start}
 .gmain h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 14px}
@@ -285,7 +282,6 @@ html[lang="ar"] .ghero h1{font-family:var(--sans);font-weight:800;letter-spacing
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .facts div{padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:center}
 .facts b{display:block;font-size:22px;font-family:var(--display);font-weight:400;line-height:1}
-html[lang="ar"] .facts b{font-family:var(--sans);font-weight:800}
 .facts span{display:block;font-size:11.5px;color:var(--muted);margin-top:6px}
 .feat{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
 .feat li{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
@@ -448,7 +444,6 @@ html.tft-open .tft-locked-only{display:none!important}
 .cd-u{flex:1 1 0;min-width:72px;max-width:150px;text-align:center;padding:16px 8px 12px;border-radius:16px;
   background:var(--panel);border:1px solid var(--line)}
 .cd-u b{display:block;font-family:var(--display);font-size:clamp(30px,7vw,52px);line-height:1;font-weight:400;font-variant-numeric:tabular-nums}
-html[lang="ar"] .cd-u b{font-family:var(--sans);font-weight:800}
 .cd-u span{display:block;margin-top:6px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 html[lang="ar"] .cd-u span{letter-spacing:0;text-transform:none;font-size:12px}
 .cd-date{margin:6px 0 10px;color:var(--ink-2);font-size:14.5px}
