@@ -477,6 +477,9 @@ html.tft-open .tft-play-only{display:block}
 html.tft-pre #tft-card{display:none!important}
 html.tft-pre #v-tft{display:none!important}
 
+/* the trailer section stays off the page until the release trailer with sound lands */
+.tft-video-off{display:none!important}
+
 </style>
 </head>
 <body>
@@ -716,7 +719,7 @@ html.tft-pre #v-tft{display:none!important}
         </div>
         <p class="note" data-i18n="foot.noteOz">الفيديو مش بيتحمّل غير لما تدوس عليه.</p>
       </div>
-      <div class="gal-wrap rv">
+      <div class="gal-wrap rv tft-video-off">
         <div class="eyebrow" data-i18n="gal.eyebrow">من جوه اللعبة</div>
         <h2 class="gal-h" data-i18n="gal.title">اللعبة شكلها إيه فعلاً</h2>
         <div class="gal">
@@ -895,7 +898,7 @@ html.tft-pre #v-tft{display:none!important}
           <div class="eyebrow" data-i18n="tft.vidEyebrow">من جوه اللعبة</div>
           <h2 class="gal-h" data-i18n="tft.vidTitle">شوف اللعب قبل ما تفتح</h2>
           <div class="tft-video">
-            <video id="tft-vid" poster="assets/tft-poster.webp" preload="none" playsinline controls width="844" height="390" data-tft-media="assets/tft-trailer.mp4"></video>
+            <video id="tft-vid" poster="assets/tft-g1.webp" preload="none" playsinline controls width="844" height="390" data-tft-media="assets/tft-trailer.mp4"></video>
           </div>
           <p class="note" data-i18n="tft.vidNote">كليب قصير من النسخة اللي على الموقع دلوقتي.</p>
         </div>
@@ -1836,7 +1839,7 @@ function tftMedia(){
   var v="?v="+TFT_MEDIA_V,els=document.querySelectorAll("[data-tft-media]");
   for(var i=0;i<els.length;i++){var e=els[i],u=e.getAttribute("data-tft-media");if(u)e.setAttribute("src",u+v);}
   var vid=document.getElementById("tft-vid");
-  if(vid)vid.setAttribute("poster","assets/tft-poster.webp"+v);
+  if(vid)vid.setAttribute("poster","assets/tft-g1.webp"+v);
 }
 tftMedia();
 tftGate();
