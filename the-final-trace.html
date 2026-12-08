@@ -8070,15 +8070,15 @@ window.DESKROOM = { css: CSS, room: ROOM, light: LIGHT, hand: HAND, mug: MUG };
 #boxScrim{position:absolute;inset:0;z-index:27;background:rgba(8,7,6,.42);pointer-events:auto;animation:bpFade .2s ease both}
 @keyframes bpFade{from{opacity:0}to{opacity:1}}
 @keyframes bpIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
-#boxPanel{animation:bpIn .24s cubic-bezier(.2,.9,.2,1) both;position:absolute;right:10px;top:8px;bottom:8px;width:302px;z-index:28;border-radius:12px;
+#boxPanel{animation:bpIn .24s cubic-bezier(.2,.9,.2,1) both;position:absolute;right:10px;top:8px;height:calc(100% - 16px);width:302px;z-index:28;border-radius:12px;
   background:linear-gradient(180deg,rgba(24,22,20,.97),rgba(15,14,13,.97));border:1px solid rgba(232,196,120,.28);
   box-shadow:0 18px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;pointer-events:auto}
-#boxPanel .bp-h{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;
+#boxPanel .bp-h{display:flex;align-items:center;justify-content:space-between;padding:5px 9px;
   font:900 12px Cairo,sans-serif;color:#f0dcb4;border-bottom:1px solid rgba(232,196,120,.18)}
 #boxPanel .bp-h button{width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#f0dcb4;font-size:12px}
-#boxPanel .bp-list{overflow:auto;padding:6px;display:flex;flex-direction:column;gap:5px}
-#boxPanel .bp-row{display:flex;flex-direction:column;gap:2px;text-align:right;padding:8px 10px;border-radius:8px;
-  border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.045);color:#efe3c8;font:700 11.5px Cairo,sans-serif}
+#boxPanel .bp-list{flex:1 1 auto;min-height:0;overflow:auto;padding:5px;display:flex;flex-direction:column;gap:3px}
+#boxPanel .bp-row{display:flex;flex-direction:column;gap:1px;text-align:right;padding:4px 9px;border-radius:7px;
+  border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.045);color:#efe3c8;font:700 10.5px/1.25 Cairo,sans-serif}
 #boxPanel .bp-row span{font:600 9px Cairo,sans-serif;color:#a8967a}
 #boxPanel .bp-row:active{transform:translateY(1px)}
 .box3d{position:relative;width:100%;height:100%;min-height:96px}
