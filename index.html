@@ -468,6 +468,15 @@ html[lang="ar"] .cd-u span{letter-spacing:0;text-transform:none;font-size:12px}
 html[lang="ar"] .changelog b{letter-spacing:0;text-transform:none;font-size:13px}
 .changelog p{margin:0;color:var(--ink-2);font-size:14.5px}
 
+/* two-stage reveal: page opens at 21:00 on 8 Dec, the game itself at 19:00 on 10 Dec */
+.tft-mid{display:none!important}
+html.tft-reveal:not(.tft-open) .tft-mid{display:block!important}
+html.tft-reveal:not(.tft-open) .tft-mid.inline{display:inline!important}
+html.tft-reveal:not(.tft-open) .chip.tft-mid{display:inline-flex!important}
+html.tft-reveal .tft-locked-only{display:none!important}
+.tft-play-only{display:none}
+html.tft-open .tft-play-only{display:block}
+
 </style>
 </head>
 <body>
@@ -580,7 +589,9 @@ html[lang="ar"] .changelog b{letter-spacing:0;text-transform:none;font-size:13px
               <p data-i18n="card.tft.blurb">مكتب محقق عليه ملفات القضية، وتقرير الطب الشرعي، وكوباية الشاي.</p>
               <div class="meta">
                 <span class="soon-date tft-locked-only">10/12/2026 &middot; 7:00 PM</span>
+                <span class="soon-date tft-mid">10/12/2026 &middot; 7:00 PM</span>
                 <span class="go tft-open-only"><span data-i18n="card.open">افتح الصفحة</span> <span class="ar">&rarr;</span></span>
+                <span class="go tft-mid inline"><span data-i18n="card.open">افتح الصفحة</span> <span class="ar">&rarr;</span></span>
               </div>
             </div>
           </a>
@@ -834,6 +845,7 @@ html[lang="ar"] .changelog b{letter-spacing:0;text-transform:none;font-size:13px
         <div class="row" style="gap:8px;margin-bottom:6px">
           <span class="chip tft-locked-only" data-i18n="tft.chipLocked">قريباً</span>
           <span class="chip tft-open-only" data-i18n="tft.chipOut">متاحة الآن</span>
+          <span class="chip tft-mid" data-i18n="tft.chipSoon">بتفتح 10/12</span>
           <span class="chip" data-i18n="tft.tag">تحقيق · أدلة · خيوط</span>
         </div>
         <h1 data-i18n="tft.name">الأثر الأخير</h1>
@@ -857,7 +869,8 @@ html[lang="ar"] .changelog b{letter-spacing:0;text-transform:none;font-size:13px
           <div class="cd-u"><b id="cd-s">--</b><span data-i18n="tft.secs">ثانية</span></div>
         </div>
         <p class="cd-date"><span data-i18n="tft.release">وقت الإصدار</span> <b dir="ltr">10/12/2026 · 7:00 PM</b></p>
-        <p class="note" data-i18n="tft.lockNote">الصفحة مقفولة لحد الميعاد. أول ما الساعة توصل 7 مساءً يوم 10/12/2026 الصفحة بتفتح لوحدها، وهتلاقي زرار اللعب والتنزيل.</p>
+        <p class="note tft-locked-only" data-i18n="tft.lockNote">الصفحة مقفولة لحد الميعاد. أول ما الساعة توصل 7 مساءً يوم 10/12/2026 الصفحة بتفتح لوحدها، وهتلاقي زرار اللعب والتنزيل.</p>
+        <p class="note tft-mid" data-i18n="tft.midNote">الصفحة مفتوحة. اللعبة نفسها بتفتح لوحدها 10/12/2026 الساعة 7 مساءً.</p>
       </section>
 
       <section id="tft-live" hidden>
@@ -867,11 +880,14 @@ html[lang="ar"] .changelog b{letter-spacing:0;text-transform:none;font-size:13px
           </div>
           <aside class="side">
             <div class="card">
-              <div class="btns">
-                <button class="btn pri" type="button" id="tft-play2"><span data-i18n="gp.play">العب في المتصفح</span></button>
-                <button class="btn" type="button" id="tft-dl2"><span data-i18n="gp.download">تنزيل</span></button>
+              <div class="tft-play-only">
+                <div class="btns">
+                  <button class="btn pri" type="button" id="tft-play2"><span data-i18n="gp.play">العب في المتصفح</span></button>
+                  <button class="btn" type="button" id="tft-dl2"><span data-i18n="gp.download">تنزيل</span></button>
+                </div>
+                <p class="note" data-i18n="tft.playNote">اللعبة شغالة على الموبايل بالطول. التقدم بيتحفظ لوحده.</p>
               </div>
-              <p class="note" data-i18n="tft.playNote">اللعبة شغالة على الموبايل بالطول. التقدم بيتحفظ لوحده.</p>
+              <p class="note tft-mid" data-i18n="tft.midNote2">اللعبة نفسها بتفتح 10/12 الساعة 7 مساءً.</p>
             </div>
           </aside>
         </div>
@@ -1044,6 +1060,9 @@ I18N.ar={
 "tft.log7t":"الصور بقت بتترسم من اسم الشخص نفسه: كل راجل وست، الضحية والمتهمين والشهود، ليهم وش بيطابقهم، ومفيش اتنين في نفس القضية ليهم نفس الوش، وكبار السن شعرهم بيبيض وبتبان في وشهم خطوط. والوشوش نفسها بقت أحلى: خط الشعر حقيقي، وتظليل ونور، وحواجب وعيون وشِفايف مختلفة بين الراجل والست.",
 "tft.log8v":"v0.8 · 8/12/2026",
 "tft.log8t":"تحديث كبير. اللعبة بقت بتفتح على منيو زجاجي واسم اللعبة مكتوب بخط عربي، وفيه لعبة جديدة، وكمّل، والإعدادات، وكبّر الشاشة. وتلات أوض: المكتب اللي بتلفه بإيدك، والسبورة اللي فوقه وبتطلع لها بصرك (تسحب الأدلة من درج المكتب، تعلّقها بدبابيس، تشد خيط أحمر بين دليلين، وتكتب بالطباشير والكتابة بتتحفظ مع كل قضية)، وتليفونك اللي بتتصل منه بالمتهمين من غير ما تعرّف نفسك. ومحكمة فيها قاضي متحرك كلامه بيظهر وهو بيتكلم، وتلات جولات وحكم. ٢٢ مقطع صوت بالمصري متسجل بصوت حقيقي مش صوت المتصفح. وكمبيوتر على المكتب فيه خلفية وأيقونات وأربع كاميرات شغالة ولعبة تعبان. ومتجر بتصرف فيه كسب القضايا على سبورة أكبر وطباشير ملوّن وزرع ورفوف كؤوس وتطويرات للكمبيوتر. و١٠٠٠ قضية، كل واحدة بتاريخها ومكانها، وتتحل من الوثائق لوحدها.",
+"tft.chipSoon":"بتفتح 10/12",
+"tft.midNote":"الصفحة مفتوحة. اللعبة نفسها بتفتح لوحدها 10/12/2026 الساعة 7 مساءً.",
+"tft.midNote2":"اللعبة نفسها بتفتح 10/12 الساعة 7 مساءً.",
 "meta.tft":"الأثر الأخير — تحقيق جنائي · Akrvex Games Studio",
 "meta.desc":"Akrvex Games Studio: ألعاب بتشتغل في المتصفح، من صانع 13 سنة وبأدوات ذكاء اصطناعي. العب Outpost Zero وHUSH مجانًا من غير أي تنزيل."
 };
@@ -1170,6 +1189,9 @@ I18N.en={
 "tft.log7t":"Portraits are now drawn from the person's own name: every man and woman, the victim, the suspects and any witness, gets a face that matches them, no two people in the same case share a face, and older people get grey hair and lines. The faces look better too: real hairlines, shading and light, and different brows, eyes and lips by gender.",
 "tft.log8v":"v0.8 · 8 Dec 2026",
 "tft.log8t":"Big update. The game now opens on a glass menu with its name in Arabic calligraphy, with new game, continue, settings and fullscreen. Three rooms: the desk you turn by hand, the board above it that you raise your view to (drag evidence out of the desk tray, pin it, run red string between two pieces, and write with chalk that saves with each case), and your phone, where you call suspects without giving your name. A courtroom with an animated judge whose words appear as he speaks, three rounds and a verdict. 22 embedded Egyptian Arabic voice clips, real recorded voices, not browser speech. A computer on the desk with a wallpaper, icons, four live camera feeds and a snake game. A shop where you spend what a case wins you on a bigger board, coloured chalk, plants, trophy shelves and computer upgrades. And 1000 cases, each with its own date and place, solvable from the documents alone.",
+"tft.chipSoon":"Opens 10/12",
+"tft.midNote":"The page is open. The game itself opens by itself on 10/12/2026 at 7:00 PM.",
+"tft.midNote2":"The game itself opens on 10/12 at 7:00 PM.",
 "meta.tft":"The Final Trace — a forensic case · Akrvex Games Studio",
 "meta.desc":"Akrvex Games Studio: browser games made by a 13-year-old solo creator with AI tools. Play Outpost Zero and HUSH free, right in your browser."
 };
@@ -1296,6 +1318,9 @@ I18N.fr={
 "tft.log7t":"Les portraits sont maintenant dessinés d'après le nom de la personne : chaque homme, chaque femme, la victime, les suspects et les témoins ont un visage qui leur correspond, deux personnes d'une même affaire n'ont jamais le même visage, et les plus âgés ont les cheveux gris et des rides. Les visages sont aussi plus beaux : vraie ligne de cheveux, ombres et lumière, et sourcils, yeux et lèvres différents selon le sexe.",
 "tft.log8v":"v0.8 · 8 déc. 2026",
 "tft.log8t":"Grosse mise à jour. Le jeu s'ouvre maintenant sur un menu en verre avec son nom en calligraphie arabe, et propose nouvelle partie, continuer, réglages et plein écran. Trois pièces : le bureau qu'on tourne à la main, le tableau au-dessus vers lequel on lève le regard (on fait glisser les preuves depuis le tiroir, on les épingle, on tend la ficelle rouge entre deux pièces, et on écrit à la craie, la craie étant conservée pour chaque affaire), et le téléphone, d'où on appelle les suspects sans donner son nom. Un tribunal avec un juge animé dont les mots apparaissent pendant qu'il parle, trois manches et un verdict. 22 extraits de voix en arabe égyptien, de vraies voix enregistrées, pas la synthèse du navigateur. Un ordinateur sur le bureau avec fond d'écran, icônes, quatre caméras en direct et un jeu de serpent. Une boutique où dépenser les gains d'une affaire : plus grand tableau, craie de couleur, plantes, étagères de trophées et améliorations de l'ordinateur. Et 1000 affaires, chacune avec sa date et son lieu, résolubles à partir des seuls documents.",
+"tft.chipSoon":"Ouvre le 10/12",
+"tft.midNote":"La page est ouverte. Le jeu, lui, s'ouvre tout seul le 10/12/2026 à 19h00.",
+"tft.midNote2":"Le jeu s'ouvre le 10/12 à 19h00.",
 "meta.tft":"The Final Trace — une affaire criminelle · Akrvex Games Studio",
 "meta.desc":"Akrvex Games Studio : des jeux de navigateur créés par un jeune de 13 ans avec des outils d'IA. Jouez à Outpost Zero et HUSH gratuitement, directement dans le navigateur."
 };
@@ -1422,6 +1447,9 @@ I18N.es={
 "tft.log7t":"Los retratos ahora se dibujan a partir del nombre de cada persona: cada hombre y cada mujer, la víctima, los sospechosos y los testigos tienen una cara que les corresponde, dos personas del mismo caso nunca comparten cara, y los mayores tienen canas y arrugas. Las caras también se ven mejor: línea del pelo real, sombras y luz, y cejas, ojos y labios distintos según el sexo.",
 "tft.log8v":"v0.8 · 8 dic 2026",
 "tft.log8t":"Gran actualización. El juego ahora se abre con un menú de cristal y su nombre en caligrafía árabe, con partida nueva, continuar, ajustes y pantalla completa. Tres habitaciones: el escritorio que giras con la mano, el tablero de arriba al que levantas la vista (arrastras las pruebas desde el cajón, las clavas, tiendes hilo rojo entre dos piezas y escribes con tiza, que se guarda en cada caso) y tu teléfono, desde donde llamas a los sospechosos sin dar tu nombre. Un tribunal con un juez animado cuyas palabras aparecen mientras habla, tres rondas y un veredicto. 22 clips de voz en árabe egipcio, voces reales grabadas, no la voz del navegador. Un ordenador en el escritorio con fondo de pantalla, iconos, cuatro cámaras en directo y un juego de la serpiente. Una tienda donde gastar lo que gana un caso en un tablero más grande, tiza de colores, plantas, estantes de trofeos y mejoras del ordenador. Y 1000 casos, cada uno con su fecha y su lugar, resolubles solo con los documentos.",
+"tft.chipSoon":"Abre el 10/12",
+"tft.midNote":"La página está abierta. El juego se abre solo el 10/12/2026 a las 7:00 PM.",
+"tft.midNote2":"El juego se abre el 10/12 a las 7:00 PM.",
 "meta.tft":"The Final Trace — un caso forense · Akrvex Games Studio",
 "meta.desc":"Akrvex Games Studio: juegos de navegador creados por un chico de 13 años con herramientas de IA. Juega a Outpost Zero y HUSH gratis, directamente en el navegador."
 };
@@ -1592,6 +1620,7 @@ var GAME_FILES={outpost:"OutpostZero-v11.0.html",hush:"hush-v4.0.html",tft:"the-
 var HUSH_VERSION="v4.0",OUTPOST_VERSION="v11.0";
 /* The Final Trace opens by itself at this instant. */
 var TFT_MEDIA_V=5;
+var TFT_REVEAL=Date.parse("2026-12-08T21:00:00+02:00");
 var TFT_RELEASE=Date.parse("2026-12-10T19:00:00+02:00");
 
 var $=function(s,c){return (c||document).querySelector(s)};
@@ -1758,19 +1787,23 @@ if(GAME_FILES.hush){
 function pad2(n){return (n<10?"0":"")+n}
 function setTxt(id,v){var el=document.getElementById(id);if(el&&el.textContent!==v)el.textContent=v}
 function tftGate(){
-  var open=Date.now()>=TFT_RELEASE;
+  var now=Date.now(),revealed=now>=TFT_REVEAL,open=now>=TFT_RELEASE;
+  document.documentElement.classList.toggle("tft-reveal",revealed);
   document.documentElement.classList.toggle("tft-open",open);
   var card=document.getElementById("tft-card");
   if(card){
-    card.classList.toggle("soon",!open);
-    if(open){card.removeAttribute("aria-disabled");card.removeAttribute("tabindex")}
+    card.classList.toggle("soon",!revealed);
+    if(revealed){card.removeAttribute("aria-disabled");card.removeAttribute("tabindex")}
     else{card.setAttribute("aria-disabled","true");card.setAttribute("tabindex","-1")}
   }
   var lock=document.getElementById("tft-lock"),live=document.getElementById("tft-live");
   if(lock)lock.hidden=open;
-  if(live)live.hidden=!open;
+  if(live)live.hidden=!revealed;
+  ["tft-play","tft-dl","tft-play2","tft-dl2"].forEach(function(id){
+    var el=document.getElementById(id);if(el){if(open)el.removeAttribute("aria-disabled");else el.setAttribute("aria-disabled","true")}
+  });
   if(!open){
-    var s=Math.max(0,Math.floor((TFT_RELEASE-Date.now())/1000));
+    var s=Math.max(0,Math.floor((TFT_RELEASE-now)/1000));
     setTxt("cd-d",pad2(Math.floor(s/86400)));
     setTxt("cd-h",pad2(Math.floor(s%86400/3600)));
     setTxt("cd-m",pad2(Math.floor(s%3600/60)));
