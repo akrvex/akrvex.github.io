@@ -4838,28 +4838,23 @@ function placeToast() {
     t.style.left = Math.round(x) + 'px'; t.style.top = Math.round(y) + 'px';
     t.style.right = 'auto'; t.style.bottom = 'auto'; t.style.transform = 'none';
   };
-  /* كل حاجة على المكتب عائق: العنابر والكارت والصندوق */
   const rects = [];
   const add = el => {
     if (!el) return;
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) return;
-    rects.push({ l: (r.left - frr.left) / k - 6, r: (r.right - frr.left) / k + 6, t: (r.top - frr.top) / k - 6, b: (r.bottom - frr.top) / k + 6 });
+    rects.push({ l: (r.left - frr.left) / k - 4, r: (r.right - frr.left) / k + 4, t: (r.top - frr.top) / k - 4, b: (r.bottom - frr.top) / k + 4 });
   };
-  add(document.querySelector('#d3gaze.on'));
-  add(document.querySelector('#boxPanel'));
-  Array.prototype.forEach.call(document.querySelectorAll('#d3wrap .d3-obj'), add);
+  Array.prototype.forEach.call(document.querySelectorAll('#d3wrap .d3-obj, #d3gaze.on, #boxPanel, #d3free, #d3up, #d3hand, #d3handL, #d3held.on, #nbLayer'), add);
   const hit = (x, y) => rects.some(c => !(x + tw <= c.l || x >= c.r || y + th <= c.t || y >= c.b));
-  const lowY = FRH - 88 - th;
-  const spots = [
-    [Math.round((FRW - tw) / 2), 8],
-    [10, 8],
-    [FRW - tw - 10, 8],
-    [Math.round((FRW - tw) / 2), lowY],
-    [10, lowY],
-    [FRW - tw - 10, lowY]
-  ];
-  for (const [x, y] of spots) { if (!hit(x, y)) { put(x, y); return; } }
+  /* التوست بيتحط جوه مساحة المكتب بس، ومش بيلمس أي عنبّر أو زرار؛ لو مفيش مكان فاضي مبيظهرش */
+  const wr = $('#d3wrap');
+  const wb = wr ? wr.getBoundingClientRect() : null;
+  const y0 = wb ? (wb.top - frr.top) / k + 6 : 106;
+  const y1 = wb ? (wb.bottom - frr.top) / k - th - 6 : FRH - 60 - th;
+  const xs = [Math.round((FRW - tw) / 2), 12, FRW - tw - 12];
+  const ys = [y0, Math.round((y0 + y1) / 2), y1];
+  for (const y of ys) for (const x of xs) { if (!hit(x, Math.round(y))) { put(x, Math.round(y)); return; } }
   t.className = 'toast ' + (t.classList.contains('good') ? 'good' : '');
 }
 
@@ -5520,6 +5515,25 @@ function renderDock() {
 
 /* ---------- accusation ---------- */
 function go(screen) {
+  /* نسيب الشاشة القديمة مرسومة فوق لحد ما الجديدة ترسم أول فريم، بعدها cross-fade */
+  const stg0 = $('#stage');
+  let ghost = null;
+  try {
+    if (stg0 && stg0.childElementCount) {
+      const fr = $('#frame');
+      const r = stg0.getBoundingClientRect();
+      const frr = fr ? fr.getBoundingClientRect() : { left: 0, top: 0, width: 844 };
+      const k = (frr.width / 844) || 1;
+      ghost = stg0.cloneNode(true);
+      Array.prototype.forEach.call(ghost.querySelectorAll('[id]'), el => el.removeAttribute('id'));
+      ghost.removeAttribute('id');
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.style.cssText = 'position:absolute;left:' + ((r.left - frr.left) / k).toFixed(2) + 'px;top:' + ((r.top - frr.top) / k).toFixed(2) +
+        'px;width:' + (r.width / k).toFixed(2) + 'px;height:' + (r.height / k).toFixed(2) +
+        'px;z-index:40;pointer-events:none;overflow:hidden;opacity:1;transition:opacity .26s ease;contain:strict';
+      (fr || stg0.parentNode).appendChild(ghost);
+    }
+  } catch (e) { ghost = null; }
   state.screen = screen;
   applyLang();
   renderTabs();
@@ -5531,6 +5545,13 @@ function go(screen) {
   else { state.screen = 'desk'; renderDesk(); renderDock(); }
   const st = $('#stage');
   if (st) { st.scrollTop = 0; st.classList.remove('in'); void st.offsetWidth; st.classList.add('in'); }
+  if (ghost) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!ghost.parentNode) return;
+      ghost.style.opacity = '0';
+      setTimeout(() => { if (ghost.parentNode) ghost.remove(); }, 300);
+    }));
+  }
 }
 
 function renderAccuse() {
@@ -8056,8 +8077,10 @@ window.DESKROOM = { css: CSS, room: ROOM, light: LIGHT, hand: HAND, mug: MUG };
   transition:opacity .22s ease,transform .5s cubic-bezier(.4,.1,.3,1);transform-origin:50% 100%}
 #d3held.on{opacity:1}
 #d3held svg{width:100%;height:100%;display:block}
-#boxScrim{position:absolute;inset:0;z-index:27;background:rgba(8,7,6,.42);pointer-events:auto}
-#boxPanel{position:absolute;right:10px;top:8px;bottom:8px;width:302px;z-index:28;border-radius:12px;
+#boxScrim{position:absolute;inset:0;z-index:27;background:rgba(8,7,6,.42);pointer-events:auto;animation:bpFade .2s ease both}
+@keyframes bpFade{from{opacity:0}to{opacity:1}}
+@keyframes bpIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+#boxPanel{animation:bpIn .24s cubic-bezier(.2,.9,.2,1) both;position:absolute;right:10px;top:8px;bottom:8px;width:302px;z-index:28;border-radius:12px;
   background:linear-gradient(180deg,rgba(24,22,20,.97),rgba(15,14,13,.97));border:1px solid rgba(232,196,120,.28);
   box-shadow:0 18px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;pointer-events:auto}
 #boxPanel .bp-h{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;
@@ -8552,7 +8575,7 @@ CSS += `
     const wrap = $('#d3wrap'); if (!wrap) return;
     const old = $('#boxPanel');
     if (old) { old.remove(); return; }
-    const ids = (window.TFT_PAPERS || []).slice();
+    const ids = (window.TFT_PAPERS && window.TFT_PAPERS.length ? window.TFT_PAPERS : (((typeof DESKS !== 'undefined' && DESKS.docs) || []).map(x => x.id))).slice();
     const items = ids.map(id => (typeof byId === 'function' ? byId(id) : null)).filter(Boolean);
     const scrim = D.createElement('div');
     scrim.id = 'boxScrim';
