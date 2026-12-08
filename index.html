@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>try{if(Date.now()<Date.parse("2026-12-08T21:00:00+02:00"))document.documentElement.classList.add("tft-pre")}catch(e){document.documentElement.classList.add("tft-pre")}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Akrvex Games Studio — ألعاب في المتصفح</title>
 <meta name="description" content="Akrvex Games Studio: ألعاب بتشتغل في المتصفح، من صانع 13 سنة وبأدوات ذكاء اصطناعي. العب Outpost Zero وHUSH مجانًا من غير أي تنزيل.">
@@ -476,6 +477,11 @@ html.tft-reveal:not(.tft-open) .chip.tft-mid{display:inline-flex!important}
 html.tft-reveal .tft-locked-only{display:none!important}
 .tft-play-only{display:none}
 html.tft-open .tft-play-only{display:block}
+
+/* stage-one gate: nothing about The Final Trace renders before the 21:00 reveal.
+   The class is set inline in <head> before the first paint, so nothing flashes. */
+html.tft-pre #tft-card{display:none!important}
+html.tft-pre #v-tft{display:none!important}
 
 </style>
 </head>
@@ -1739,6 +1745,10 @@ function show(name,hash){
 }
 function route(){
   var h=location.hash||"#home";
+  if(h.indexOf("#/games/the-final-trace")===0&&Date.now()<TFT_REVEAL){
+    try{history.replaceState(null,"","#home")}catch(e){location.hash="#home"}
+    h="#home";
+  }
   if(h.indexOf("#/games/hush")===0)show("hush",h);
   else if(h.indexOf("#/games/outpost-zero")===0)show("outpost",h);
   else if(h.indexOf("#/games/the-final-trace")===0)show("tft",h);
@@ -1808,6 +1818,7 @@ function pad2(n){return (n<10?"0":"")+n}
 function setTxt(id,v){var el=document.getElementById(id);if(el&&el.textContent!==v)el.textContent=v}
 function tftGate(){
   var now=Date.now(),revealed=now>=TFT_REVEAL,open=now>=TFT_RELEASE;
+  document.documentElement.classList.toggle("tft-pre",!revealed);
   document.documentElement.classList.toggle("tft-reveal",revealed);
   document.documentElement.classList.toggle("tft-open",open);
   var card=document.getElementById("tft-card");
