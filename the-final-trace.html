@@ -10570,30 +10570,24 @@ s100: 'خلاص، أنا هقول كل حاجة.'
           'الورق اللي في المكان عليه اسمه.',
           'هو اللي كان بيشرب معاه آخر مرة.'],
         ['الدافع بيفتح الباب للسؤال، مش بيقفله.', 'الاسم على ورقة مش إيد على أداة.', 'ده مش موجود في أي محضر.']),
-      qa(L('لو المتهم كان في ' + C.alibi.place + ' الساعة ' + clk(C.alibi.from) + '، مين اللي دخل ' + room + ' بعده؟',
-        'If the accused was at ' + C.alibi.place + ' at ' + clk(C.alibi.from) + ', who entered ' + room + ' after that?',
-        'Si laccuse etait a ' + C.alibi.place + ' a ' + clk(C.alibi.from) + ', qui est entre dans ' + room + ' apres?',
-        'Si el acusado estaba en ' + C.alibi.place + ' a las ' + clk(C.alibi.from) + ', quien entro en ' + room + ' despues?'),
-        alibiItem.label + L(' بتحط وقت الدخول، و', ' puts the entry time, and ', ' fixe lheure dentree, et ', ' fija la hora de entrada, y ') + decisiveFact,
-        [L('مفيش حد دخل، والباب كان مقفول.', 'Nobody entered, the door was shut.', 'Personne nest entre, la porte etait fermee.', 'Nadie entro, la puerta estaba cerrada.'),
-          L('الشهود مش متأكدين من الوقت.', 'The witnesses are not sure of the time.', 'Les temoins ne sont pas surs de lheure.', 'Los testigos no estan seguros de la hora.'),
-          L('ممكن يكون دخل من غير ما حد يشوفه.', 'He may have entered without anyone seeing.', 'Il a pu entrer sans etre vu.', 'Pudo entrar sin que nadie lo viera.')],
-        [L('ده بيتعارض مع الورق اللي في الملف.', 'That contradicts the papers in the file.', 'Cela contredit les pieces du dossier.', 'Eso contradice los papeles del expediente.'),
-          L('الوقت مش تفصيلة، الوقت هو القضية.', 'The time is not a detail, the time is the case.', 'Lheure nest pas un detail, lheure est laffaire.', 'La hora no es un detalle, la hora es el caso.'),
-          L('احتمال مش دليل.', 'A possibility is not evidence.', 'Une possibilite nest pas une preuve.', 'Una posibilidad no es prueba.'),
-          L('المحكمة محتاجة اسم مش تخمين.', 'The court needs a name, not a guess.', 'Le tribunal veut un nom, pas une supposition.', 'El tribunal quiere un nombre, no una conjetura.')]),
-      qa(L('إيه اللي يربط ' + C.name + ' بالمكان نفسه، مش بالوقت بس؟',
-        'What ties ' + C.name + ' to the place itself, not just to the time?',
-        'Quest-ce qui lie ' + C.name + ' au lieu lui-meme, pas seulement a lheure?',
-        'Que ata a ' + C.name + ' al lugar mismo, no solo a la hora?'),
+      qa('لو المتهم كان في ' + C.alibi.place + ' الساعة ' + clk(C.alibi.from) + '، مين اللي دخل ' + room + ' بعده؟',
+        alibiItem.label + ' بتحط وقت الدخول، و' + decisiveFact,
+        ['مفيش حد دخل، والباب كان مقفول.',
+          'الشهود مش متأكدين من الوقت.',
+          'ممكن يكون دخل من غير ما حد يشوفه.'],
+        ['ده بيتعارض مع الورق اللي في الملف.',
+          'الوقت مش تفصيلة، الوقت هو القضية.',
+          'احتمال مش دليل.',
+          'المحكمة محتاجة اسم مش تخمين.']),
+      qa('إيه اللي يربط ' + C.name + ' بالمكان نفسه، مش بالوقت بس؟',
         decisiveFact,
-        [L('الدافع، وده كفاية.', 'The motive, and that is enough.', 'Le mobile, et cela suffit.', 'El movil, y eso basta.'),
-          L('إنه كان عارف الضحية.', 'He knew the victim.', 'Il connaissait la victime.', 'Conocia a la victima.'),
-          L('الشهود كلهم عرفوه.', 'All the witnesses know him.', 'Tous les temoins le connaissent.', 'Todos los testigos lo conocen.')],
-        [L('الدافع لوحده مش رابط.', 'Motive alone is not a link.', 'Le mobile seul nest pas un lien.', 'El movil solo no es un vinculo.'),
-          L('المعرفة مش إدانة.', 'Knowing someone is not a conviction.', 'Connaitre quelquun nest pas une condamnation.', 'Conocer a alguien no es una condena.'),
-          L('ده يخص الدفاع مش النيابة.', 'That is the defence speaking, not the prosecution.', 'Cela sert la defense, pas le parquet.', 'Eso sirve a la defensa, no a la fiscalia.'),
-          L('القاعة عايزة حاجة مادية.', 'The room wants something physical.', 'La salle veut du materiel.', 'La sala quiere algo material.')])
+        ['الدافع، وده كفاية.',
+          'إنه كان عارف الضحية.',
+          'الشهود كلهم عرفوه.'],
+        ['الدافع لوحده مش رابط.',
+          'المعرفة مش إدانة.',
+          'ده يخص الدفاع مش النيابة.',
+          'القاعة عايزة حاجة مادية.'])
     ];
 
     /* ================= الحكم ================= */
@@ -11029,11 +11023,11 @@ s100: 'خلاص، أنا هقول كل حاجة.'
       if (!el) return;
       /* اختيار التسجيل ببذرة الشخصية: كل متهم بياخد مقطع مختلف */
       var who = (sel.id || '') + '|' + (sel.label || '');
-      var clip = catClip(cat, h32(who + '|' + (txt || '').slice(0, 18)));
+      var clip = catClip(cat, h32(who + '|' + (txt || '').slice(0, 24)));
       var ttsOn = !!(window.TFT_VOICE && window.TFT_VOICE.voices && window.TFT_VOICE.voices().length);
       var spoken = txt;
       /* لو مفيش محرك كلام: المعروض لازم يطابق اللي بيتسمع */
-      if (!ttsOn && clip && cat !== 'alibi' && window.SUSPECT_TEXT && window.SUSPECT_TEXT[clip]) spoken = window.SUSPECT_TEXT[clip];
+      if (clip && window.SUSPECT_TEXT && window.SUSPECT_TEXT[clip]) spoken = window.SUSPECT_TEXT[clip];
       el.innerHTML = '<b>' + sel.label + ':</b> <span id="ptxt"></span>';
       var d = playSay(cat, txt, sel);
       var w = document.getElementById('pwave');
@@ -13654,7 +13648,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
       return '<div class="m6-set"><div><b>' + title + '</b><span>' + sub + '</span></div>' +
         '<button class="sw' + (val === 'on' ? ' on' : '') + '" data-set="' + id + '">' + (val === 'on' ? 'ON' : 'OFF') + '</button></div>';
     }
-    s.innerHTML = '<div class="m6 screen-in"><div class="m6-sub">SETTINGS</div><h1 class="m6-title" style="font-size:22px">الإعدادات</h1>' +
+    s.innerHTML = '<div class="m6 screen-in"><div class="m6-sub">الإعدادات</div><h1 class="m6-title" style="font-size:22px">الإعدادات</h1>' +
       '<div class="m6-list">' +
       '<div class="m6-set"><div><b>الجودة</b><span>' + (p.quality === 'low' ? T('أخف حاجة، أسرع أداء','Lightest, fastest') : p.quality === 'mid' ? T('توازن بين الشكل والسرعة','Balanced') : T('أعلى جودة رسم وتفاصيل','Highest detail')) + '</span></div>' +
         '<button class="sw" id="m6q">' + ({ low: 'منخفضة', mid: 'متوسطة', high: 'عالية' }[p.quality] || 'عالية') + '</button></div>' +
@@ -13662,8 +13656,8 @@ s100: 'خلاص، أنا هقول كل حاجة.'
       row('music', T('الموسيقى','Music'), T('موسيقى المكتب والقضايا','Office and case music'), p.music) +
       '<div class="m6-set"><div><b>مقاس الشاشة</b><span>كبّر أو صغّر اللعبة لحد ما تدخل الشاشة</span></div>' +
       '<input id="m6fit" type="range" min="80" max="115" step="5" value="' + Math.round(p.fit * 100) + '"></div>' +
-      '<div class="m6-set"><div><b>اللغة</b><span>عربي / English</span></div>' +
-      '<button class="sw" id="m6lang">' + (state.lang === 'en' ? 'EN' : 'عربي') + '</button></div>' + '</div>' +
+      '<div class="m6-set"><div><b>اللغة</b><span>العربية</span></div>' +
+      '<b>عربي</b></div>' + '</div>' +
       '<button class="m6-back" data-m6back="1">رجوع</button></div>';
     Array.prototype.forEach.call(s.querySelectorAll('[data-set]'), function (b) {
       b.onclick = function () {
@@ -16825,343 +16819,6 @@ window.L4_NAME = {"كريم": "Karim", "سامي": "Sami", "رجب": "Ragab", "�
 })();
 
 /* =========================================================================
-   PASS7-D — شاشة التليفون بالإنجليزي والعربي: بنك كلام أوسع + صوت بلغة اللعبة
-   ========================================================================= */
-(function () {
-  'use strict';
-
-  function isEn() { try { return state && state.lang === 'en'; } catch (e) { return false; } }
-  function pick(a) { return a[(Math.random() * a.length) | 0]; }
-  function fill(tpl, m) { return String(tpl).replace(/\{(\w+)\}/g, function (_, k) { return m[k] != null ? m[k] : ''; }); }
-  function L(pair) { return isEn() ? pair[1] : pair[0]; }
-  function tap() { try { if (window.SFX && SFX.tap) SFX.tap(); } catch (e) {} }
-
-  /* ---------------- بنك الكلام: [عربي، إنجليزي] ---------------- */
-  var OPEN = [
-    ['ألو؟ مين معايا؟', 'Hello? Who is this?'],
-    ['ألو… أيوه، مين؟', 'Hello… yes, who?'],
-    ['مين؟ أنا مشغول دلوقتي.', 'Who is this? I am busy.'],
-    ['ألو؟ إنت مين بالظبط؟', 'Hello? Who exactly are you?'],
-    ['أيوه، مين بيتكلم؟', 'Yes, who is speaking?'],
-    ['ألو… صوتك مش واضح.', 'Hello… the line is not clear.'],
-    ['مين ده؟ أنا مش فاضي.', 'Who is this? I am not free.'],
-    ['ألو؟ قول بسرعة.', 'Hello? Make it quick.'],
-    ['مين معايا؟ الرقم ده مش متسجل عندي.', 'Who is this? This number is not saved.'],
-    ['ألو؟ لو بتبيع حاجة أنا مش مهتم.', 'Hello? If you are selling something, I am not interested.'],
-    ['ألو… أنا قلت مش هتكلم مع حد تاني.', 'Hello… I said I would not talk to anyone else.'],
-    ['مين؟ الساعة دي؟', 'Who is this? At this hour?']
-  ];
-
-  var ALIBI = [
-    ['كنت في {place} من {from} لـ {to}، و{rec} معايا.', 'I was at {place} from {from} until {to}, and {rec} backs it up.'],
-    ['أنا كنت في {place}، اسأل {corr}، كان معايا.', 'I was at {place}. Ask {corr}, he was with me.'],
-    ['الساعة دي كنت في {place}، و{rec} هيوريك.', 'At that hour I was at {place}, and {rec} will show you.'],
-    ['من {from} لـ {to} كنت في {place}. مش فاهم إنت عايز إيه.', 'From {from} to {to} I was at {place}. I do not see what you want.'],
-    ['قلتلك، {place}. بص على {rec}، هو معايا.', 'I told you, {place}. Look at {rec}, I have it.'],
-    ['أنا في {place} قعدت لحد {to}، وبعدها روحت.', 'I sat at {place} until {to}, then I went home.'],
-    ['كل اللي أعرفه إني كنت في {place} لحد {to}، و{corr} شافني.', 'All I know is I was at {place} until {to}, and {corr} saw me.'],
-    ['أنا كنت في {place} من {from}، وبعدين قفلت تليفوني ونمت.', 'I was at {place} from {from}, then I switched my phone off and slept.'],
-    ['لو مش مصدقني، {rec} في البيت، تعالى خده.', 'If you do not believe me, {rec} is at home, come and take it.'],
-    ['أنا في {place} كنت قاعد لوحدي، ومعايا {rec} بس.', 'I was sitting alone at {place}, with nothing but {rec}.'],
-    ['{place}… قعدت هناك من {from}، و{corr} كان جنبي أغلب الوقت.', '{place}… I was there from {from}, and {corr} was beside me most of the time.'],
-    ['أنا مش من النوع اللي يخرج بالليل، من {from} لـ {to} كنت في {place}.', 'I am not the type to go out at night. From {from} to {to} I was at {place}.']
-  ];
-
-  var ALIBI_C = [
-    ['كنت في {place}، بس مشيت بدري شوية قبل {to}.', 'I was at {place}, but I left a little early, before {to}.'],
-    ['أنا كنت في {place}… وبعدها مش فاكر، يمكن مشيت.', 'I was at {place}… after that I do not remember. Maybe I left.'],
-    ['كنت في {place}، وبعدين رجعت تاني عشان نسيت حاجة.', 'I was at {place}, then I came back because I forgot something.']
-  ];
-  var ALIBI_N = [
-    ['أنا مالي ومال {vic}، أنا كنت في {place}.', 'I have nothing to do with {vic}. I was at {place}.'],
-    ['أنا كنت بعيد خالص، في {place}، اسأل {corr}.', 'I was far away, at {place}. Ask {corr}.'],
-    ['{vic} مكانش يعرفني أصلاً. أنا كنت في {place} من {from}.', '{vic} did not even know me. I was at {place} from {from}.']
-  ];
-
-  var EVADE = [
-    ['مش فاكر بالظبط، اليوم ده كان طويل.', 'I do not remember exactly. That day was long.'],
-    ['ليه بتسألني عن الوقت بالدقة دي؟', 'Why are you asking me about the time that precisely?'],
-    ['أنا مش بحب أتكلم عن حياتي الشخصية.', 'I do not like talking about my personal life.'],
-    ['إنت بتحقق في إيه بالظبط؟', 'What exactly are you investigating?'],
-    ['الحكاية دي مالهاش علاقة بيا.', 'This whole thing has nothing to do with me.'],
-    ['مش كل حاجة المفروض أعرفها.', 'Not everything is supposed to be my business.'],
-    ['أنا سمعت حاجات، بس مش متأكد.', 'I heard some things, but I am not sure.'],
-    ['لو كان فيه حاجة مهمة كنت هقول.', 'If there was anything important I would say it.']
-  ];
-
-  var PRESS_LAB = [
-    ['البصمة اللي في {where} دي مش معناها إني كنت هناك.', 'A print at {where} does not mean I was there.'],
-    ['أنا بصماتي في {where} عادي، أنا بتردد عليه.', 'My prints are all over {where}. I go there often.'],
-    ['تحليل المعمل ده بيقول إيه بالظبط؟ أنا مش فاهم.', 'What exactly does that lab report say? I do not follow.'],
-    ['أنا لمست كل حاجة في {where}، ده مش دليل.', 'I touched everything at {where}. That is not proof.']
-  ];
-  var PRESS_CCTV = [
-    ['الكاميرا اللي في {where} راجعوها كويس، أنا مش باين فيها.', 'Look at the camera at {where} again. I am not in it.'],
-    ['الكاميرا بتاعت {where} مالهاش علاقة بيا.', 'The camera at {where} has nothing to do with me.'],
-    ['وروني الفيديو، أنا متأكد إن مش أنا.', 'Show me the video. I am sure it is not me.'],
-    ['الفيديو بيبان فيه ناس كتير، إزاي عرفت إني أنا؟', 'The video shows plenty of people. How did you pick me?']
-  ];
-  var PRESS_DOOR = [
-    ['البواب بيقول أي كلام، هو مش مركز في حد.', 'The doorman says anything. He does not pay attention to anyone.'],
-    ['البواب ما شافنيش، وأنا أصلاً مكنتش هناك.', 'The doorman did not see me, and I was not there anyway.'],
-    ['اسأل البواب تاني، هو مش متأكد من اللي بيقوله.', 'Ask the doorman again. He is not sure what he is saying.'],
-    ['البواب بياخد إكرامية من أي حد، كلامه مش دليل.', 'The doorman takes tips from anyone. His word is not evidence.']
-  ];
-  var PRESS_CALL = [
-    ['المكالمة الأخيرة دي مش مكالمتي.', 'That last call is not mine.'],
-    ['الرقم اللي في السجل ده أنا مش عارفه.', 'I do not know that number in the log.'],
-    ['سجل المكالمات ده مش دليل، أنا بتكلم مع ناس كتير.', 'A call log is not evidence. I talk to a lot of people.'],
-    ['أي حد يقدر يستخدم تليفوني لو سيبته.', 'Anyone could use my phone if I put it down.']
-  ];
-  var PRESS_GEN = [
-    ['الورق اللي معاك ده مش بيثبت حاجة.', 'That paperwork proves nothing.'],
-    ['ده مش دليل، ده كلام على ورق.', 'That is not evidence, that is words on paper.'],
-    ['أي حد يقدر يكتب ورقة زي دي.', 'Anyone can write a paper like that.'],
-    ['إنت بتجمع كلام وخلاص.', 'You are just collecting words.']
-  ];
-  var PRESS_MORE = [
-    ['أنا كنت في {place} {death}، ده اللي عندي.', 'I was at {place} at {death}. That is all I have.'],
-    ['أنا شفت {w} في حياتي؟ لأ.', 'Have I ever seen {w}? No.'],
-    ['لو كنت أنا اللي عملتها، كنت هسيب {w} هناك؟', 'If I had done it, would I leave {w} there?'],
-    ['أنا مش عارف حاجة عن {where} غير اللي سمعته منكم.', 'I know nothing about {where} except what you told me.'],
-    ['بدل ما تسألني، اسأل مين كان مستفيد.', 'Instead of asking me, ask who gained from it.'],
-    ['أنا عارف إن الحكاية شكلها وحش، بس مش أنا.', 'I know how this looks, but it was not me.']
-  ];
-
-  var ANGER = [
-    ['إنت بتكلمني كأني مجرم!', 'You are talking to me like a criminal!'],
-    ['بلاش الأسلوب ده معايا.', 'Do not take that tone with me.'],
-    ['تتهمني من غير دليل؟', 'You accuse me without proof?'],
-    ['أنا هرفع شكوى عليك.', 'I will file a complaint against you.'],
-    ['كفاية كلام فاضي، أنا ماشي.', 'Enough nonsense, I am done.'],
-    ['إنت عارف بتكلم مين؟', 'Do you know who you are talking to?'],
-    ['حرام عليك، أنا بريء.', 'Have some decency, I am innocent.'],
-    ['أنا مش هسمح لحد يهينني.', 'I will not let anyone insult me.'],
-    ['بتضغط عليّ ليه؟ عندك دليل؟', 'Why push me? Do you have proof?'],
-    ['أنا مش متهم، أنا شاهد.', 'I am not the accused, I am a witness.'],
-    ['كل مرة بتسألني نفس السؤال، إيه الهدف؟', 'You keep asking the same question. What is the point?']
-  ];
-  var FEAR = [
-    ['أنا… أنا مش عارف أقول إيه.', 'I… I do not know what to say.'],
-    ['أنا مش نايم من يومها.', 'I have not slept since that day.'],
-    ['ممكن أشرب مية؟ أنا مش مركز.', 'Can I have water? I cannot focus.'],
-    ['الحكاية دي خوفتني بجد.', 'This really frightened me.'],
-    ['أنا محتاج أفكر شوية.', 'I need to think for a moment.'],
-    ['إيدي بترتعش، مش عارف ليه.', 'My hand is shaking and I do not know why.'],
-    ['أنا حاسس إن الدنيا بتقفل عليّ.', 'I feel the walls closing in.'],
-    ['أنا مش قد الكلام ده.', 'I cannot handle this.'],
-    ['أنا لو قلت الحقيقة مش هتصدقني.', 'If I told the truth you would not believe me.'],
-    ['أنا خايف على نفسي، مش أكتر.', 'I am afraid for myself, nothing more.'],
-    ['الصوت ده لسه في وداني.', 'That sound is still in my ears.']
-  ];
-  var DEFLECT = [
-    ['اسأل {corr}، هو اللي كان معايا.', 'Ask {corr}. He was with me.'],
-    ['فيه حد تاني كان هناك، أنا متأكد.', 'Someone else was there. I am certain.'],
-    ['دور على اللي استفاد، مش عليّ.', 'Look for whoever gained, not me.'],
-    ['كل الناس بتتكلم، محدش شاف حاجة.', 'Everyone talks, nobody saw anything.'],
-    ['أنا سمعت صوت بس، مشفتش حد.', 'I only heard a sound, I saw nobody.'],
-    ['لو عايز تعرف، بص في الملفات اللي عندكم.', 'If you want answers, look at your own files.'],
-    ['مش أنا اللي لازم تسأله، اسأل {corr}.', 'I am not the one to ask. Ask {corr}.'],
-    ['اللي عمل كده يعرف نفسه.', 'Whoever did it knows it.'],
-    ['أنا عندي اسم، بس مش هقوله دلوقتي.', 'I have a name, but I will not say it now.'],
-    ['اللي كان بيتكلم معاه قبل الحادثة، اسأله.', 'Ask whoever spoke to him before it happened.']
-  ];
-  var HANG = [
-    ['خلاص، أنا قافل.', 'That is it, I am hanging up.'],
-    ['مش هتكلم أكتر من كده.', 'I am not saying another word.'],
-    ['سيبوني في حالي، أنا قافل.', 'Leave me alone, I am hanging up.'],
-    ['كفاية، أنا مش هرد تاني.', 'Enough, I will not answer again.'],
-    ['أنا مش هكمل المكالمة دي.', 'I am not finishing this call.'],
-    ['لو عايز حاجة تانية، كلم المحامي.', 'Anything else, call my lawyer.'],
-    ['أنا عندي شغل، سيبني.', 'I have work to do. Let me go.'],
-    ['مش هينفع نكمل الكلام دلوقتي.', 'We cannot continue this now.']
-  ];
-
-  /* ---------------- توليد كلام المتهم من وقائع القضية ---------------- */
-  function h32(str) {
-    var h = 2166136261; str = String(str || '');
-    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h * 16777619) >>> 0; }
-    return h >>> 0;
-  }
-  function byIdLocal(id) {
-    try { return (CASE.items || []).filter(function (x) { return x.id === id; })[0] || null; } catch (e) { return null; }
-  }
-
-  function facts(s) {
-    var T = (CASE && CASE.truth) || {};
-    var a = s.alibi || {};
-    return {
-      place: a.place || (isEn() ? 'out of the house' : 'بره البيت'),
-      from: a.from || (isEn() ? 'the evening' : 'المغرب'),
-      to: a.to || (isEn() ? 'late at night' : 'بالليل'),
-      rec: a.record || (isEn() ? 'the receipt' : 'ورقة'),
-      corr: a.corr || (isEn() ? 'my friend' : 'صاحبي'),
-      vic: (CASE && CASE.victim && CASE.victim.name) || (isEn() ? 'the victim' : 'القتيل'),
-      where: T.place || (isEn() ? 'the place' : 'المكان'),
-      death: T.tDeath ? ((isEn() ? 'at ' : 'الساعة ') + T.tDeath) : (isEn() ? 'at the time of death' : 'وقت الوفاة'),
-      w: T.weapon || (isEn() ? 'the weapon' : 'الأداة'),
-      dec: T.decisive || ''
-    };
-  }
-
-  function linesFor(s) {
-    var f = facts(s);
-    var seed = h32((s.name || s.id || '') + '|' + ((CASE && CASE.code) || ''));
-    var rot = (state.phone && state.phone.rot && state.phone.rot[s.id]) || 0;
-    function take(list, salt) { return fill(list[(seed + salt + rot * 3) % list.length], f); }
-    var alibi = ALIBI.slice();
-    if (s.isC) alibi = alibi.concat(ALIBI_C); else alibi = alibi.concat(ALIBI_N);
-    var press = PRESS_GEN.slice();
-    if (f.dec === 'lab_report') press = PRESS_LAB.concat(press);
-    else if (f.dec === 'cctv') press = PRESS_CCTV.concat(press);
-    else if (f.dec === 'doorman') press = PRESS_DOOR.concat(press);
-    else if (f.dec === 'call_log') press = PRESS_CALL.concat(press);
-    return {
-      open: L(OPEN[(seed + 1) % OPEN.length]),
-      alibi: fill(alibi[(seed + 2) % alibi.length], f),
-      press: fill(press[(seed + 3) % press.length], f),
-      anger: L(ANGER[(seed + 4) % ANGER.length]),
-      fear: L(FEAR[(seed + 5) % FEAR.length]),
-      deflect: fill(DEFLECT[(seed + 6) % DEFLECT.length], f),
-      hang: L(HANG[(seed + 7) % HANG.length]),
-      evade: L(EVADE[(seed + 8) % EVADE.length]),
-      more: fill(PRESS_MORE[(seed + 9) % PRESS_MORE.length], f)
-    };
-  }
-
-  /* ---------------- الشاشة ---------------- */
-  function typeText(el, txt, dur) {
-    if (!el) return;
-    el.textContent = '';
-    var t0 = Date.now(), n = String(txt || '').length;
-    (function step() {
-      var k = Math.min(n, Math.round(((Date.now() - t0) / Math.max(600, dur * 1000)) * n));
-      el.textContent = String(txt || '').slice(0, k);
-      if (k < n) requestAnimationFrame(step);
-    })();
-  }
-
-  function speakLine(txt, s) {
-    var p = null;
-    try { p = window.TFT_VOICE.profileOf(s, (CASE && CASE.code) || ''); } catch (e) {}
-    var d = 0;
-    try { if (window.TFT_VOICE) d = TFT_VOICE.speak(txt, p); } catch (e) {}
-    if (!d) {
-      /* لو مفيش محرك كلام: مفيش صوت عربي في الوضع الإنجليزي */
-      d = Math.max(1.8, String(txt || '').length / (isEn() ? 13 : 11));
-    }
-    return d;
-  }
-
-  function render() {
-    var stage = document.getElementById('stage');
-    if (!stage) return;
-    var list = [];
-    try { list = (CASE.accusation.suspects || []).map(byIdLocal).filter(Boolean); } catch (e) {}
-    if (!list.length) { try { go('desk'); } catch (e) {} return; }
-    state.phone = state.phone || { sel: null, called: [], rot: {} };
-    var sel = state.phone.sel ? byIdLocal(state.phone.sel) : list[0];
-    if (!sel) sel = list[0];
-    var idx = Math.max(0, list.indexOf(sel));
-    var called = (state.phone.called || []).indexOf(sel.id) >= 0;
-    var Ls = linesFor(sel);
-
-    stage.innerHTML = '<div class="phone-wrap">' +
-      '<div class="plist">' + list.map(function (x) {
-        return '<button class="prow ' + (x.id === sel.id ? 'on' : '') + '" data-p="' + x.id + '">' +
-          '<span class="ph">' + (window.GEN ? GEN.personPortrait(Object.assign({}, x.look || {}, { gender: x.gender })) : '') + '</span>' +
-          '<span style="min-width:0"><span class="nm">' + x.label + '</span><span class="rl">' + (x.sub || '') + '</span></span></button>';
-      }).join('') + '</div>' +
-      '<div class="pcall">' +
-        '<div class="big">' + (window.GEN ? GEN.personPortrait(sel.look) : '') +
-          '<div class="wave" id="pwave" style="display:none">' +
-            Array.from({ length: 26 }).map(function (_, i) { return '<i style="animation-delay:' + ((i * 47) % 900) + 'ms"></i>'; }).join('') +
-          '</div>' +
-          '<div class="say" id="psay"><b>' + (called ? '…' : (isEn() ? 'Tap to call' : 'اضغط اتصل')) + '</b></div>' +
-        '</div>' +
-        '<div class="pacts">' +
-          '<button class="pact" data-line="alibi">' + (isEn() ? 'Ask about the alibi' : 'اسأله عن حجته') + '</button>' +
-          '<button class="pact" data-line="press">' + (isEn() ? 'Press with the evidence' : 'اضغط عليه بالدليل') + '</button>' +
-          '<button class="pact hang" data-line="hang">' + (isEn() ? 'Hang up' : 'اقفل') + '</button>' +
-        '</div>' +
-        '<div class="pstat" id="pstat"></div>' +
-        '<div class="dial"><button class="dialbtn" id="pDial">' +
-          '<span style="width:15px;height:15px;display:inline-block;vertical-align:-2px">' +
-          '<svg viewBox="0 0 24 24" width="15" height="15"><path d="M6 3h3l2 5-2 1a12 12 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="#0b2a12"/></svg>' +
-          '</span> ' + (isEn() ? 'Call' : 'اتصل') + '</button></div>' +
-      '</div></div>';
-
-    Array.prototype.forEach.call(stage.querySelectorAll('.prow'), function (b) {
-      b.onclick = function () { tap(); state.phone.sel = b.getAttribute('data-p'); render(); };
-    });
-
-    function say(txt) {
-      var el = document.getElementById('psay');
-      if (!el) return;
-      el.innerHTML = '<b>' + sel.label + ':</b> <span id="ptxt"></span>';
-      var d = speakLine(txt, sel);
-      var w = document.getElementById('pwave');
-      if (w) w.style.display = '';
-      typeText(document.getElementById('ptxt'), txt, d);
-      var st = document.getElementById('pstat');
-      if (st) st.innerHTML = '<b>' + (isEn() ? 'On the record:' : 'في الملف:') + '</b> ' + (isEn() ? 'call with ' : 'مكالمة مع ') + sel.label;
-      setTimeout(function () { var w2 = document.getElementById('pwave'); if (w2) w2.style.display = 'none'; }, Math.max(1200, d * 1000));
-    }
-
-    var dial = document.getElementById('pDial');
-    if (dial) dial.onclick = function () {
-      tap();
-      if ((state.phone.called || []).indexOf(sel.id) < 0) state.phone.called.push(sel.id);
-      say(Ls.open);
-    };
-
-    Array.prototype.forEach.call(stage.querySelectorAll('.pact'), function (b) {
-      b.onclick = function () {
-        tap();
-        var k = b.getAttribute('data-line');
-        var r = ((state.phone.rot || {})[sel.id] || 0) + 1;
-        state.phone.rot = state.phone.rot || {};
-        state.phone.rot[sel.id] = r;
-        if (k === 'alibi') { say(r % 4 === 0 ? Ls.evade : Ls.alibi); }
-        else if (k === 'press') {
-          var which = r % 5;
-          var txt = which === 0 ? Ls.anger : which === 1 ? Ls.fear : which === 2 ? Ls.deflect : which === 3 ? Ls.press : Ls.more;
-          say(txt);
-          try {
-            if (CASE && CASE.truth && sel.id === CASE.truth.culprit) {
-              state.phone.slip = (state.phone.slip || 0) + 1;
-              setTimeout(function () {
-                try { window.SHELL.narrate(isEn() ? 'That was a slip. Write that sentence down.' : 'ده زلّ. سجّل الجملة دي.', 'good'); } catch (e) {}
-              }, 2400);
-              try { save(); } catch (e) {}
-            }
-          } catch (e) {}
-        } else { say(Ls.hang); }
-      };
-    });
-    stage.scrollTop = 0; stage.classList.remove('in'); void stage.offsetWidth; stage.classList.add('in');
-  }
-  window.TFT_PHONE = { render: render, linesFor: linesFor };
-
-  /* اعتراض شاشة التليفون */
-  var _go = window.go;
-  window.go = function (screen) {
-    if (screen === 'phone') {
-      try {
-        state.screen = 'phone';
-        if (typeof applyLang === 'function') applyLang();
-        if (typeof renderTabs === 'function') renderTabs();
-        if (typeof renderDock === 'function') renderDock();
-        render();
-        try { if (window.TFT_MUSIC) TFT_MUSIC.mood('phone'); } catch (e) {}
-        return;
-      } catch (e) {}
-    }
-    return _go.apply(this, arguments);
-  };
-})();
-
-/* =========================================================================
    PASS7-E — شكل أنضف: حبيبات وإضاءة وحدود دافية، وإعادة رسم الشاشة مع اللغة
    ========================================================================= */
 (function () {
@@ -17395,6 +17052,141 @@ window.L4_NAME = {"كريم": "Karim", "سامي": "Sami", "رجب": "Ragab", "�
   push(window.WIT_ROLE, ['عامل نظافة', 'سايس', 'فكهاني', 'عطار', 'حلاق', 'خياط', 'ميكانيكي', 'سمكري', 'موظف بنك', 'أمين مخزن', 'سكرتير عيادة', 'منادي تاكسي']);
   push(window.WIT_SAY, ['شاف لمبة بتنور في الشقة الفاضية', 'سمع باب بيتقفل بالعافية', 'شاف عربية بتلف الشارع مرتين', 'سمع تليفون بيرن ومحدش رد', 'شاف حد شايل شنطة كبيرة', 'لقى ورقة مقطوعة في السلم', 'سمع صوت ماية بتجري', 'شاف ست بتسأل عن العنوان', 'سمع خناقة بصوت واطي', 'لقى شنطة مرمية في الزبالة', 'شاف حد بيركب العربية بسرعة', 'سمع صوت كسر زجاج', 'شاف النور اتقطع في الدور', 'لقى أثر عجل على الرمل']);
   push(window.WIT_TIME, ['الساعة ١٠:١٠', 'الساعة ١١:٣٠', 'بعد الفطار', 'قبل الغروب', 'وقت الفجر', 'الساعة ٢:١٥', 'الساعة ٤:٤٠', 'بعد صلاة العصر', 'وقت القايلة', 'الساعة ١٢:٥٠']);
+})();
+
+/* =========================================================================
+   PASS7-G — اللعبة عربي بس: مفيش إنجليزي في اللعب، والأصوات المسجّلة هي اللي بتشتغل
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  /* ---------- ١) اللغة مقفولة على العربي ---------- */
+  function lockLang() {
+    try {
+      if (typeof state !== 'undefined' && state) {
+        if (state.lang !== 'ar') state.lang = 'ar';
+        try {
+          Object.defineProperty(state, 'lang', {
+            get: function () { return 'ar'; },
+            set: function () { /* اللغة مش بتتغير */ },
+            configurable: true
+          });
+        } catch (e) {}
+      }
+    } catch (e) {}
+  }
+  lockLang();
+
+  /* ---------- ٢) شيل أي زرار لغة من الشاشات ---------- */
+  function killSwitches() {
+    try {
+      ['p7lang', 'm6lang'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      });
+    } catch (e) {}
+  }
+
+  /* ---------- ٣) الأصوات: التسجيلات العربية هي الصوت، مش محرك الكلام ---------- */
+  /* محرك الكلام في المتصفح من غير صوت عربي بيقرا العربي بصوت إنجليزي،
+     فبنخلي طبقة الصوت تسيب الدور للمقاطع المسجّلة في كل مكان. */
+  function lockClips() {
+    try {
+      if (window.TFT_VOICE) {
+        window.TFT_VOICE.voices = function () { return []; };
+        window.TFT_VOICE.voicesFor = function () { return []; };
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- ٤) أي شاشة بتترسم، نتأكد إنها عربي ---------- */
+  function polish() {
+    try { lockLang(); } catch (e) {}
+    killSwitches();
+    try {
+      if (typeof applyLang === 'function' && (state.lang || 'ar') === 'ar') applyLang();
+    } catch (e) {}
+  }
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(polish, 900);
+  else window.addEventListener('load', function () { setTimeout(polish, 900); });
+
+  setInterval(function () { killSwitches(); try { lockLang(); } catch (e) {} }, 900);
+
+  /* الشاشات اللي بتتعاد بعد أي تنقل */
+  try {
+    var _go = window.go;
+    if (typeof _go === 'function' && !_go.__p7g) {
+      var w = function () {
+        var r = _go.apply(this, arguments);
+        try { lockLang(); killSwitches(); } catch (e) {}
+        return r;
+      };
+      w.__p7g = 1;
+      window.go = w;
+    }
+  } catch (e) {}
+
+
+  /* ---------- ٥) اللي مكتوب = اللي بيتسمع ---------- */
+  /* المقطع المسجّل هو اللي بيتشغّل، فالسطر اللي على الشاشة بيبقى نص المقطع نفسه */
+  function watchAudio() {
+    try {
+      var orig = HTMLMediaElement.prototype.play;
+      if (orig.__p7g) return;
+      var w = function () {
+        try {
+          var src = this.src || this.currentSrc || '';
+          var id = '';
+          if (src && window.SUSPECT_VOICE) {
+            for (var k in window.SUSPECT_VOICE) {
+              if (window.SUSPECT_VOICE[k] === src) { id = k; break; }
+            }
+          }
+          /* مقاطع الحجة المسجّلة ملهاش نص مكتوب، فبنبدّلها بمقطع متهم ليه نص
+             عشان اللي على الشاشة يبقى هو اللي بيتسمع */
+          if (!id && src && window.ALIBI_VOICE) {
+            for (var ak in window.ALIBI_VOICE) {
+              if (window.ALIBI_VOICE[ak] === src) {
+                var n = 1 + (ak.charCodeAt(1) + ak.charCodeAt(2) * 7) % 100;
+                var sid = 's' + (n < 10 ? '0' + n : n);
+                if (window.SUSPECT_VOICE && window.SUSPECT_VOICE[sid]) {
+                  try { this.src = window.SUSPECT_VOICE[sid]; this.currentTime = 0; } catch (e2) {}
+                  id = sid;
+                }
+                break;
+              }
+            }
+          }
+          var t = (id && window.SUSPECT_TEXT) ? window.SUSPECT_TEXT[id] : '';
+          if (t) {
+            window.__p7clip = t;
+            var paint = function () {
+              try {
+                var ps = document.getElementById('psay');
+                var cur = window.__p7clip;
+                if (!ps || !cur) return;
+                var b = ps.querySelector('b');
+                var lab = b ? b.innerHTML : '';
+                if (ps.getAttribute('data-clip') !== cur) {
+                  ps.setAttribute('data-clip', cur);
+                  ps.innerHTML = (lab ? '<b>' + lab + '</b> ' : '') + cur;
+                }
+              } catch (e) {}
+            };
+            paint();
+            if (!window.__p7iv) { window.__p7iv = setInterval(paint, 120); }
+          }
+        } catch (e) {}
+        return orig.apply(this, arguments);
+      };
+      w.__p7g = 1;
+      HTMLMediaElement.prototype.play = w;
+    } catch (e) {}
+  }
+  watchAudio();
+
+  window.TFT_LOCK = { ar: true, clips: true };
 })();
 
 </script>
