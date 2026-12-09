@@ -6702,7 +6702,7 @@ boot();
         save();
         go('verdict');
       };
-      setTimeout(() => say('judge', L('القاضي', 'Judge', 'Juge', 'Juez'), won ? L('المحكمة بتدينك… وبترحمك في العقوبة.', 'The court convicts you, and is merciful in the sentence.', 'Le tribunal vous condamne, et se montre clement dans la peine.', 'El tribunal te condena, y es clemente en la pena.') : L('المحكمة بتبرئك. الحق اتحقق.', 'The court acquits you. The truth held.', 'Le tribunal vous acquitte. La verite a tenu.', 'El tribunal te absuelve. La verdad se sostuvo.'), won ? 'judge_guilty' : 'judge_free'), 500);
+      setTimeout(() => say('judge', L('القاضي', 'Judge', 'Juge', 'Juez'), won ? p7pick('win') : p7pick('lose'), won ? 'judge_guilty' : 'judge_free'), 500);
       return;
     }
 
@@ -6720,9 +6720,7 @@ boot();
       const reply = cur.r[i] || '';
       btn.classList.add(good ? 'ok' : 'no');
       $$c('.court2 .abtn').forEach(b => b.disabled = true);
-      const judgeLine = good
-        ? L('الكلام ده مسنود. المحكمة سمعت.', 'That is supported. The court heard it.', 'Cela est etaye. Le tribunal a entendu.', 'Eso esta sustentado. El tribunal lo escucho.')
-        : L('ده مش مسنود. المحكمة فاهمة إنك بتحاول، بس محتاجة دليل.', 'That is not supported. The court sees you are trying, but it needs proof.', 'Ce nest pas etaye. Le tribunal voit que vous essayez, mais il faut une preuve.', 'Eso no esta sustentado. El tribunal ve que lo intentas, pero necesita prueba.');
+      const judgeLine = good ? p7pick('ok') : p7pick('no');
       say('judge', L('القاضي', 'Judge', 'Juge', 'Juez'), judgeLine, good ? 'judge_ok' : 'judge_no', () => {
         say(good ? 'pros' : 'def', good ? L('النيابة', 'Prosecution', 'Parquet', 'Fiscalia') : L('الدفاع', 'Defence', 'Defense', 'Defensa'), reply, good ? 'pros1' : 'def1', () => {
           stt.round++;
@@ -6734,11 +6732,11 @@ boot();
     function intro() {
       if (firstRound) {
         stt.__opened = true;
-        say('clerk', L('الكاتب', 'Clerk', 'Greffier', 'Secretario'), L('القضية رقم ألف. الجلسة الأولى.', 'Case number one thousand. First session.', 'Affaire numero mille. Premiere session.', 'Caso numero mil. Primera sesion.'), 'clerk1', () => {
-          setTimeout(() => say('judge', L('القاضي', 'Judge', 'Juge', 'Juez'), L('المحكمة انعقدت. النيابة تعرض وقائعها.', 'The court is in session. The prosecution presents its case.', 'Le tribunal est ouvert. Le parquet expose les faits.', 'El tribunal esta en sesion. La fiscalia presenta los hechos.'), 'judge_open'), 2700);
+        say('clerk', L('الكاتب', 'Clerk', 'Greffier', 'Secretario'), p7pick('clerk'), 'clerk1', () => {
+          setTimeout(() => say('judge', L('القاضي', 'Judge', 'Juge', 'Juez'), p7pick('open'), 'judge_open'), 2700);
         });
       } else {
-        say('judge', L('القاضي', 'Judge', 'Juge', 'Juez'), L('المحكمة انعقدت. النيابة تعرض وقائعها.', 'The court is in session. The prosecution presents its case.', 'Le tribunal est ouvert. Le parquet expose les faits.', 'El tribunal esta en sesion. La fiscalia presenta los hechos.'), 'judge_open');
+        say('judge', L('القاضي', 'Judge', 'Juge', 'Juez'), p7pick('open'), 'judge_open');
       }
     }
     renderQuestion();
@@ -8850,8 +8848,8 @@ CSS += `
   var PLACE_TYPE = ['بيت', 'شقة', 'محل', 'مخزن', 'مقهى', 'ورشة', 'صيدلية', 'مكتب', 'مستودع', 'جراج', 'سطح', 'بدروم', 'كشك', 'مطبعة', 'معمل', 'صالون', 'مطعم', 'فندق', 'سنتر', 'مدرسة', 'عيادة', 'مكتبة', 'مغسلة', 'فرن', 'مخبز'];
   var PLACE_NAME = ['أم كلثوم', 'الرحمة', 'النور', 'الصفا', 'الهدى', 'المروة', 'السلام', 'الوفاء', 'الأمانة', 'البركة', 'الزهور', 'الياسمين', 'الفردوس', 'الروضة', 'النهضة', 'التوفيق', 'المعادي', 'الجيزة', 'شبرا', 'السيدة', 'الحسين', 'الملك', 'الصعيد', 'البحر', 'النيل', 'الأهرام', 'السلامة', 'العدالة', 'الكرم', 'الشهداء', 'العباسية', 'المنصورة', 'طنطا', 'الفيوم', 'أسوان', 'إسكندرية', 'بورسعيد', 'السويس', 'المنيا', 'قنا'];
 
-  var WIT_ROLE = ['بواب', 'جار', 'بائع', 'طيار توصيل', 'زميل', 'سائق تاكسي', 'قهوجي', 'حارس', 'صبي محل', 'جزار', 'خباز', 'صيدلي', 'ممرض', 'نجار', 'كهربائي', 'سباك', 'مدرس', 'محاسب', 'محامي', 'مهندس', 'صحفي', 'مصور', 'باحث', 'مخرج', 'ممثل', 'نادل', 'طباخ', 'خطاط', 'موسيقي', 'تاجر', 'وسيط', 'مندوب', 'أمين مخزن', 'عامل نظافة', 'فني تكييف', 'سمكري', 'حداد', 'جواهرجي', 'ميكانيكي', 'مدير'];
-  var WIT_SAY = ['شاف حد داخل الساعة', 'سمع صوت خلاف', 'لقى الباب مفتوح', 'شاف عربية واقفة', 'سمع خطوات على السلم', 'شاف نور بينور ويطفي', 'لقى حاجة مكسورة', 'شاف حد خارج مستعجل', 'سمع صوت حاجة وقعت', 'شاف ظل على الحيطة', 'لقى أثر طين على السلم', 'شاف باب المخزن مفتوح', 'سمع موتور بيقوم', 'شاف حد شايل شنطة', 'لقى ورقة مقطوعة', 'شاف لمبة مكسورة', 'سمع كلام عالي', 'شاف حد بيرجع مفتاح', 'لقى قفاز مرمي', 'شاف عربية بتتحرك', 'سمع جرس ورد', 'لقى شباك مفتوح', 'شاف حد بيتصل', 'سمع صوت زجاج', 'شاف حاجة بتلمع', 'لقى كوباية مقلوبة', 'شاف حد بينضف إيده', 'سمع باب بيتقفل', 'شاف فلوس على الأرض', 'لقى مفتاح غريب'];
+  var WIT_ROLE = ['بواب', 'جار', 'بائع', 'طيار توصيل', 'زميل', 'سائق تاكسي', 'قهوجي', 'حارس', 'صبي محل', 'جزار', 'خباز', 'صيدلي', 'ممرض', 'نجار', 'كهربائي', 'سباك', 'مدرس', 'محاسب', 'محامي', 'مهندس', 'صحفي', 'مصور', 'باحث', 'مخرج', 'ممثل', 'نادل', 'طباخ', 'خطاط', 'موسيقي', 'تاجر', 'وسيط', 'مندوب', 'أمين مخزن', 'عامل نظافة', 'فني تكييف', 'سمكري', 'حداد', 'جواهرجي', 'ميكانيكي', 'مدير', 'سايس', 'فكهاني', 'عطار', 'حلاق', 'خياط', 'موظف بنك', 'سكرتير عيادة', 'منادي تاكسي'];
+  var WIT_SAY = ['شاف حد داخل الساعة', 'سمع صوت خلاف', 'لقى الباب مفتوح', 'شاف عربية واقفة', 'سمع خطوات على السلم', 'شاف نور بينور ويطفي', 'لقى حاجة مكسورة', 'شاف حد خارج مستعجل', 'سمع صوت حاجة وقعت', 'شاف ظل على الحيطة', 'لقى أثر طين على السلم', 'شاف باب المخزن مفتوح', 'سمع موتور بيقوم', 'شاف حد شايل شنطة', 'لقى ورقة مقطوعة', 'شاف لمبة مكسورة', 'سمع كلام عالي', 'شاف حد بيرجع مفتاح', 'لقى قفاز مرمي', 'شاف عربية بتتحرك', 'سمع جرس ورد', 'لقى شباك مفتوح', 'شاف حد بيتصل', 'سمع صوت زجاج', 'شاف حاجة بتلمع', 'لقى كوباية مقلوبة', 'شاف حد بينضف إيده', 'سمع باب بيتقفل', 'شاف فلوس على الأرض', 'لقى مفتاح غريب', 'شاف لمبة بتنور في الشقة الفاضية', 'سمع باب بيتقفل بالعافية', 'شاف عربية بتلف الشارع مرتين', 'سمع تليفون بيرن ومحدش رد', 'شاف حد شايل شنطة كبيرة', 'لقى ورقة مقطوعة في السلم', 'سمع صوت ماية بتجري', 'شاف ست بتسأل عن العنوان', 'سمع خناقة بصوت واطي', 'لقى شنطة مرمية في الزبالة', 'شاف حد بيركب العربية بسرعة', 'سمع صوت كسر زجاج', 'شاف النور اتقطع في الدور', 'لقى أثر عجل على الرمل'];
 
   var DOC_TYPE = ['محضر معاينة', 'تقرير طبي', 'إيصال شراء', 'فاتورة', 'كشف مكالمات', 'محضر سماع', 'إفادة شاهد', 'تقرير بصمات', 'كشف حساب', 'محضر ضبط', 'تقرير معمل', 'إيصال توصيل', 'فاتورة كهربا', 'كشف حضور', 'محضر مناقشة', 'تقرير حراسة', 'سجل زوار', 'فاتورة صيانة', 'تقرير تأمين', 'محضر تحقيق', 'إيصال تاكسي', 'كشف مخزون', 'تقرير كاميرا', 'فاتورة موبايل', 'سجل مكالمات', 'محضر إتلاف', 'تقرير أشعة', 'إيصال صيدلية', 'فاتورة مطبعة', 'كشف مرتبات'];
   var DOC_DETAIL = ['موقّع من الحارس', 'مكتوب باليد', 'مطبوع على ورق قديم', 'ناقص صفحة', 'فيه تصحيح بالقلم', 'مختوم بختم باهت', 'مرسل بالإيميل', 'مرفوع في الملف الأصلي', 'نسخة من الأرشيف', 'فيه رقم مسجل', 'مكتوب بخط مختلف', 'عليه أثر ماء', 'مطوي في الجيب', 'ملزوق بشريط', 'فيه اسم ممحي', 'مختوم بختم المحل', 'واصل بالبريد', 'مصور بالموبايل', 'فيه توقيعين', 'مكتوب بالإنجليزي', 'عليه ختم النيابة', 'مرفق بصورة', 'من دفتر الفواتير', 'مكتوب في ورقة كشكول', 'فيه رقم تليفون', 'مختوم بتاريخ قديم', 'فيه شطب', 'مرسل من مكتب تاني', 'من ملف القضية القديمة', 'مكتوب بقلم أزرق'];
@@ -8901,7 +8899,7 @@ CSS += `
   }
 
   /* ---------- شهود ---------- */
-  var WIT_TIME = ['الساعة ٦:١٠', 'الساعة ٦:٤٥', 'الساعة ٧:٠٥', 'الساعة ٧:٢٠', 'الساعة ٧:٤٠', 'الساعة ٨:٠٠', 'الساعة ٨:١٥', 'الساعة ٨:٤٥', 'الساعة ٩:٠٠', 'الساعة ٩:٣٠', 'بعد المغرب', 'قبل الفجر', 'وقت العشا', 'وقت الضهر', 'نص الليل', 'بعد صلاة الجمعة', 'الصبح بدري', 'وقت الغدا', 'قبل ما ينور', 'بعد ما يطفي النور', 'في الليل المتأخر', 'وقت الفطار', 'وقت السحور', 'آخر النهار', 'أول النهار'];
+  var WIT_TIME = ['الساعة ٦:١٠', 'الساعة ٦:٤٥', 'الساعة ٧:٠٥', 'الساعة ٧:٢٠', 'الساعة ٧:٤٠', 'الساعة ٨:٠٠', 'الساعة ٨:١٥', 'الساعة ٨:٤٥', 'الساعة ٩:٠٠', 'الساعة ٩:٣٠', 'بعد المغرب', 'قبل الفجر', 'وقت العشا', 'وقت الضهر', 'نص الليل', 'بعد صلاة الجمعة', 'الصبح بدري', 'وقت الغدا', 'قبل ما ينور', 'بعد ما يطفي النور', 'في الليل المتأخر', 'وقت الفطار', 'وقت السحور', 'آخر النهار', 'أول النهار', 'الساعة ١٠:١٠', 'الساعة ١١:٣٠', 'بعد الفطار', 'قبل الغروب', 'وقت الفجر', 'الساعة ٢:١٥', 'الساعة ٤:٤٠', 'بعد صلاة العصر', 'وقت القايلة', 'الساعة ١٢:٥٠'];
 
   function witnesses() {
     var nm = names('m').concat(names('f')), out = [], i = 0;
@@ -10571,7 +10569,31 @@ s100: 'خلاص، أنا هقول كل حاجة.'
         ['الدافع لوحده كفاية.',
           'الورق اللي في المكان عليه اسمه.',
           'هو اللي كان بيشرب معاه آخر مرة.'],
-        ['الدافع بيفتح الباب للسؤال، مش بيقفله.', 'الاسم على ورقة مش إيد على أداة.', 'ده مش موجود في أي محضر.'])
+        ['الدافع بيفتح الباب للسؤال، مش بيقفله.', 'الاسم على ورقة مش إيد على أداة.', 'ده مش موجود في أي محضر.']),
+      qa(L('لو المتهم كان في ' + C.alibi.place + ' الساعة ' + clk(C.alibi.from) + '، مين اللي دخل ' + room + ' بعده؟',
+        'If the accused was at ' + C.alibi.place + ' at ' + clk(C.alibi.from) + ', who entered ' + room + ' after that?',
+        'Si laccuse etait a ' + C.alibi.place + ' a ' + clk(C.alibi.from) + ', qui est entre dans ' + room + ' apres?',
+        'Si el acusado estaba en ' + C.alibi.place + ' a las ' + clk(C.alibi.from) + ', quien entro en ' + room + ' despues?'),
+        alibiItem.label + L(' بتحط وقت الدخول، و', ' puts the entry time, and ', ' fixe lheure dentree, et ', ' fija la hora de entrada, y ') + decisiveFact,
+        [L('مفيش حد دخل، والباب كان مقفول.', 'Nobody entered, the door was shut.', 'Personne nest entre, la porte etait fermee.', 'Nadie entro, la puerta estaba cerrada.'),
+          L('الشهود مش متأكدين من الوقت.', 'The witnesses are not sure of the time.', 'Les temoins ne sont pas surs de lheure.', 'Los testigos no estan seguros de la hora.'),
+          L('ممكن يكون دخل من غير ما حد يشوفه.', 'He may have entered without anyone seeing.', 'Il a pu entrer sans etre vu.', 'Pudo entrar sin que nadie lo viera.')],
+        [L('ده بيتعارض مع الورق اللي في الملف.', 'That contradicts the papers in the file.', 'Cela contredit les pieces du dossier.', 'Eso contradice los papeles del expediente.'),
+          L('الوقت مش تفصيلة، الوقت هو القضية.', 'The time is not a detail, the time is the case.', 'Lheure nest pas un detail, lheure est laffaire.', 'La hora no es un detalle, la hora es el caso.'),
+          L('احتمال مش دليل.', 'A possibility is not evidence.', 'Une possibilite nest pas une preuve.', 'Una posibilidad no es prueba.'),
+          L('المحكمة محتاجة اسم مش تخمين.', 'The court needs a name, not a guess.', 'Le tribunal veut un nom, pas une supposition.', 'El tribunal quiere un nombre, no una conjetura.')]),
+      qa(L('إيه اللي يربط ' + C.name + ' بالمكان نفسه، مش بالوقت بس؟',
+        'What ties ' + C.name + ' to the place itself, not just to the time?',
+        'Quest-ce qui lie ' + C.name + ' au lieu lui-meme, pas seulement a lheure?',
+        'Que ata a ' + C.name + ' al lugar mismo, no solo a la hora?'),
+        decisiveFact,
+        [L('الدافع، وده كفاية.', 'The motive, and that is enough.', 'Le mobile, et cela suffit.', 'El movil, y eso basta.'),
+          L('إنه كان عارف الضحية.', 'He knew the victim.', 'Il connaissait la victime.', 'Conocia a la victima.'),
+          L('الشهود كلهم عرفوه.', 'All the witnesses know him.', 'Tous les temoins le connaissent.', 'Todos los testigos lo conocen.')],
+        [L('الدافع لوحده مش رابط.', 'Motive alone is not a link.', 'Le mobile seul nest pas un lien.', 'El movil solo no es un vinculo.'),
+          L('المعرفة مش إدانة.', 'Knowing someone is not a conviction.', 'Connaitre quelquun nest pas une condamnation.', 'Conocer a alguien no es una condena.'),
+          L('ده يخص الدفاع مش النيابة.', 'That is the defence speaking, not the prosecution.', 'Cela sert la defense, pas le parquet.', 'Eso sirve a la defensa, no a la fiscalia.'),
+          L('القاعة عايزة حاجة مادية.', 'The room wants something physical.', 'La salle veut du materiel.', 'La sala quiere algo material.')])
     ];
 
     /* ================= الحكم ================= */
@@ -11408,7 +11430,31 @@ s100: 'خلاص، أنا هقول كل حاجة.'
       TX('المساعد بيقول إن ' + (names[3] || 'متهم') + ' سأل عن القضية في القسم.', 'The assistant says that ' + (names[3] || 'a suspect') + ' asked about the case at the station.'),
       TX('ملاحظة: في حد اتصل بالمكتب وسأل عنك، رفض يسيب اسمه.', 'Note: someone called the office asking for you, refused to leave a name.'),
       TX('المساعد محتاج عربية تانية، الأولانية عطلت.', 'The assistant needs another car, the first one broke down.'),
-      TX('وصل تقرير: في كيس أسود في سلة الزبالة قصاد العمارة.', 'A report came in: a black bag in the rubbish bin opposite the building.')
+      TX('وصل تقرير: في كيس أسود في سلة الزبالة قصاد العمارة.', 'A report came in: a black bag in the rubbish bin opposite the building.'),
+      TX('المساعد بيقول إن جرس البيت رن مرتين ومحدش رد.', 'The assistant says the doorbell rang twice and nobody answered.'),
+      TX('وصل تقرير: ' + (names[0] || 'المتهم') + ' غيّر العربية يوم الحادثة.', 'A report came in: ' + (names[0] || 'the suspect') + ' changed his car the day of the incident.'),
+      TX('المساعد لقى إيصال بنزين في جيب الباب.', 'The assistant found a fuel receipt in the door pocket.'),
+      TX('الشاهد ' + (names[1] || 'التاني') + ' قال إنه سمع موتور واقف بره.', 'The witness ' + (names[1] || 'second on the list') + ' said he heard an engine idling outside.'),
+      TX('تنبيه: كاميرا الصيدلية قصاد المكان بتصور الشارع كله.', 'Alert: the pharmacy camera opposite the place covers the whole street.'),
+      TX('المساعد محتاج قرار: نطلب تحليل تليفون المتهم؟', 'The assistant needs a call: do we request a phone analysis for the suspect?'),
+      TX('وصل تقرير المعمل: أثر تراب مطابق للي في المكان.', 'Lab report in: dust traces matching the scene.'),
+      TX('المساعد بيقول إن باب البلكونة كان مفتوح على الأخير.', 'The assistant says the balcony door was left wide open.'),
+      TX('ملاحظة: نفس العربية اتشافت في كاميرا البنزينة ' + (T.tDeath || '') + '.', 'Note: the same car was seen on the petrol station camera ' + (T.tDeath || '') + '.'),
+      TX('الجيران قالوا إن ' + (names[0] || 'المتهم') + ' كان بيساعد الضحية في فلوس.', 'The neighbours said ' + (names[0] || 'the suspect') + ' used to lend the victim money.'),
+      TX('المساعد طلب كشف بالزيارات القديمة للمكان.', 'The assistant asked for the old visitor log of the place.'),
+      TX('وصل تحذير من النيابة: الدفاع طلب تأجيل الجلسة.', 'Warning from the prosecution: the defence asked to postpone the hearing.'),
+      TX('المساعد لقى ظرف مقفول مكتوب عليه اسم الضحية.', 'The assistant found a sealed envelope with the victim name on it.'),
+      TX('الشاهد الجديد رفض يتكلم لحد ما يشوف المحضر.', 'The new witness refused to talk until he sees the record.'),
+      TX('المساعد بيقول إن سلك التليفون اتقطع ' + (T.tDeath || 'الوقت ده') + '.', 'The assistant says the phone line was cut ' + (T.tDeath || 'at that time') + '.'),
+      TX('وصل تقرير: في حد سأل عن القضية في قسم تاني.', 'A report came in: someone asked about the case at another station.'),
+      TX('المساعد خلص مراجعة الكاميرات، لقى دقيقة ناقصة.', 'The assistant finished the camera review, one minute is missing.'),
+      TX('ملاحظة: مفتاح المكان اتغير بعد الحادثة بيوم.', 'Note: the lock of the place was changed a day after the incident.'),
+      TX('المساعد عايز يعرف: نكلم ' + (names[0] || 'المتهم') + ' تاني ولا نستنى؟', 'The assistant wants to know: do we call ' + (names[0] || 'the suspect') + ' again or wait?'),
+      TX('وصلت صورة من الموبايل، فيها جزء من المكان.', 'A photo came in from a phone, showing part of the place.'),
+      TX('تنبيه: في عربية واقفة قصاد المكتب من ساعة.', 'Alert: a car has been parked opposite the office for an hour.'),
+      TX('المساعد بيقول إن الفاتورة مكتوب عليها وقت مختلف.', 'The assistant says the invoice carries a different time.'),
+      TX('وصل تقرير: الطب الشرعي طلب صورة أوضح.', 'A report came in: the coroner asked for a clearer photo.'),
+      TX('المساعد لقى دفتر مذكرات صغير في درج المكتب.', 'The assistant found a small notebook in the office drawer.')
     ];
     var out = [];
     var EXTRA = [
@@ -14287,11 +14333,11 @@ window.END_IMG = {"ecourt": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var d = document.createElement('div');
       d.id = 'end6bg';
       d.style.cssText = 'position:absolute;inset:0;z-index:0;overflow:hidden';
-      d.innerHTML = '<img src="' + src + '" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.85">' +
+      d.innerHTML = '<img src="' + src + '" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.34">' +
         '<div style="position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 45%,rgba(6,5,4,.35),rgba(4,3,2,.92))"></div>';
       wrap.insertBefore(d, wrap.firstChild);
       var svg = document.getElementById('endSvg');
-      if (svg) { svg.style.transition = 'opacity 1.2s ease'; svg.style.opacity = '0'; setTimeout(function () { svg.style.display = 'none'; }, 1300); }
+      if (svg) { svg.style.transition = 'opacity 1.2s ease'; svg.style.opacity = '1'; svg.style.display = 'block'; svg.style.zIndex = '1'; }
       Array.prototype.forEach.call(wrap.querySelectorAll(':scope > *'), function (el) {
         if (el.id !== 'end6bg' && !el.style.zIndex) el.style.zIndex = '2';
       });
@@ -16040,6 +16086,1315 @@ window.L4_NAME = {"كريم": "Karim", "سامي": "Sami", "رجب": "Ragab", "�
       try { if (typeof renderDock === 'function') renderDock(); } catch (e) {}
     }
   }, 400);
+})();
+
+</script>
+
+<script>
+/* ===================== PASS 7 ===================== */
+/* =========================================================================
+   PASS7-A — تدفّق اللعبة الجديدة: افتتاحية ← قايمة ← مكتب فاضي ← قضية في الشنطة
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  function isEn() { try { return state && state.lang === 'en'; } catch (e) { return false; } }
+  function A(ar, en) { return isEn() ? en : ar; }
+  function C() { try { return window.TFT_CAREER ? TFT_CAREER.get() : null; } catch (e) { return null; } }
+  function saveC() { try { localStorage.setItem('tft_career_v6', JSON.stringify(C())); } catch (e) {} }
+  function tap() { try { if (window.SFX && SFX.tap) SFX.tap(); } catch (e) {} }
+  function retiredNow() {
+    try { if (window.END && END.retired) return true; } catch (e) {}
+    try { if (state && state.retired) return true; } catch (e) {}
+    return false;
+  }
+  function stageEl() { return document.getElementById('stage'); }
+
+  /* القضية اللي في الشنطة — مفتاح خاص بينا، عشان محفوظ اللعبة ميمسحوش */
+  var BAG_KEY = 'tft_casebag_v7';
+  function readBag() {
+    var o = {};
+    try { o = JSON.parse(localStorage.getItem(BAG_KEY) || '{}') || {}; } catch (e) { o = {}; }
+    return { ready: !!o.ready, opened: !!o.opened, idx: (o.idx === 0 || o.idx) ? o.idx : null };
+  }
+  function writeBag(ready, opened) {
+    try { localStorage.setItem(BAG_KEY, JSON.stringify({ ready: !!ready, opened: !!opened, idx: (state && state.caseIndex), at: Date.now() })); } catch (e) {}
+    var c = C();
+    if (c) { c.caseReady = !!ready; c.caseOpened = !!opened; saveC(); }
+  }
+  function bagState() { return readBag(); }
+  function setBag(ready, opened) { writeBag(ready, opened); }
+
+  /* ---------------- البداية: لعبة جديدة = الافتتاحية الأول ---------------- */
+  function newGameIntro() {
+    var c = C();
+    if (c) {
+      c.started = false; c.caseReady = false; c.caseOpened = false;
+      c.introSeen = true; c.cineSeen = true; c.offers = [];
+      try { c.offers = TFT_CAREER.offers(3); } catch (e) {}
+      saveC();
+      writeBag(false, false);
+    }
+    try {
+      state.found = []; state.read = []; state.result = null; state.finished = false;
+      state.court = null; state.courtDone = false;
+      state.accused = { suspect: null, evidence: null, motive: null, text: '' };
+      state.phone = state.phone || { sel: null, called: [], lines: {} };
+      state.phone.called = []; state.phone.slip = 0;
+      if (typeof save === 'function') save();
+    } catch (e) {}
+    try { if (window.CINE && CINE.play) { CINE.play({ then: 'menu' }); return; } } catch (e) {}
+    try { go('menu'); } catch (e) {}
+  }
+  window.TFT_NEWGAME = newGameIntro;
+
+  var _start = EXTRA.start;
+  EXTRA.start = function () {
+    _start.apply(this, arguments);
+    var b = document.getElementById('tNew');
+    if (b) b.onclick = function () { tap(); newGameIntro(); };
+  };
+
+  /* ---------------- المكتب: شنطة فاضية أو فيها القضية ---------------- */
+  function bagSVG(full) {
+    var paper = full ? '' +
+      '<g class="bag-paper">' +
+      '<rect x="30" y="6" width="40" height="34" rx="2" fill="#efe4c8" stroke="#b9a680" stroke-width="1"/>' +
+      '<rect x="35" y="13" width="24" height="2.4" rx="1.2" fill="#8b7a5c"/>' +
+      '<rect x="35" y="19" width="30" height="2.4" rx="1.2" fill="#a89877"/>' +
+      '<rect x="35" y="25" width="20" height="2.4" rx="1.2" fill="#a89877"/>' +
+      '<circle cx="62" cy="31" r="5" fill="none" stroke="#a4342b" stroke-width="1.2" opacity=".8"/>' +
+      '</g>' : '';
+    return '<svg class="bag-svg" viewBox="0 0 100 84" aria-hidden="true">' +
+      '<defs>' +
+      '<linearGradient id="bagL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5230"/><stop offset="1" stop-color="#4a2f18"/></linearGradient>' +
+      '<linearGradient id="bagT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5f37"/><stop offset=".5" stop-color="#9c6f42"/><stop offset="1" stop-color="#7a5230"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="50" cy="80" rx="34" ry="4" fill="#000" opacity=".35"/>' +
+      paper +
+      '<path d="M14 34 q0 -8 8 -8 h56 q8 0 8 8 v34 q0 6 -6 6 H20 q-6 0 -6 -6z" fill="url(#bagL)" stroke="#2e1c0d" stroke-width="1.4"/>' +
+      '<path d="M14 46 h72 v22 q0 6 -6 6 H20 q-6 0 -6 -6z" fill="#3d2513" opacity=".55"/>' +
+      '<path d="M30 26 q0 -12 20 -12 q20 0 20 12" fill="none" stroke="#2e1c0d" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M30 26 q0 -12 20 -12 q20 0 20 12" fill="none" stroke="#8a5f37" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<rect x="44" y="30" width="12" height="10" rx="2" fill="' + (full ? '#d9b169' : '#6d5334') + '" stroke="#2e1c0d" stroke-width="1.2"/>' +
+      '<rect x="24" y="50" width="8" height="7" rx="1.6" fill="#c9a24a" opacity="' + (full ? '.95' : '.55') + '"/>' +
+      '<rect x="68" y="50" width="8" height="7" rx="1.6" fill="#c9a24a" opacity="' + (full ? '.95' : '.55') + '"/>' +
+      '<path d="M18 40 q10 3 20 0" stroke="#c9a24a" stroke-width="1" opacity=".35" fill="none"/>' +
+      '</svg>';
+  }
+
+  function bagCSS() {
+    if (document.getElementById('p7bagcss')) return;
+    var st = document.createElement('style');
+    st.id = 'p7bagcss';
+    st.textContent = [
+      '.p7bag{flex:0 0 auto;min-height:62px;display:flex;align-items:center;gap:9px;border:1px solid #4a3c26;border-radius:13px;padding:7px 9px;margin:6px 0 7px;',
+      'background:radial-gradient(120% 120% at 20% 0%,rgba(201,162,74,.14),rgba(12,10,8,.92));position:relative;overflow:hidden}',
+      '.p7bag.full{border-color:#b3893f;box-shadow:0 0 0 1px rgba(201,162,74,.18),0 8px 22px rgba(0,0,0,.45)}',
+      '.p7bag .bag-svg{width:64px;height:54px;flex:0 0 64px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}',
+      '.p7bag.full .bag-svg{animation:p7bagPulse 2.6s ease-in-out infinite}',
+      '@keyframes p7bagPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}',
+      '.p7bag .bag-tx{min-width:0;flex:1}',
+      '.p7bag .bag-tx b{display:block;font:900 12.5px Cairo,sans-serif;color:#f2e2ba;margin-bottom:2px}',
+      '.p7bag .bag-tx span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 10.5px/1.55 Cairo,sans-serif;color:#a4936f}',
+      '#m6office{flex:0 0 auto}',
+      '.p7bag .bag-tx .code{color:#e6c478;font-weight:900;letter-spacing:.4px}',
+      '.p7bag .bag-go{flex:0 0 auto;padding:8px 10px;border-radius:10px;border:1px solid #b3893f;background:linear-gradient(180deg,#d9b169,#b3893f);',
+      'color:#20180c;font:900 11px Cairo,sans-serif;white-space:nowrap}',
+      '.p7bag .bag-go.ghost{background:rgba(255,255,255,.05);color:#d9c9a4;border-color:#4a3c26}',
+      '.p7empty{margin:4px 0 2px;font:800 11px/1.7 Cairo,sans-serif;color:#8d8272;text-align:center}',
+      '.p7empty b{color:#c9b58c}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  function paintBag() {
+    bagCSS();
+    var s = stageEl(); if (!s) return;
+    var art = s.querySelector('#m6office');
+    if (!art || s.querySelector('#p7bag')) return;
+    var b = bagState();
+    var box = document.createElement('div');
+    box.id = 'p7bag';
+    box.className = 'p7bag' + (b.ready ? ' full' : '');
+    var code = '', title = '';
+    try { if (typeof CASE !== 'undefined' && CASE) { code = CASE.code || ''; title = CASE.title || ''; } } catch (e) {}
+    if (b.ready) {
+      box.innerHTML = bagSVG(true) +
+        '<div class="bag-tx"><b>' + A('الشنطة فيها قضية', 'The briefcase has a case') + '</b>' +
+        '<span><span class="code">' + code + '</span> · ' + title + '</span></div>' +
+        '<button class="bag-go" id="p7open">' + A('افتح القضية', 'Open the case') + '</button>';
+    } else {
+      box.innerHTML = bagSVG(false) +
+        '<div class="bag-tx"><b>' + A('الشنطة فاضية', 'The briefcase is empty') + '</b>' +
+        '<span>' + A('مفيش قضية على المكتب. اقبل واحدة من إيميلات القضايا.', 'No case yet. Accept one from the case emails.') + '</span></div>' +
+        '<button class="bag-go ghost" id="p7mail">' + A('إيميلات القضايا', 'Case emails') + '</button>';
+    }
+    var host = art.parentNode;
+    host.insertBefore(box, art.nextSibling);
+
+    var open = document.getElementById('p7open');
+    if (open) open.onclick = function () { tap(); openCase(); };
+    var mail = document.getElementById('p7mail');
+    if (mail) mail.onclick = function () { tap(); go('emails'); };
+    if (b.ready) box.onclick = function (ev) { if (ev.target && ev.target.id === 'p7mail') return; tap(); openCase(); };
+
+    /* سطر "المكتب فاضي" فوق قايمة الترقيات */
+    if (!b.ready && !s.querySelector('.p7empty')) {
+      var cap = document.createElement('div');
+      cap.className = 'p7empty';
+      cap.innerHTML = '<b>' + A('المكتب فاضي', 'The office is empty') + '</b> · ' +
+        A('قاعد مستني أول قضية', 'sitting here waiting for the first case');
+      box.parentNode.insertBefore(cap, box.nextSibling);
+    }
+  }
+
+  function openCase() {
+    var b = bagState();
+    if (!b.ready) { go('emails'); return; }
+    setBag(true, true);
+    try { toast(A('القضية على المكتب. ابدأ من السبورة.', 'The case is on the desk. Start at the board.'), 'good'); } catch (e) {}
+    go('desk');
+  }
+
+  var _office = EXTRA.office;
+  EXTRA.office = function () {
+    _office.apply(this, arguments);
+    try { paintBag(); } catch (e) {}
+  };
+
+  /* ---------------- قبول قضية من الإيميل ---------------- */
+  function acceptCase() {
+    var c = C(); if (!c) return;
+    try { if (typeof newCase === 'function') newCase(); } catch (e) {}
+    c.started = true; c.offers = [];
+    saveC();
+    writeBag(true, false);
+    try { toast(A('القضية وصلت. هتلاقيها في شنطة المكتب.', 'The case is in. You will find it in the office briefcase.'), 'good'); } catch (e) {}
+    go('office');
+  }
+  window.TFT_ACCEPTCASE = acceptCase;
+
+  var _emails = EXTRA.emails;
+  EXTRA.emails = function () {
+    _emails.apply(this, arguments);
+    var s = stageEl(); if (!s) return;
+    Array.prototype.forEach.call(s.querySelectorAll('[data-acc]'), function (b) {
+      b.onclick = function () { tap(); acceptCase(); };
+    });
+  };
+
+  /* ---------------- القايمة: الزرار الكبير يوصل للمكتب ---------------- */
+  var _menu = EXTRA.menu;
+  EXTRA.menu = function () {
+    _menu.apply(this, arguments);
+    var c = C(); if (!c) return;
+    var b = bagState();
+    var play = document.getElementById('m6play');
+    if (play) {
+      play.onclick = function () {
+        tap();
+        if (retiredNow()) { c.offers = []; saveC(); go('emails'); return; }
+        if (b.ready && !b.opened) { go('office'); return; }
+        if (b.ready && b.opened) { go('desk'); return; }
+        if (c.offers && c.offers.length) { go('emails'); return; }
+        go('office');
+      };
+      var small = play.querySelector('small');
+      if (small) {
+        if (retiredNow()) small.textContent = A('اعتزلت. مفيش قضايا جديدة', 'Retired. No new cases');
+        else if (b.ready && !b.opened) small.textContent = A('قضية مستنياك في شنطة المكتب', 'A case is waiting in the office briefcase');
+        else if (b.ready && b.opened) small.textContent = A('القضية مفتوحة على المكتب', 'The case is open on your desk');
+        else if (c.offers && c.offers.length) small.textContent = A('فيه ' + c.offers.length + ' عرض قضية على التليفون', c.offers.length + ' case offers on the phone');
+        else small.textContent = A('المكتب فاضي — استنى قضية', 'The office is empty, waiting for a case');
+      }
+    }
+    var nb = document.getElementById('m6new');
+    if (nb) nb.onclick = function () {
+      tap();
+      try { if (typeof newCase === 'function') newCase(); } catch (e) {}
+      c.started = true; c.offers = []; saveC();
+      writeBag(true, false);
+      go('office');
+    };
+  };
+
+  /* ---------------- كمّل: يرجّعه لمكانه ---------------- */
+  var _start2 = EXTRA.start;
+  EXTRA.start = function () {
+    _start2.apply(this, arguments);
+    var b = document.getElementById('tCont');
+    if (!b) return;
+    b.onclick = function () {
+      tap();
+      var bag = bagState();
+      if (bag.ready && bag.opened) { go('desk'); return; }
+      if (bag.ready && !bag.opened) { go('office'); return; }
+      go('menu');
+    };
+  };
+
+  /* القضية اللي كانت في الشنطة ترجع بعد إعادة التحميل */
+  setTimeout(function () {
+    var bag = readBag();
+    if (!bag.ready) return;
+    if (bag.idx != null && state.caseIndex !== bag.idx) {
+      try { state.caseIndex = bag.idx; if (typeof applyCase === 'function') applyCase(); if (typeof save === 'function') save(); } catch (e) {}
+    }
+  }, 900);
+})();
+
+/* =========================================================================
+   PASS7-B — الأصوات تتبع اللغة: مفيش صوت عربي في الوضع الإنجليزي
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  function lang() { try { return (state && state.lang === 'en') ? 'en' : 'ar'; } catch (e) { return 'ar'; } }
+  function isEn() { return lang() === 'en'; }
+
+  /* ---------------- قاموس النصوص اللي بتتقال ---------------- */
+  var DICT = {
+    'ألو؟ مين معايا؟': 'Hello? Who is this?',
+    'ألو… أيوه، مين؟': 'Hello… yes, who?',
+    'مين؟ أنا مشغول دلوقتي.': 'Who is this? I am busy right now.',
+    'ألو؟ إنت مين بالظبط؟': 'Hello? Who exactly are you?',
+    'أيوه، مين بيتكلم؟': 'Yes, who is speaking?',
+    'ألو… صوتك مش واضح.': 'Hello… your voice is not clear.',
+    'مين ده؟ أنا مش فاضي.': 'Who is this? I am not free.',
+    'ألو؟ قول بسرعة.': 'Hello? Say it quickly.',
+    'مين معايا؟ الرقم ده مش متسجل عندي.': 'Who is this? This number is not saved on my phone.',
+    'إنت بتكلمني كأني مجرم!': 'You are talking to me like I am a criminal!',
+    'بلاش الأسلوب ده معايا.': 'Do not use that tone with me.',
+    'تتهمني من غير دليل؟': 'You accuse me with no proof?',
+    'أنا هرفع شكوى عليك.': 'I will file a complaint against you.',
+    'كفاية كلام فاضي، أنا ماشي.': 'Enough talk, I am leaving.',
+    'إنت عارف بتكلم مين؟': 'Do you know who you are talking to?',
+    'حرام عليك، أنا بريء.': 'Have some mercy, I am innocent.',
+    'أنا مش هسمح لحد يهينني.': 'I will not let anyone insult me.',
+    'بتضغط عليّ ليه؟ عندك دليل؟': 'Why are you pushing me? Do you have proof?',
+    'أنا… أنا مش عارف أقول إيه.': 'I… I do not know what to say.',
+    'أنا مش نايم من يومها.': 'I have not slept since that day.',
+    'ممكن أشرب مية؟ أنا مش مركز.': 'Can I have some water? I cannot focus.',
+    'الحكاية دي خوفتني بجد.': 'This whole thing really scared me.',
+    'أنا محتاج أفكر شوية.': 'I need to think for a moment.',
+    'إيدي بترتعش، مش عارف ليه.': 'My hand is shaking and I do not know why.',
+    'أنا حاسس إن الدنيا بتقفل عليّ.': 'I feel like the walls are closing in.',
+    'أنا مش قد الكلام ده.': 'I cannot handle this conversation.',
+    'أنا لو قلت الحقيقة مش هتصدقني.': 'If I told you the truth you would not believe me.',
+    'كل الناس بتتكلم، محدش شاف حاجة.': 'Everyone talks, nobody saw anything.',
+    'أنا سمعت صوت بس، مشفتش حد.': 'I only heard a sound, I did not see anyone.',
+    'لو عايز تعرف، بص في الملفات اللي عندكم.': 'If you want to know, look at the files you have.',
+    'اللي عمل كده يعرف نفسه.': 'Whoever did this knows it himself.',
+    'أنا عندي اسم، بس مش هقوله دلوقتي.': 'I have a name in mind, but I will not say it now.',
+    'خلاص، أنا قافل.': 'That is it, I am hanging up.',
+    'مش هتكلم أكتر من كده.': 'I am not saying any more.',
+    'سيبوني في حالي، أنا قافل.': 'Leave me alone, I am hanging up.',
+    'كفاية، أنا مش هرد تاني.': 'Enough, I will not answer again.',
+    'أنا مش هكمل المكالمة دي.': 'I am not finishing this call.',
+    'لو عايز حاجة تانية، كلم المحامي.': 'If you want anything else, call my lawyer.',
+    'ده مش دليل، ده كلام على ورق.': 'That is not evidence, that is words on paper.',
+    'أي حد يقدر يكتب ورقة زي دي.': 'Anyone can write a paper like that.',
+    'الورق اللي معاك ده مش بيثبت حاجة.': 'That paperwork proves nothing.',
+    'ده زلّ. سجّل الجملة دي.': 'That was a slip. Write the sentence down.',
+    'القاضي': 'The judge',
+    'النيابة': 'The prosecution',
+    'الدفاع': 'The defence',
+    'الكاتب': 'The clerk',
+    'المحكمة': 'The court'
+  };
+  function nk(s) {
+    return String(s || '')
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/[ىي]/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[،.,؛;:!?؟"'‘’“”…]/g, '')
+      .replace(/\s+/g, ' ').trim();
+  }
+  var NDICT = {};
+  for (var k in DICT) if (Object.prototype.hasOwnProperty.call(DICT, k)) NDICT[nk(k)] = DICT[k];
+
+  var AR = /[\u0600-\u06FF]/;
+  /* أي نص عربي في الوضع الإنجليزي بيتحوّل قبل ما يتقال */
+  function tr(text) {
+    var s = String(text || '');
+    if (!isEn()) return s;
+    if (!AR.test(s)) return s;
+    var hit = NDICT[nk(s)];
+    if (hit) return hit;
+    return s; /* اللي مش في القاموس بيفضل زي ما هو، والشاشة بتترجم لوحدها */
+  }
+  window.TFT_I18N = { t: tr, dict: DICT, has: function (s) { return !!NDICT[nk(s)]; } };
+
+  /* ---------------- مخزن الأصوات حسب اللغة ---------------- */
+  var cache = {};
+  function voicesFor(l) {
+    if (!window.speechSynthesis) return [];
+    var now = Date.now();
+    if (cache[l] && now - cache[l].at < 5000) return cache[l].list;
+    var vs = [];
+    try { vs = speechSynthesis.getVoices() || []; } catch (e) { vs = []; }
+    var list;
+    if (l === 'en') {
+      list = vs.filter(function (v) { return /^en/i.test(v.lang || ''); });
+      if (!list.length) list = vs.filter(function (v) { return /english|en-/i.test((v.lang || '') + ' ' + (v.name || '') + ' ' + (v.voiceURI || '')); });
+    } else {
+      list = vs.filter(function (v) { return /^ar/i.test(v.lang || ''); });
+      if (!list.length) list = vs.filter(function (v) { return /arab/i.test((v.lang || '') + ' ' + (v.name || '') + ' ' + (v.voiceURI || '')); });
+    }
+    cache[l] = { list: list, at: now };
+    return list;
+  }
+
+  var FEM = ['hoda', 'salma', 'zariyah', 'hala', 'female', 'woman', 'layla', 'mariam', 'amira',
+    'sana', 'raneem', 'nour', 'hajar', 'sawsan', 'zeina', 'laila', 'sara', 'fatima', 'aisha',
+    'maryam', 'heba', 'dalia', 'yasmin', 'noor', 'rasha', 'mona', 'ghada', 'sherine', 'nesma',
+    'amal', 'bushra', 'shaimaa', 'reem', 'dina', 'mai', 'nada', 'hanan', 'wafaa', 'sahar', 'lobna',
+    'samantha', 'karen', 'moira', 'tessa', 'fiona', 'serena', 'allison', 'susan', 'zira', 'hazel',
+    'catherine', 'linda', 'emma', 'olivia', 'sophie', 'amelie', 'female'];
+  var MALE = ['naayf', 'shakir', 'hamed', 'male', 'man', 'ahmed', 'mohamed', 'omar', 'khalid',
+    'youssef', 'karim', 'hassan', 'ali', 'tarek', 'sami', 'fadi', 'zaid', 'bilal', 'majed',
+    'rashid', 'salem', 'hamza', 'anas', 'wael', 'adel', 'nabil', 'ramy', 'hany', 'mostafa',
+    'mahmoud', 'ibrahim', 'ayman', 'bassem', 'fares', 'hazem', 'islam', 'maged', 'shady', 'walid',
+    'daniel', 'alex', 'fred', 'george', 'james', 'oliver', 'thomas', 'david', 'mark', 'guy', 'male'];
+  function vGender(v) {
+    var both = String((v && v.name) || '').toLowerCase() + ' ' + String((v && (v.voiceURI || v.voiceUri)) || '').toLowerCase();
+    for (var i = 0; i < FEM.length; i++) if (both.indexOf(FEM[i]) >= 0) return 'f';
+    for (var j = 0; j < MALE.length; j++) if (both.indexOf(MALE[j]) >= 0) return 'm';
+    return null;
+  }
+  function h32(str) {
+    var h = 2166136261;
+    str = String(str || '');
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h >>> 0;
+  }
+
+  function profile(charId, gender) {
+    var l = lang();
+    var want = gender === 'f' ? 'f' : 'm';
+    var seed = h32(String(charId || 'x') + '|' + want + '|' + l);
+    var gi = seed % 13448;
+    var slot = gi % 8, rest = Math.floor(gi / 8);
+    var ps = rest % 41, rs = Math.floor(rest / 41) % 41;
+    var pool0 = voicesFor(l);
+    var same = pool0.filter(function (v) { return vGender(v) === want; });
+    var unknown = pool0.filter(function (v) { return vGender(v) === null; });
+    var pool = same.length ? same : (unknown.length ? unknown : pool0);
+    var v = pool.length ? pool[slot % pool.length] : null;
+    var lo = want === 'f' ? 1.14 : 0.56, hi = want === 'f' ? 1.62 : 0.94;
+    var pitch = lo + (hi - lo) * (ps / 40);
+    var rate = 0.86 + 0.0072 * rs;
+    return {
+      gender: want, voice: v, pitch: +pitch.toFixed(3), rate: +rate.toFixed(3), lang: l,
+      slot: slot, id: l + '|' + slot + '|' + (v ? (v.name || v.voiceURI) : 'none') + '|' + pitch.toFixed(3) + '|' + rate.toFixed(3)
+    };
+  }
+  function profileOf(ch, code) {
+    if (!ch) return profile('x', 'm');
+    var key = (ch.id || '') + '|' + (ch.label || ch.title || ch.name || '') + '|' + (code || '');
+    return profile(key, ch.gender);
+  }
+  function clipRate(p) {
+    if (!p) return 1;
+    return Math.max(0.72, Math.min(1.45, 0.55 + p.pitch * 0.45));
+  }
+
+  var lastAt = 0, lastText = '';
+  function speak(text, p, opts) {
+    var txt = tr(text);
+    if (!txt) return 0;
+    if (window.TFT_DUB && !window.TFT_DUB.on()) return 0;
+    if (!window.speechSynthesis) return 0;
+    var l = lang();
+    var now = Date.now();
+    if (now - lastAt < 200 && String(txt) === lastText) return 0;
+    lastAt = now; lastText = String(txt);
+    try {
+      var u = new SpeechSynthesisUtterance(String(txt).replace(/\s+/g, ' ').slice(0, 240));
+      var v = p && p.voice;
+      /* لو النص عربي في الوضع الإنجليزي: بنتكلم إنجليزي بس */
+      if (l === 'en' && AR.test(txt)) { u.lang = 'en-US'; u.voice = null; }
+      else if (v) { u.voice = v; u.lang = v.lang || (l === 'en' ? 'en-US' : 'ar-EG'); }
+      else { u.lang = l === 'en' ? 'en-US' : 'ar-EG'; u.voice = null; }
+      u.pitch = (p && p.pitch) || 1; u.rate = (p && p.rate) || 1; u.volume = 0.96;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+      return Math.max(1.6, String(txt).length / (l === 'en' ? 13 : 11));
+    } catch (e) { return 0; }
+  }
+
+  window.TFT_VOICE = {
+    profile: profile, profileOf: profileOf, clipRate: clipRate, speak: speak,
+    voices: function () { return voicesFor(lang()); }, voicesFor: voicesFor,
+    genderOf: vGender, perGender: 13448, slots: 8, pitchSteps: 41, rateSteps: 41, combos: function () { return 13448 * 2; },
+    say: function (charId, gender, text) { return speak(text, profile(charId, gender)); },
+    lang: lang
+  };
+  if (window.speechSynthesis) {
+    try { speechSynthesis.onvoiceschanged = function () { cache = {}; }; } catch (e) {}
+  }
+
+  /* ---------------- في الإنجليزي: مفيش مقاطع عربية مسجّلة ---------------- */
+  function gate(obj, name) {
+    if (!obj) return;
+    try {
+      var prox = new Proxy(obj, {
+        get: function (t, k) {
+          if (typeof k === 'string' && isEn()) return undefined;
+          return t[k];
+        },
+        has: function (t, k) { return isEn() ? false : (k in t); }
+      });
+      Object.defineProperty(window, name, { get: function () { return prox; }, configurable: true, set: function (v) { obj = v; } });
+    } catch (e) {}
+  }
+  gate(window.SUSPECT_VOICE, 'SUSPECT_VOICE');
+  gate(window.ALIBI_VOICE, 'ALIBI_VOICE');
+})();
+
+/* =========================================================================
+   PASS7-C — مزيكا جديدة: خلفية واحدة بتلف تحت المكتب والمكالمات والمحكمة
+   مقام نهاوند، ٦/٨ بطيء، باد دافي + تشيلو + بيانو لباد، وبتوطى تحت الكلام
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  var AC = null, out = null, bus = null, duck = null, air = null, hiss = null;
+  var on = true, mood = 'office', section = 'office';
+  var timer = null, nextBar = 0, barIdx = 0;
+  var BPM = 56, BEAT = 60 / BPM, BAR = BEAT * 3; /* ٣ قلبات في البار (٦/٨) */
+  var duckUntil = 0, duckLevel = 1;
+
+  /* نهاوند على لا: ٠ ٢ ٣ ٥ ٧ ٨ ١٠ */
+  var NAH = [0, 2, 3, 5, 7, 8, 10, 12];
+  function hz(root, semi) { return root * Math.pow(2, semi / 12); }
+  function n(root, i) { return hz(root, NAH[((i % NAH.length) + NAH.length) % NAH.length]); }
+
+  /* تتابع الكوردات: Am - F - C - G  (i - VI - III - VII) */
+  var PROG = [
+    { root: 110.00, tones: [0, 3, 7, 10] },   /* Am7  */
+    { root: 87.31, tones: [0, 4, 7, 11] },    /* Fmaj7 */
+    { root: 130.81, tones: [0, 4, 7, 11] },   /* Cmaj7 */
+    { root: 98.00, tones: [0, 4, 7, 10] }     /* G7  */
+  ];
+
+  function ctx() {
+    if (AC) return AC;
+    try {
+      AC = new (window.AudioContext || window.webkitAudioContext)();
+      bus = AC.createGain(); bus.gain.value = 0.0;
+      duck = AC.createGain(); duck.gain.value = 1.0;
+      /* بنقطع الترددات اللي بتزاحم الصوت البشري */
+      var hs = AC.createBiquadFilter(); hs.type = 'highshelf'; hs.frequency.value = 1900; hs.gain.value = -9;
+      var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; lp.Q.value = 0.5;
+      var hp = AC.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 42;
+      out = AC.createGain(); out.gain.value = 0.9;
+      bus.connect(duck); duck.connect(hs); hs.connect(lp); lp.connect(hp); hp.connect(out); out.connect(AC.destination);
+      /* همهمة غرفة خفيفة جداً */
+      try {
+        var len = Math.floor(AC.sampleRate * 3), buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * 0.22;
+        hiss = AC.createBufferSource(); hiss.buffer = buf; hiss.loop = true;
+        var bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 620; bp.Q.value = 0.7;
+        air = AC.createGain(); air.gain.value = 0.006;
+        hiss.connect(bp); bp.connect(air); air.connect(bus);
+        hiss.start();
+      } catch (e) {}
+    } catch (e) { AC = null; }
+    return AC;
+  }
+
+  /* --- أدوات --- */
+  function pad(freqs, at, dur, vol) {
+    if (!AC) return;
+    for (var i = 0; i < freqs.length; i++) {
+      var o1 = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter();
+      o1.type = 'sawtooth'; o2.type = 'sawtooth';
+      o1.frequency.value = freqs[i];
+      o2.frequency.value = freqs[i] * 1.004;
+      f.type = 'lowpass'; f.frequency.value = 640; f.Q.value = 0.4;
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime(vol, at + 1.7);
+      g.gain.linearRampToValueAtTime(vol * 0.72, at + dur * 0.62);
+      g.gain.linearRampToValueAtTime(0.0001, at + dur);
+      o1.connect(f); o2.connect(f); f.connect(g); g.connect(bus);
+      o1.start(at); o2.start(at); o1.stop(at + dur + 0.1); o2.stop(at + dur + 0.1);
+    }
+  }
+  function cello(freq, at, dur, vol) {
+    if (!AC) return;
+    var o = AC.createOscillator(), g = AC.createGain(), lfo = AC.createOscillator(), lg = AC.createGain();
+    o.type = 'triangle'; o.frequency.value = freq;
+    lfo.type = 'sine'; lfo.frequency.value = 4.1; lg.gain.value = freq * 0.006;
+    lfo.connect(lg); lg.connect(o.frequency);
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(vol, at + 0.7);
+    g.gain.linearRampToValueAtTime(vol * 0.6, at + dur * 0.7);
+    g.gain.linearRampToValueAtTime(0.0001, at + dur);
+    o.connect(g); g.connect(bus);
+    o.start(at); lfo.start(at); o.stop(at + dur + 0.1); lfo.stop(at + dur + 0.1);
+  }
+  function felt(freq, at, dur, vol) {
+    if (!AC) return;
+    var o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), g2 = AC.createGain(), f = AC.createBiquadFilter();
+    o.type = 'triangle'; o.frequency.value = freq;
+    o2.type = 'sine'; o2.frequency.value = freq * 2.01;
+    f.type = 'lowpass'; f.frequency.value = 1500; f.Q.value = 0.3;
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(vol, at + 0.014);
+    g.gain.exponentialRampToValueAtTime(0.0006, at + dur);
+    g2.gain.setValueAtTime(0, at);
+    g2.gain.linearRampToValueAtTime(vol * 0.16, at + 0.02);
+    g2.gain.exponentialRampToValueAtTime(0.0005, at + dur * 0.55);
+    o.connect(f); f.connect(g); g.connect(bus);
+    o2.connect(g2); g2.connect(bus);
+    o.start(at); o2.start(at); o.stop(at + dur + 0.05); o2.stop(at + dur + 0.05);
+  }
+  function thump(freq, at, vol) {
+    if (!AC) return;
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq, at);
+    o.frequency.exponentialRampToValueAtTime(freq * 0.45, at + 0.26);
+    g.gain.setValueAtTime(vol, at);
+    g.gain.exponentialRampToValueAtTime(0.0007, at + 0.3);
+    o.connect(g); g.connect(bus);
+    o.start(at); o.stop(at + 0.34);
+  }
+  function tick(at, vol) {
+    if (!AC) return;
+    var len = Math.floor(AC.sampleRate * 0.05), buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6);
+    var s = AC.createBufferSource(); s.buffer = buf;
+    var bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1900; bp.Q.value = 1.2;
+    var g = AC.createGain(); g.gain.value = vol;
+    s.connect(bp); bp.connect(g); g.connect(bus);
+    s.start(at);
+  }
+
+  /* --- البار --- */
+  function playBar(at, idx) {
+    var ch = PROG[idx % PROG.length];
+    var sec = section;
+    var padVol = sec === 'court' ? 0.030 : sec === 'calls' ? 0.024 : 0.026;
+    var tones = [];
+    for (var i = 0; i < ch.tones.length; i++) tones.push(hz(ch.root, ch.tones[i]));
+    pad(tones, at, BAR * 2.05, padVol);
+    cello(ch.root * 0.5, at, BAR * 2.0, 0.055);
+
+    /* لحن: نقرات متباعدة على مقام نهاوند */
+    var line = [0, 4, 3, 5, 4, 2, 0, 3];
+    var step = line[idx % line.length];
+    felt(hz(220, NAH[step % NAH.length]), at + BEAT * 0.5, 2.2, 0.028);
+    if (idx % 2 === 1) felt(hz(330, NAH[(step + 3) % NAH.length]), at + BEAT * 1.6, 1.7, 0.019);
+    if (idx % 4 === 2) felt(hz(440, NAH[(step + 5) % NAH.length]), at + BEAT * 2.2, 1.3, 0.014);
+
+    if (sec === 'court') {
+      thump(74, at, 0.075);
+      thump(66, at + BEAT * 1.5, 0.045);
+    } else if (sec === 'calls') {
+      tick(at + BEAT * 0.5, 0.012);
+      if (idx % 2 === 0) tick(at + BEAT * 2.0, 0.008);
+    } else {
+      if (idx % 2 === 0) thump(58, at, 0.035);
+    }
+  }
+
+  function schedule() {
+    if (!AC || !on) return;
+    var now = AC.currentTime;
+    while (nextBar < now + 0.9) {
+      playBar(nextBar, barIdx);
+      nextBar += BAR * 2;
+      barIdx++;
+    }
+  }
+
+  function start() {
+    if (!ctx()) return;
+    try { AC.resume(); } catch (e) {}
+    if (bus) {
+      bus.gain.cancelScheduledValues(AC.currentTime);
+      bus.gain.setValueAtTime(Math.max(0.0001, bus.gain.value), AC.currentTime);
+      bus.gain.linearRampToValueAtTime(0.34, AC.currentTime + 2.2);
+    }
+    nextBar = AC.currentTime + 0.15;
+    barIdx = 0;
+    schedule();
+    if (timer) clearInterval(timer);
+    timer = setInterval(schedule, 240);
+  }
+  function stop(fade) {
+    if (timer) { clearInterval(timer); timer = null; }
+    try {
+      if (bus && AC) {
+        bus.gain.cancelScheduledValues(AC.currentTime);
+        bus.gain.setValueAtTime(bus.gain.value, AC.currentTime);
+        bus.gain.linearRampToValueAtTime(0.0001, AC.currentTime + (fade || 1.1));
+      }
+    } catch (e) {}
+  }
+
+  /* --- يوطى تحت أي كلام: فيلم، مكالمة، محكمة، TTS --- */
+  function setDuck(v) {
+    if (!duck || !AC) return;
+    if (Math.abs(v - duckLevel) < 0.02) return;
+    duckLevel = v;
+    try {
+      duck.gain.cancelScheduledValues(AC.currentTime);
+      duck.gain.setValueAtTime(duck.gain.value, AC.currentTime);
+      duck.gain.linearRampToValueAtTime(v, AC.currentTime + (v < 1 ? 0.14 : 0.65));
+    } catch (e) {}
+  }
+  var mediaBusy = 0;
+  function refreshDuck() {
+    var talking = false;
+    try { talking = !!(window.speechSynthesis && speechSynthesis.speaking); } catch (e) {}
+    setDuck((mediaBusy > 0 || talking) ? 0.30 : 1);
+  }
+  try {
+    var MEP = window.HTMLMediaElement && HTMLMediaElement.prototype;
+    if (MEP && !MEP.__p7play) {
+      var _play = MEP.play;
+      MEP.play = function () {
+        var self = this;
+        if (!self.__p7tag) {
+          self.__p7tag = 1;
+          mediaBusy++;
+          var done = function () { if (self.__p7tag) { self.__p7tag = 0; mediaBusy = Math.max(0, mediaBusy - 1); refreshDuck(); } };
+          self.addEventListener('ended', done);
+          self.addEventListener('pause', done);
+          self.addEventListener('error', done);
+        }
+        refreshDuck();
+        var p = _play.apply(this, arguments);
+        if (p && p.catch) p.catch(function () {});
+        return p;
+      };
+      MEP.__p7play = 1;
+    }
+  } catch (e) {}
+  setInterval(refreshDuck, 260);
+
+  window.TFT_MUSIC = {
+    set: function (v) { on = !!v; if (on) start(); else stop(0.8); },
+    mood: function (m) {
+      var map = { menu: 'office', desk: 'office', office: 'office', emails: 'office', career: 'office',
+        phone: 'calls', court: 'court', verdict: 'court', ceremony: 'end', ending: 'end', cinema: 'film' };
+      var s = map[m] || 'office';
+      mood = m; section = s;
+      if (s === 'film') { stop(0.6); return; }      /* الفيلم عنده مزيكته */
+      if (!timer && on) start();
+    },
+    on: function () { return on; },
+    current: function () { return mood; },
+    section: function () { return section; },
+    duck: setDuck
+  };
+
+  /* مزيكا المنيو القديمة ما تشتغلش خالص — بقى في مزيكا واحدة */
+  try {
+    window.Music = {
+      start: function () { if (on) start(); },
+      stop: function () { stop(0.8); },
+      isOn: function () { return !!timer; }
+    };
+  } catch (e) {}
+
+  /* أول لمسة: المتصفح لازم لمسة قبل الصوت */
+  var armed = false;
+  function arm() {
+    if (armed) return; armed = true;
+    try { if (on) start(); } catch (e) {}
+  }
+  ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(function (ev) {
+    document.addEventListener(ev, arm, { once: true, passive: true, capture: true });
+  });
+
+  /* المزاج مع الشاشة — غلاف واحد بس، مفيش تغليف على تغليف */
+  (function () {
+    if (typeof window.go !== 'function' || window.go.__p7mus) return;
+    var inner = window.go;
+    var w = function (screen) {
+      try { window.TFT_MUSIC.mood(screen); } catch (e) {}
+      return inner.apply(this, arguments);
+    };
+    w.__p7mus = 1;
+    window.go = w;
+  })();
+})();
+
+/* =========================================================================
+   PASS7-D — شاشة التليفون بالإنجليزي والعربي: بنك كلام أوسع + صوت بلغة اللعبة
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  function isEn() { try { return state && state.lang === 'en'; } catch (e) { return false; } }
+  function pick(a) { return a[(Math.random() * a.length) | 0]; }
+  function fill(tpl, m) { return String(tpl).replace(/\{(\w+)\}/g, function (_, k) { return m[k] != null ? m[k] : ''; }); }
+  function L(pair) { return isEn() ? pair[1] : pair[0]; }
+  function tap() { try { if (window.SFX && SFX.tap) SFX.tap(); } catch (e) {} }
+
+  /* ---------------- بنك الكلام: [عربي، إنجليزي] ---------------- */
+  var OPEN = [
+    ['ألو؟ مين معايا؟', 'Hello? Who is this?'],
+    ['ألو… أيوه، مين؟', 'Hello… yes, who?'],
+    ['مين؟ أنا مشغول دلوقتي.', 'Who is this? I am busy.'],
+    ['ألو؟ إنت مين بالظبط؟', 'Hello? Who exactly are you?'],
+    ['أيوه، مين بيتكلم؟', 'Yes, who is speaking?'],
+    ['ألو… صوتك مش واضح.', 'Hello… the line is not clear.'],
+    ['مين ده؟ أنا مش فاضي.', 'Who is this? I am not free.'],
+    ['ألو؟ قول بسرعة.', 'Hello? Make it quick.'],
+    ['مين معايا؟ الرقم ده مش متسجل عندي.', 'Who is this? This number is not saved.'],
+    ['ألو؟ لو بتبيع حاجة أنا مش مهتم.', 'Hello? If you are selling something, I am not interested.'],
+    ['ألو… أنا قلت مش هتكلم مع حد تاني.', 'Hello… I said I would not talk to anyone else.'],
+    ['مين؟ الساعة دي؟', 'Who is this? At this hour?']
+  ];
+
+  var ALIBI = [
+    ['كنت في {place} من {from} لـ {to}، و{rec} معايا.', 'I was at {place} from {from} until {to}, and {rec} backs it up.'],
+    ['أنا كنت في {place}، اسأل {corr}، كان معايا.', 'I was at {place}. Ask {corr}, he was with me.'],
+    ['الساعة دي كنت في {place}، و{rec} هيوريك.', 'At that hour I was at {place}, and {rec} will show you.'],
+    ['من {from} لـ {to} كنت في {place}. مش فاهم إنت عايز إيه.', 'From {from} to {to} I was at {place}. I do not see what you want.'],
+    ['قلتلك، {place}. بص على {rec}، هو معايا.', 'I told you, {place}. Look at {rec}, I have it.'],
+    ['أنا في {place} قعدت لحد {to}، وبعدها روحت.', 'I sat at {place} until {to}, then I went home.'],
+    ['كل اللي أعرفه إني كنت في {place} لحد {to}، و{corr} شافني.', 'All I know is I was at {place} until {to}, and {corr} saw me.'],
+    ['أنا كنت في {place} من {from}، وبعدين قفلت تليفوني ونمت.', 'I was at {place} from {from}, then I switched my phone off and slept.'],
+    ['لو مش مصدقني، {rec} في البيت، تعالى خده.', 'If you do not believe me, {rec} is at home, come and take it.'],
+    ['أنا في {place} كنت قاعد لوحدي، ومعايا {rec} بس.', 'I was sitting alone at {place}, with nothing but {rec}.'],
+    ['{place}… قعدت هناك من {from}، و{corr} كان جنبي أغلب الوقت.', '{place}… I was there from {from}, and {corr} was beside me most of the time.'],
+    ['أنا مش من النوع اللي يخرج بالليل، من {from} لـ {to} كنت في {place}.', 'I am not the type to go out at night. From {from} to {to} I was at {place}.']
+  ];
+
+  var ALIBI_C = [
+    ['كنت في {place}، بس مشيت بدري شوية قبل {to}.', 'I was at {place}, but I left a little early, before {to}.'],
+    ['أنا كنت في {place}… وبعدها مش فاكر، يمكن مشيت.', 'I was at {place}… after that I do not remember. Maybe I left.'],
+    ['كنت في {place}، وبعدين رجعت تاني عشان نسيت حاجة.', 'I was at {place}, then I came back because I forgot something.']
+  ];
+  var ALIBI_N = [
+    ['أنا مالي ومال {vic}، أنا كنت في {place}.', 'I have nothing to do with {vic}. I was at {place}.'],
+    ['أنا كنت بعيد خالص، في {place}، اسأل {corr}.', 'I was far away, at {place}. Ask {corr}.'],
+    ['{vic} مكانش يعرفني أصلاً. أنا كنت في {place} من {from}.', '{vic} did not even know me. I was at {place} from {from}.']
+  ];
+
+  var EVADE = [
+    ['مش فاكر بالظبط، اليوم ده كان طويل.', 'I do not remember exactly. That day was long.'],
+    ['ليه بتسألني عن الوقت بالدقة دي؟', 'Why are you asking me about the time that precisely?'],
+    ['أنا مش بحب أتكلم عن حياتي الشخصية.', 'I do not like talking about my personal life.'],
+    ['إنت بتحقق في إيه بالظبط؟', 'What exactly are you investigating?'],
+    ['الحكاية دي مالهاش علاقة بيا.', 'This whole thing has nothing to do with me.'],
+    ['مش كل حاجة المفروض أعرفها.', 'Not everything is supposed to be my business.'],
+    ['أنا سمعت حاجات، بس مش متأكد.', 'I heard some things, but I am not sure.'],
+    ['لو كان فيه حاجة مهمة كنت هقول.', 'If there was anything important I would say it.']
+  ];
+
+  var PRESS_LAB = [
+    ['البصمة اللي في {where} دي مش معناها إني كنت هناك.', 'A print at {where} does not mean I was there.'],
+    ['أنا بصماتي في {where} عادي، أنا بتردد عليه.', 'My prints are all over {where}. I go there often.'],
+    ['تحليل المعمل ده بيقول إيه بالظبط؟ أنا مش فاهم.', 'What exactly does that lab report say? I do not follow.'],
+    ['أنا لمست كل حاجة في {where}، ده مش دليل.', 'I touched everything at {where}. That is not proof.']
+  ];
+  var PRESS_CCTV = [
+    ['الكاميرا اللي في {where} راجعوها كويس، أنا مش باين فيها.', 'Look at the camera at {where} again. I am not in it.'],
+    ['الكاميرا بتاعت {where} مالهاش علاقة بيا.', 'The camera at {where} has nothing to do with me.'],
+    ['وروني الفيديو، أنا متأكد إن مش أنا.', 'Show me the video. I am sure it is not me.'],
+    ['الفيديو بيبان فيه ناس كتير، إزاي عرفت إني أنا؟', 'The video shows plenty of people. How did you pick me?']
+  ];
+  var PRESS_DOOR = [
+    ['البواب بيقول أي كلام، هو مش مركز في حد.', 'The doorman says anything. He does not pay attention to anyone.'],
+    ['البواب ما شافنيش، وأنا أصلاً مكنتش هناك.', 'The doorman did not see me, and I was not there anyway.'],
+    ['اسأل البواب تاني، هو مش متأكد من اللي بيقوله.', 'Ask the doorman again. He is not sure what he is saying.'],
+    ['البواب بياخد إكرامية من أي حد، كلامه مش دليل.', 'The doorman takes tips from anyone. His word is not evidence.']
+  ];
+  var PRESS_CALL = [
+    ['المكالمة الأخيرة دي مش مكالمتي.', 'That last call is not mine.'],
+    ['الرقم اللي في السجل ده أنا مش عارفه.', 'I do not know that number in the log.'],
+    ['سجل المكالمات ده مش دليل، أنا بتكلم مع ناس كتير.', 'A call log is not evidence. I talk to a lot of people.'],
+    ['أي حد يقدر يستخدم تليفوني لو سيبته.', 'Anyone could use my phone if I put it down.']
+  ];
+  var PRESS_GEN = [
+    ['الورق اللي معاك ده مش بيثبت حاجة.', 'That paperwork proves nothing.'],
+    ['ده مش دليل، ده كلام على ورق.', 'That is not evidence, that is words on paper.'],
+    ['أي حد يقدر يكتب ورقة زي دي.', 'Anyone can write a paper like that.'],
+    ['إنت بتجمع كلام وخلاص.', 'You are just collecting words.']
+  ];
+  var PRESS_MORE = [
+    ['أنا كنت في {place} {death}، ده اللي عندي.', 'I was at {place} at {death}. That is all I have.'],
+    ['أنا شفت {w} في حياتي؟ لأ.', 'Have I ever seen {w}? No.'],
+    ['لو كنت أنا اللي عملتها، كنت هسيب {w} هناك؟', 'If I had done it, would I leave {w} there?'],
+    ['أنا مش عارف حاجة عن {where} غير اللي سمعته منكم.', 'I know nothing about {where} except what you told me.'],
+    ['بدل ما تسألني، اسأل مين كان مستفيد.', 'Instead of asking me, ask who gained from it.'],
+    ['أنا عارف إن الحكاية شكلها وحش، بس مش أنا.', 'I know how this looks, but it was not me.']
+  ];
+
+  var ANGER = [
+    ['إنت بتكلمني كأني مجرم!', 'You are talking to me like a criminal!'],
+    ['بلاش الأسلوب ده معايا.', 'Do not take that tone with me.'],
+    ['تتهمني من غير دليل؟', 'You accuse me without proof?'],
+    ['أنا هرفع شكوى عليك.', 'I will file a complaint against you.'],
+    ['كفاية كلام فاضي، أنا ماشي.', 'Enough nonsense, I am done.'],
+    ['إنت عارف بتكلم مين؟', 'Do you know who you are talking to?'],
+    ['حرام عليك، أنا بريء.', 'Have some decency, I am innocent.'],
+    ['أنا مش هسمح لحد يهينني.', 'I will not let anyone insult me.'],
+    ['بتضغط عليّ ليه؟ عندك دليل؟', 'Why push me? Do you have proof?'],
+    ['أنا مش متهم، أنا شاهد.', 'I am not the accused, I am a witness.'],
+    ['كل مرة بتسألني نفس السؤال، إيه الهدف؟', 'You keep asking the same question. What is the point?']
+  ];
+  var FEAR = [
+    ['أنا… أنا مش عارف أقول إيه.', 'I… I do not know what to say.'],
+    ['أنا مش نايم من يومها.', 'I have not slept since that day.'],
+    ['ممكن أشرب مية؟ أنا مش مركز.', 'Can I have water? I cannot focus.'],
+    ['الحكاية دي خوفتني بجد.', 'This really frightened me.'],
+    ['أنا محتاج أفكر شوية.', 'I need to think for a moment.'],
+    ['إيدي بترتعش، مش عارف ليه.', 'My hand is shaking and I do not know why.'],
+    ['أنا حاسس إن الدنيا بتقفل عليّ.', 'I feel the walls closing in.'],
+    ['أنا مش قد الكلام ده.', 'I cannot handle this.'],
+    ['أنا لو قلت الحقيقة مش هتصدقني.', 'If I told the truth you would not believe me.'],
+    ['أنا خايف على نفسي، مش أكتر.', 'I am afraid for myself, nothing more.'],
+    ['الصوت ده لسه في وداني.', 'That sound is still in my ears.']
+  ];
+  var DEFLECT = [
+    ['اسأل {corr}، هو اللي كان معايا.', 'Ask {corr}. He was with me.'],
+    ['فيه حد تاني كان هناك، أنا متأكد.', 'Someone else was there. I am certain.'],
+    ['دور على اللي استفاد، مش عليّ.', 'Look for whoever gained, not me.'],
+    ['كل الناس بتتكلم، محدش شاف حاجة.', 'Everyone talks, nobody saw anything.'],
+    ['أنا سمعت صوت بس، مشفتش حد.', 'I only heard a sound, I saw nobody.'],
+    ['لو عايز تعرف، بص في الملفات اللي عندكم.', 'If you want answers, look at your own files.'],
+    ['مش أنا اللي لازم تسأله، اسأل {corr}.', 'I am not the one to ask. Ask {corr}.'],
+    ['اللي عمل كده يعرف نفسه.', 'Whoever did it knows it.'],
+    ['أنا عندي اسم، بس مش هقوله دلوقتي.', 'I have a name, but I will not say it now.'],
+    ['اللي كان بيتكلم معاه قبل الحادثة، اسأله.', 'Ask whoever spoke to him before it happened.']
+  ];
+  var HANG = [
+    ['خلاص، أنا قافل.', 'That is it, I am hanging up.'],
+    ['مش هتكلم أكتر من كده.', 'I am not saying another word.'],
+    ['سيبوني في حالي، أنا قافل.', 'Leave me alone, I am hanging up.'],
+    ['كفاية، أنا مش هرد تاني.', 'Enough, I will not answer again.'],
+    ['أنا مش هكمل المكالمة دي.', 'I am not finishing this call.'],
+    ['لو عايز حاجة تانية، كلم المحامي.', 'Anything else, call my lawyer.'],
+    ['أنا عندي شغل، سيبني.', 'I have work to do. Let me go.'],
+    ['مش هينفع نكمل الكلام دلوقتي.', 'We cannot continue this now.']
+  ];
+
+  /* ---------------- توليد كلام المتهم من وقائع القضية ---------------- */
+  function h32(str) {
+    var h = 2166136261; str = String(str || '');
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function byIdLocal(id) {
+    try { return (CASE.items || []).filter(function (x) { return x.id === id; })[0] || null; } catch (e) { return null; }
+  }
+
+  function facts(s) {
+    var T = (CASE && CASE.truth) || {};
+    var a = s.alibi || {};
+    return {
+      place: a.place || (isEn() ? 'out of the house' : 'بره البيت'),
+      from: a.from || (isEn() ? 'the evening' : 'المغرب'),
+      to: a.to || (isEn() ? 'late at night' : 'بالليل'),
+      rec: a.record || (isEn() ? 'the receipt' : 'ورقة'),
+      corr: a.corr || (isEn() ? 'my friend' : 'صاحبي'),
+      vic: (CASE && CASE.victim && CASE.victim.name) || (isEn() ? 'the victim' : 'القتيل'),
+      where: T.place || (isEn() ? 'the place' : 'المكان'),
+      death: T.tDeath ? ((isEn() ? 'at ' : 'الساعة ') + T.tDeath) : (isEn() ? 'at the time of death' : 'وقت الوفاة'),
+      w: T.weapon || (isEn() ? 'the weapon' : 'الأداة'),
+      dec: T.decisive || ''
+    };
+  }
+
+  function linesFor(s) {
+    var f = facts(s);
+    var seed = h32((s.name || s.id || '') + '|' + ((CASE && CASE.code) || ''));
+    var rot = (state.phone && state.phone.rot && state.phone.rot[s.id]) || 0;
+    function take(list, salt) { return fill(list[(seed + salt + rot * 3) % list.length], f); }
+    var alibi = ALIBI.slice();
+    if (s.isC) alibi = alibi.concat(ALIBI_C); else alibi = alibi.concat(ALIBI_N);
+    var press = PRESS_GEN.slice();
+    if (f.dec === 'lab_report') press = PRESS_LAB.concat(press);
+    else if (f.dec === 'cctv') press = PRESS_CCTV.concat(press);
+    else if (f.dec === 'doorman') press = PRESS_DOOR.concat(press);
+    else if (f.dec === 'call_log') press = PRESS_CALL.concat(press);
+    return {
+      open: L(OPEN[(seed + 1) % OPEN.length]),
+      alibi: fill(alibi[(seed + 2) % alibi.length], f),
+      press: fill(press[(seed + 3) % press.length], f),
+      anger: L(ANGER[(seed + 4) % ANGER.length]),
+      fear: L(FEAR[(seed + 5) % FEAR.length]),
+      deflect: fill(DEFLECT[(seed + 6) % DEFLECT.length], f),
+      hang: L(HANG[(seed + 7) % HANG.length]),
+      evade: L(EVADE[(seed + 8) % EVADE.length]),
+      more: fill(PRESS_MORE[(seed + 9) % PRESS_MORE.length], f)
+    };
+  }
+
+  /* ---------------- الشاشة ---------------- */
+  function typeText(el, txt, dur) {
+    if (!el) return;
+    el.textContent = '';
+    var t0 = Date.now(), n = String(txt || '').length;
+    (function step() {
+      var k = Math.min(n, Math.round(((Date.now() - t0) / Math.max(600, dur * 1000)) * n));
+      el.textContent = String(txt || '').slice(0, k);
+      if (k < n) requestAnimationFrame(step);
+    })();
+  }
+
+  function speakLine(txt, s) {
+    var p = null;
+    try { p = window.TFT_VOICE.profileOf(s, (CASE && CASE.code) || ''); } catch (e) {}
+    var d = 0;
+    try { if (window.TFT_VOICE) d = TFT_VOICE.speak(txt, p); } catch (e) {}
+    if (!d) {
+      /* لو مفيش محرك كلام: مفيش صوت عربي في الوضع الإنجليزي */
+      d = Math.max(1.8, String(txt || '').length / (isEn() ? 13 : 11));
+    }
+    return d;
+  }
+
+  function render() {
+    var stage = document.getElementById('stage');
+    if (!stage) return;
+    var list = [];
+    try { list = (CASE.accusation.suspects || []).map(byIdLocal).filter(Boolean); } catch (e) {}
+    if (!list.length) { try { go('desk'); } catch (e) {} return; }
+    state.phone = state.phone || { sel: null, called: [], rot: {} };
+    var sel = state.phone.sel ? byIdLocal(state.phone.sel) : list[0];
+    if (!sel) sel = list[0];
+    var idx = Math.max(0, list.indexOf(sel));
+    var called = (state.phone.called || []).indexOf(sel.id) >= 0;
+    var Ls = linesFor(sel);
+
+    stage.innerHTML = '<div class="phone-wrap">' +
+      '<div class="plist">' + list.map(function (x) {
+        return '<button class="prow ' + (x.id === sel.id ? 'on' : '') + '" data-p="' + x.id + '">' +
+          '<span class="ph">' + (window.GEN ? GEN.personPortrait(Object.assign({}, x.look || {}, { gender: x.gender })) : '') + '</span>' +
+          '<span style="min-width:0"><span class="nm">' + x.label + '</span><span class="rl">' + (x.sub || '') + '</span></span></button>';
+      }).join('') + '</div>' +
+      '<div class="pcall">' +
+        '<div class="big">' + (window.GEN ? GEN.personPortrait(sel.look) : '') +
+          '<div class="wave" id="pwave" style="display:none">' +
+            Array.from({ length: 26 }).map(function (_, i) { return '<i style="animation-delay:' + ((i * 47) % 900) + 'ms"></i>'; }).join('') +
+          '</div>' +
+          '<div class="say" id="psay"><b>' + (called ? '…' : (isEn() ? 'Tap to call' : 'اضغط اتصل')) + '</b></div>' +
+        '</div>' +
+        '<div class="pacts">' +
+          '<button class="pact" data-line="alibi">' + (isEn() ? 'Ask about the alibi' : 'اسأله عن حجته') + '</button>' +
+          '<button class="pact" data-line="press">' + (isEn() ? 'Press with the evidence' : 'اضغط عليه بالدليل') + '</button>' +
+          '<button class="pact hang" data-line="hang">' + (isEn() ? 'Hang up' : 'اقفل') + '</button>' +
+        '</div>' +
+        '<div class="pstat" id="pstat"></div>' +
+        '<div class="dial"><button class="dialbtn" id="pDial">' +
+          '<span style="width:15px;height:15px;display:inline-block;vertical-align:-2px">' +
+          '<svg viewBox="0 0 24 24" width="15" height="15"><path d="M6 3h3l2 5-2 1a12 12 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="#0b2a12"/></svg>' +
+          '</span> ' + (isEn() ? 'Call' : 'اتصل') + '</button></div>' +
+      '</div></div>';
+
+    Array.prototype.forEach.call(stage.querySelectorAll('.prow'), function (b) {
+      b.onclick = function () { tap(); state.phone.sel = b.getAttribute('data-p'); render(); };
+    });
+
+    function say(txt) {
+      var el = document.getElementById('psay');
+      if (!el) return;
+      el.innerHTML = '<b>' + sel.label + ':</b> <span id="ptxt"></span>';
+      var d = speakLine(txt, sel);
+      var w = document.getElementById('pwave');
+      if (w) w.style.display = '';
+      typeText(document.getElementById('ptxt'), txt, d);
+      var st = document.getElementById('pstat');
+      if (st) st.innerHTML = '<b>' + (isEn() ? 'On the record:' : 'في الملف:') + '</b> ' + (isEn() ? 'call with ' : 'مكالمة مع ') + sel.label;
+      setTimeout(function () { var w2 = document.getElementById('pwave'); if (w2) w2.style.display = 'none'; }, Math.max(1200, d * 1000));
+    }
+
+    var dial = document.getElementById('pDial');
+    if (dial) dial.onclick = function () {
+      tap();
+      if ((state.phone.called || []).indexOf(sel.id) < 0) state.phone.called.push(sel.id);
+      say(Ls.open);
+    };
+
+    Array.prototype.forEach.call(stage.querySelectorAll('.pact'), function (b) {
+      b.onclick = function () {
+        tap();
+        var k = b.getAttribute('data-line');
+        var r = ((state.phone.rot || {})[sel.id] || 0) + 1;
+        state.phone.rot = state.phone.rot || {};
+        state.phone.rot[sel.id] = r;
+        if (k === 'alibi') { say(r % 4 === 0 ? Ls.evade : Ls.alibi); }
+        else if (k === 'press') {
+          var which = r % 5;
+          var txt = which === 0 ? Ls.anger : which === 1 ? Ls.fear : which === 2 ? Ls.deflect : which === 3 ? Ls.press : Ls.more;
+          say(txt);
+          try {
+            if (CASE && CASE.truth && sel.id === CASE.truth.culprit) {
+              state.phone.slip = (state.phone.slip || 0) + 1;
+              setTimeout(function () {
+                try { window.SHELL.narrate(isEn() ? 'That was a slip. Write that sentence down.' : 'ده زلّ. سجّل الجملة دي.', 'good'); } catch (e) {}
+              }, 2400);
+              try { save(); } catch (e) {}
+            }
+          } catch (e) {}
+        } else { say(Ls.hang); }
+      };
+    });
+    stage.scrollTop = 0; stage.classList.remove('in'); void stage.offsetWidth; stage.classList.add('in');
+  }
+  window.TFT_PHONE = { render: render, linesFor: linesFor };
+
+  /* اعتراض شاشة التليفون */
+  var _go = window.go;
+  window.go = function (screen) {
+    if (screen === 'phone') {
+      try {
+        state.screen = 'phone';
+        if (typeof applyLang === 'function') applyLang();
+        if (typeof renderTabs === 'function') renderTabs();
+        if (typeof renderDock === 'function') renderDock();
+        render();
+        try { if (window.TFT_MUSIC) TFT_MUSIC.mood('phone'); } catch (e) {}
+        return;
+      } catch (e) {}
+    }
+    return _go.apply(this, arguments);
+  };
+})();
+
+/* =========================================================================
+   PASS7-E — شكل أنضف: حبيبات وإضاءة وحدود دافية، وإعادة رسم الشاشة مع اللغة
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  function isEn() { try { return state && state.lang === 'en'; } catch (e) { return false; } }
+
+  /* ---------------- الفيلم: المزيكا بتسكت ساعته ---------------- */
+  try {
+    if (window.CINE && CINE.play && !CINE.play.__p7) {
+      var _cp = CINE.play;
+      CINE.play = function () {
+        try { if (window.TFT_MUSIC) TFT_MUSIC.mood('cinema'); } catch (e) {}
+        return _cp.apply(this, arguments);
+      };
+      CINE.play.__p7 = 1;
+      CINE.SHOTS && (CINE.SHOTS = CINE.SHOTS);
+    }
+  } catch (e) {}
+
+  /* ---------------- ستايل: خامات وإضاءة وحركة ---------------- */
+  function css() {
+    if (document.getElementById('p7look')) return;
+    var st = document.createElement('style');
+    st.id = 'p7look';
+    st.textContent = [
+      /* إضاءة دافية على الكادر كله + فينييت خفيف */
+      '#frame{box-shadow:0 0 0 1px rgba(201,162,74,.10),0 26px 70px rgba(0,0,0,.75)}',
+      '#frame:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;',
+      'background:radial-gradient(120% 90% at 50% 0%,rgba(255,226,170,.055),transparent 55%),',
+      'radial-gradient(110% 110% at 50% 50%,transparent 52%,rgba(0,0,0,.42) 100%);mix-blend-mode:normal}',
+      /* حبيبات فيلم خفيفة جداً */
+      '#frame:before{content:"";position:absolute;inset:-20%;pointer-events:none;z-index:2;opacity:.05;',
+      'background-image:radial-gradient(rgba(255,255,255,.9) .5px,transparent .6px),radial-gradient(rgba(0,0,0,.9) .5px,transparent .6px);',
+      'background-size:3px 3px,4px 4px;background-position:0 0,1px 2px;animation:p7grain 7s steps(6) infinite}',
+      '@keyframes p7grain{0%{transform:translate(0,0)}20%{transform:translate(-1.5%,1%)}40%{transform:translate(1%,-1.5%)}',
+      '60%{transform:translate(-1%,-1%)}80%{transform:translate(1.5%,1%)}100%{transform:translate(0,0)}}',
+      'body.tft-q-low #frame:before,body.tft-q-mid #frame:before{display:none}',
+      /* أزرار: ضغطة حقيقية */
+      'button{transition:transform .08s ease,filter .15s ease,box-shadow .15s ease}',
+      'button:active{transform:translateY(1px) scale(.995)}',
+      '.m6-tile,.m6-big,.m6-up,.m6-set{box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 6px 16px rgba(0,0,0,.35)}',
+      '.m6-big{background:linear-gradient(180deg,rgba(201,162,74,.26),rgba(201,162,74,.07));text-shadow:0 1px 0 rgba(0,0,0,.4)}',
+      '.m6-title{text-shadow:0 2px 14px rgba(230,196,120,.18),0 1px 0 rgba(0,0,0,.5)}',
+      '.m6-office{box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 1px rgba(201,162,74,.12) inset}',
+      /* ورق المكتب: ظل أعمق وحرف أنضف */
+      '.desk .paper,.desk .print,.desk .folder{box-shadow:0 10px 22px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.35) inset}',
+      /* سكرول أنضف */
+      '#stage::-webkit-scrollbar,.m6-list::-webkit-scrollbar{width:6px}',
+      '#stage::-webkit-scrollbar-thumb,.m6-list::-webkit-scrollbar-thumb{background:rgba(201,162,74,.35);border-radius:6px}',
+      /* شاشة التليفون: إضاءة على الصورة */
+      '.phone-wrap .big{box-shadow:0 18px 40px rgba(0,0,0,.55)}',
+      '.prow.on{box-shadow:0 0 0 1px rgba(201,162,74,.5),0 8px 18px rgba(0,0,0,.45)}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+  css();
+
+  /* ---------------- تغيير اللغة: الشاشة كلها تترسم تاني ---------------- */
+  function rerender() {
+    try {
+      var s = state.screen;
+      if (s === 'phone') { if (window.TFT_PHONE) TFT_PHONE.render(); return; }
+      if (s === 'desk') { if (typeof renderDesk === 'function') renderDesk(); if (typeof renderDock === 'function') renderDock(); return; }
+      if (s === 'board') { if (typeof renderBoard === 'function') renderBoard(); return; }
+      if (s === 'accuse') { if (typeof renderAccuse === 'function') renderAccuse(); return; }
+      if (s === 'verdict') { if (typeof renderVerdict === 'function') renderVerdict(); return; }
+      if (s && EXTRA && EXTRA[s]) { EXTRA[s](); if (typeof renderDock === 'function') renderDock(); return; }
+      if (typeof go === 'function') go(s || 'menu');
+    } catch (e) {}
+  }
+  var lastLang = null;
+  setInterval(function () {
+    var l = null;
+    try { l = (state && state.lang) || 'ar'; } catch (e) { l = 'ar'; }
+    if (lastLang === null) { lastLang = l; return; }
+    if (l !== lastLang) { lastLang = l; rerender(); }
+  }, 350);
+
+  /* إعدادات اللغة في شاشة الإعدادات: بعد ما تتغيّر، الشاشة تترسم على طول */
+  var _settings = EXTRA.settings;
+  EXTRA.settings = function () {
+    _settings.apply(this, arguments);
+    var lg = document.getElementById('m6lang');
+    if (lg) lg.onclick = function () {
+      try { if (window.SFX && SFX.tap) SFX.tap(); } catch (e) {}
+      var order = ['ar', 'en'];
+      var i = order.indexOf(state.lang);
+      state.lang = order[(i + 1) % order.length];
+      try { save(); applyLang(); } catch (e) {}
+      try { if (window.TFT_MUSIC) TFT_MUSIC.mood(state.screen); } catch (e) {}
+      rerender();
+      if (state.screen === 'settings') EXTRA.settings();
+    };
+  };
+
+  /* ---------------- الشاشة الأولى: اللغة واضحة على الزرار ---------------- */
+  var _start = EXTRA.start;
+  EXTRA.start = function () {
+    _start.apply(this, arguments);
+    var s = document.getElementById('stage');
+    if (!s || s.querySelector('#p7lang')) return;
+    var foot = s.querySelector('.m6-foot');
+    if (!foot) return;
+    var b = document.createElement('button');
+    b.id = 'p7lang';
+    b.style.cssText = 'margin:0 4px;padding:3px 9px;border-radius:999px;border:1px solid rgba(201,162,74,.45);' +
+      'background:rgba(201,162,74,.10);color:#e6c478;font:900 10px Cairo,sans-serif';
+    b.textContent = isEn() ? 'EN' : 'عربي';
+    b.onclick = function () {
+      state.lang = isEn() ? 'ar' : 'en';
+      try { save(); applyLang(); } catch (e) {}
+      EXTRA.start();
+    };
+    foot.insertBefore(b, foot.firstChild);
+  };
+})();
+
+/* =========================================================================
+   PASS7F — بنوك كلام أوسع: المحكمة، الشهود، المهام  +  إظهار منصة التتويج
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  /* ---------- ١) كلام القاضي والكاتب: بنك لكل نوع ---------- */
+  var J = {
+    ok: [
+      ['الكلام ده مسنود. المحكمة سمعت.', 'That is supported. The court heard it.', 'Cela est etaye. Le tribunal a entendu.', 'Eso esta sustentado. El tribunal lo escucho.'],
+      ['ده مسنود بالورق. القاعة سجلت.', 'It is supported by the papers. The room noted it.', 'Cela est etaye par les pieces. La salle en prend note.', 'Esta sustentado por los papeles. La sala lo anota.'],
+      ['الحجة دي متماسكة. المحكمة بتاخد بيها.', 'That argument holds together. The court accepts it.', 'Cet argument tient. Le tribunal le retient.', 'Ese argumento se sostiene. El tribunal lo acepta.'],
+      ['تمام. ده يربط الخيط بالخيط.', 'Good. That ties the thread to the thread.', 'Bien. Cela relie le fil au fil.', 'Bien. Eso ata el hilo con el hilo.']
+    ],
+    no: [
+      ['ده مش مسنود. المحكمة فاهمة إنك بتحاول، بس محتاجة دليل.', 'That is not supported. The court sees you are trying, but it needs proof.', 'Ce nest pas etaye. Le tribunal voit que vous essayez, mais il faut une preuve.', 'Eso no esta sustentado. El tribunal ve que lo intentas, pero necesita prueba.'],
+      ['الكلام حلو، بس مش دليل.', 'That sounds good, but it is not evidence.', 'Cela sonne bien, mais ce nest pas une preuve.', 'Suena bien, pero no es prueba.'],
+      ['ده استنتاج. المحكمة عايزة واقعة.', 'That is an inference. The court wants a fact.', 'Cest une deduction. Le tribunal veut un fait.', 'Eso es una deduccion. El tribunal quiere un hecho.'],
+      ['مفيش ورقة بتسند اللي قلته.', 'No paper supports what you just said.', 'Aucune piece netaye ce que vous venez de dire.', 'Ningun papel respalda lo que acabas de decir.']
+    ],
+    open: [
+      ['المحكمة انعقدت. النيابة تعرض وقائعها.', 'The court is in session. The prosecution presents its case.', 'Le tribunal est ouvert. Le parquet expose les faits.', 'El tribunal esta en sesion. La fiscalia presenta los hechos.'],
+      ['الجلسة بدأت. النيابة، اتفضل.', 'The session has begun. Prosecution, go ahead.', 'La session est ouverte. Le parquet, je vous en prie.', 'La sesion ha comenzado. Fiscalia, adelante.'],
+      ['المحكمة في جلسة. نسمع النيابة.', 'The court is sitting. We hear the prosecution.', 'Le tribunal siege. Nous ecoutons le parquet.', 'El tribunal esta en audiencia. Escuchamos a la fiscalia.'],
+      ['القاعة في انعقاد. النيابة تعرض.', 'The room is in session. The prosecution presents.', 'La salle est en session. Le parquet expose.', 'La sala esta en sesion. La fiscalia presenta.']
+    ],
+    clerk: [
+      ['القضية رقم ألف. الجلسة الأولى.', 'Case number one thousand. First session.', 'Affaire numero mille. Premiere session.', 'Caso numero mil. Primera sesion.'],
+      ['القضية رقم ألف. المحكمة جاهزة.', 'Case number one thousand. The court is ready.', 'Affaire numero mille. Le tribunal est pret.', 'Caso numero mil. El tribunal esta listo.'],
+      ['القضية رقم ألف، الجلسة الأولى، الحضور مكتمل.', 'Case number one thousand, first session, all parties present.', 'Affaire numero mille, premiere session, toutes les parties presentes.', 'Caso numero mil, primera sesion, todas las partes presentes.'],
+      ['القضية رقم ألف. نبدأ.', 'Case number one thousand. We begin.', 'Affaire numero mille. Nous commencons.', 'Caso numero mil. Empezamos.']
+    ],
+    win: [
+      ['المحكمة بتدينك… وبترحمك في العقوبة.', 'The court convicts you, and is merciful in the sentence.', 'Le tribunal vous condamne, et se montre clement dans la peine.', 'El tribunal te condena, y es clemente en la pena.'],
+      ['المحكمة بتدين المتهم، والسبب واضح في الأوراق.', 'The court convicts the accused, and the reason is plain in the file.', 'Le tribunal condamne laccuse, et la raison est claire dans le dossier.', 'El tribunal condena al acusado, y la razon esta clara en el expediente.'],
+      ['الإدانة. الأدلة كانت أقوى من الدفاع.', 'Conviction. The evidence was stronger than the defence.', 'Condamnation. Les preuves etaient plus fortes que la defense.', 'Condena. Las pruebas fueron mas fuertes que la defensa.'],
+      ['المحكمة بتحكم بالإدانة، وبتشكر النيابة على الترتيب.', 'The court rules to convict, and thanks the prosecution for the order of the case.', 'Le tribunal condamne, et remercie le parquet pour la tenue du dossier.', 'El tribunal condena, y agradece a la fiscalia el orden del caso.']
+    ],
+    lose: [
+      ['المحكمة بتبرئك. الحق اتحقق.', 'The court acquits you. The truth held.', 'Le tribunal vous acquitte. La verite a tenu.', 'El tribunal te absuelve. La verdad se sostuvo.'],
+      ['براءة. الدليل مكانش كفاية.', 'Acquittal. The evidence was not enough.', 'Acquittement. Les preuves ne suffisaient pas.', 'Absolucion. Las pruebas no bastaron.'],
+      ['المحكمة بتبرئ المتهم، والملف هيرجع للنيابة.', 'The court acquits the accused, and the file goes back to the prosecution.', 'Le tribunal acquitte laccuse, et le dossier retourne au parquet.', 'El tribunal absuelve al acusado, y el expediente vuelve a la fiscalia.'],
+      ['براءة. القاعة سمعت، والورق مقنعش.', 'Acquittal. The room listened, and the papers did not convince.', 'Acquittement. La salle a ecoute, les pieces nont pas convaincu.', 'Absolucion. La sala escucho, y los papeles no convencieron.']
+    ]
+  };
+
+  function langIx() {
+    var l = 'ar';
+    try { l = (typeof state !== 'undefined' && state && state.lang) || 'ar'; } catch (e) {}
+    return l === 'en' ? 1 : l === 'fr' ? 2 : l === 'es' ? 3 : 0;
+  }
+  var last = {};
+  window.p7pick = function (kind) {
+    var b = J[kind] || J.ok;
+    var i = Math.floor(Math.random() * b.length);
+    if (b.length > 1 && i === last[kind]) i = (i + 1) % b.length;   /* مش نفس السطر مرتين ورا بعض */
+    last[kind] = i;
+    return b[i][langIx()] || b[i][1];
+  };
+
+  /* ---------- ٢) الشهود: أدوار وكلام ومواعيد جديدة ---------- */
+  var TR = {
+    'عامل نظافة': { en: 'street sweeper', fr: 'balayeur', es: 'barrendero' },
+    'سايس': { en: 'car parker', fr: 'garde de parking', es: 'aparcacoches' },
+    'فكهاني': { en: 'fruit seller', fr: 'marchand de fruits', es: 'frutero' },
+    'عطار': { en: 'herbalist', fr: 'herboriste', es: 'herbolario' },
+    'حلاق': { en: 'barber', fr: 'coiffeur', es: 'barbero' },
+    'خياط': { en: 'tailor', fr: 'tailleur', es: 'sastre' },
+    'ميكانيكي': { en: 'mechanic', fr: 'mecanicien', es: 'mecanico' },
+    'سمكري': { en: 'panel beater', fr: 'carrossier', es: 'chapista' },
+    'موظف بنك': { en: 'bank clerk', fr: 'employe de banque', es: 'empleado de banco' },
+    'أمين مخزن': { en: 'storekeeper', fr: 'magasinier', es: 'almacenero' },
+    'سكرتير عيادة': { en: 'clinic secretary', fr: 'secretaire de cabinet', es: 'secretario de clinica' },
+    'منادي تاكسي': { en: 'taxi caller', fr: 'appeleur de taxi', es: 'llamador de taxi' },
+
+    'شاف لمبة بتنور في الشقة الفاضية': { en: 'saw a light come on in the empty flat', fr: 'a vu une lumiere sallumer dans lappartement vide', es: 'vio encenderse una luz en el piso vacio' },
+    'سمع باب بيتقفل بالعافية': { en: 'heard a door forced shut', fr: 'a entendu une porte forcee', es: 'oyo una puerta forzada' },
+    'شاف عربية بتلف الشارع مرتين': { en: 'saw a car circle the street twice', fr: 'a vu une voiture tourner deux fois dans la rue', es: 'vio un coche dar dos vueltas a la calle' },
+    'سمع تليفون بيرن ومحدش رد': { en: 'heard a phone ring and nobody answer', fr: 'a entendu un telephone sonner sans reponse', es: 'oyo sonar un telefono y nadie contesto' },
+    'شاف حد شايل شنطة كبيرة': { en: 'saw someone carrying a big bag', fr: 'a vu quelquun porter un grand sac', es: 'vio a alguien cargando un bolso grande' },
+    'لقى ورقة مقطوعة في السلم': { en: 'found a torn paper on the stairs', fr: 'a trouve un papier dechire dans lescalier', es: 'encontro un papel roto en la escalera' },
+    'سمع صوت ماية بتجري': { en: 'heard water running', fr: 'a entendu leau couler', es: 'oyo correr el agua' },
+    'شاف ست بتسأل عن العنوان': { en: 'saw a woman asking for the address', fr: 'a vu une femme demander ladresse', es: 'vio a una mujer preguntando la direccion' },
+    'سمع خناقة بصوت واطي': { en: 'heard a quarrel in low voices', fr: 'a entendu une dispute a voix basse', es: 'oyo una discusion en voz baja' },
+    'لقى شنطة مرمية في الزبالة': { en: 'found a bag dumped in the rubbish', fr: 'a trouve un sac jete aux ordures', es: 'encontro un bolso tirado en la basura' },
+    'شاف حد بيركب العربية بسرعة': { en: 'saw someone get into a car in a hurry', fr: 'a vu quelquun monter en voiture a la hate', es: 'vio a alguien subir al coche con prisa' },
+    'سمع صوت كسر زجاج': { en: 'heard glass break', fr: 'a entendu du verre se briser', es: 'oyo romperse un cristal' },
+    'شاف النور اتقطع في الدور': { en: 'saw the lights go out on the floor', fr: 'a vu le courant couper a letage', es: 'vio cortarse la luz en el piso' },
+    'لقى أثر عجل على الرمل': { en: 'found wheel marks in the sand', fr: 'a trouve des traces de roues dans le sable', es: 'encontro marcas de ruedas en la arena' },
+
+    'الساعة ١٠:١٠': { en: 'At 10:10', fr: 'A 10h10', es: 'A las 10:10' },
+    'الساعة ١١:٣٠': { en: 'At 11:30', fr: 'A 11h30', es: 'A las 11:30' },
+    'بعد الفطار': { en: 'after breakfast', fr: 'apres le petit dejeuner', es: 'despues del desayuno' },
+    'قبل الغروب': { en: 'before sunset', fr: 'avant le coucher du soleil', es: 'antes del atardecer' },
+    'وقت الفجر': { en: 'at dawn', fr: 'a laube', es: 'al amanecer' },
+    'الساعة ٢:١٥': { en: 'At 2:15', fr: 'A 14h15', es: 'A las 2:15' },
+    'الساعة ٤:٤٠': { en: 'At 4:40', fr: 'A 16h40', es: 'A las 4:40' },
+    'بعد صلاة العصر': { en: 'after the afternoon prayer', fr: 'apres la priere de lasr', es: 'despues de la oracion de la tarde' },
+    'وقت القايلة': { en: 'in the midday heat', fr: 'pendant la chaleur de midi', es: 'en el calor del mediodia' },
+    'الساعة ١٢:٥٠': { en: 'At 12:50', fr: 'A 12h50', es: 'A las 12:50' }
+  };
+
+  try {
+    var T = window.L4_TAB || {};
+    for (var k in TR) { if (!T[k]) T[k] = TR[k]; }
+    window.L4_TAB = T;
+  } catch (e) {}
+
+  function push(arr, list) {
+    if (!arr || !arr.push) return;
+    for (var i = 0; i < list.length; i++) { if (arr.indexOf(list[i]) < 0) arr.push(list[i]); }
+  }
+  push(window.WIT_ROLE, ['عامل نظافة', 'سايس', 'فكهاني', 'عطار', 'حلاق', 'خياط', 'ميكانيكي', 'سمكري', 'موظف بنك', 'أمين مخزن', 'سكرتير عيادة', 'منادي تاكسي']);
+  push(window.WIT_SAY, ['شاف لمبة بتنور في الشقة الفاضية', 'سمع باب بيتقفل بالعافية', 'شاف عربية بتلف الشارع مرتين', 'سمع تليفون بيرن ومحدش رد', 'شاف حد شايل شنطة كبيرة', 'لقى ورقة مقطوعة في السلم', 'سمع صوت ماية بتجري', 'شاف ست بتسأل عن العنوان', 'سمع خناقة بصوت واطي', 'لقى شنطة مرمية في الزبالة', 'شاف حد بيركب العربية بسرعة', 'سمع صوت كسر زجاج', 'شاف النور اتقطع في الدور', 'لقى أثر عجل على الرمل']);
+  push(window.WIT_TIME, ['الساعة ١٠:١٠', 'الساعة ١١:٣٠', 'بعد الفطار', 'قبل الغروب', 'وقت الفجر', 'الساعة ٢:١٥', 'الساعة ٤:٤٠', 'بعد صلاة العصر', 'وقت القايلة', 'الساعة ١٢:٥٠']);
 })();
 
 </script>
