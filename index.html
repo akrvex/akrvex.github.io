@@ -1790,10 +1790,7 @@ function download(file,name){
 /* The Final Trace lives at one fixed path so a new build only replaces the file.
    A fresh stamp on every open means nobody gets a cached older build. */
 function tftUrl(){return GAME_FILES.tft+"?b="+Date.now()}
-function play(file){
-  var w=window.open(file,"_blank");
-  if(!w)location.href=file;
-}
+function play(file){location.href=file}
 function wire(id,fn){var el=document.getElementById(id);if(el)el.addEventListener("click",fn)}
 wire("op-dl",function(){download(GAME_FILES.outpost)});
 wire("op-dl2",function(){download(GAME_FILES.outpost)});
