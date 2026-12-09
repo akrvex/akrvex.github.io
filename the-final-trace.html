@@ -6631,6 +6631,7 @@ boot();
     const def = { gender: 'f', age: 38, skin: '#e6cba6', hair: '#2a1d16', cloth: '#2a2230', bg: '#241f2a', face: 3, hairStyle: 0, mouth: 1, glasses: true, glassStyle: 0, brow: 1, eyeGap: 2, noseW: 1, lipW: 1, eye: 2, beard: false, moustache: false, scarf: '#6a4a5a' };
     const clerk = { gender: 'm', age: 26, skin: '#d3b08c', hair: '#31241a', cloth: '#1c1a16', bg: '#2a2418', face: 2, hairStyle: 0, mouth: 2, glasses: false, glassStyle: 0, brow: 0, eyeGap: 1, noseW: 2, lipW: 2, eye: 0, beard: false, moustache: false, scarf: '#333' };
     const accused = byId(CASE.accusation.suspects[0]).look;
+    try { if (window.TFT_DETECTIVE) Object.assign(pros, TFT_DETECTIVE.look); } catch (e) {}
     return { judge, pros, def, clerk, accused };
   }
 
@@ -6643,7 +6644,18 @@ boot();
     if (!el) return;
     el.innerHTML = '<span class="nm">' + name + '</span><span id="c2txt"></span>';
     speaker(who);
-    const d = (typeof playLine === 'function' ? playLine(audioId) : 0) || 1.6;
+    /* كل سطر في المحكمة بيتكلم زي ما هو مكتوب بالحرف — مفيش مقطع جاهز بدال النص */
+    const d = (function () {
+      const line = String(text || '');
+      let secs = 0;
+      try {
+        if (window.TFT_VOICE && TFT_VOICE.speak) {
+          const key = who === 'judge' ? ['judge', 'm'] : who === 'clerk' ? ['clerk', 'm'] : who === 'def' ? ['def', 'f'] : ['pros', 'm'];
+          secs = TFT_VOICE.speak(line, TFT_VOICE.profile(key[0], key[1])) || 0;
+        } else if (window.TFT_SPEAK) { window.TFT_SPEAK(line); }
+      } catch (e) {}
+      return secs || Math.max(1.8, line.length / 12);
+    })();
     const t = $c('#c2txt');
     const dur = Math.max(900, d * 1000 * 0.94);
     t.textContent = '';
@@ -12276,18 +12288,14 @@ s100: 'خلاص، أنا هقول كل حاجة.'
   document.addEventListener('pointerdown', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-obj],.pin,.tab,.lg-btn,[data-go],.mtile,.opt,.abtn,.pact,.btn,.minibtn,.act,.shopitem,.card,.row,button,a') : null;
     if (!el) return;
-    try { voiceFor(el); } catch (err) {}
+    /* مفيش نطق لأسماء الحاجات عند الدوس */
   }, true);
 
   var _openItem = openItem;
   openItem = function (id) {
     var r = _openItem.apply(this, arguments);
     try {
-      var it = (window.CASE && CASE.items ? CASE.items : []).filter(function (x) { return x.id === id; })[0];
-      if (it) {
-        if (it.kind === 'suspect') speak(it.title + '. ' + it.sub);
-        else speak(it.label + '. ' + (it.snip || ''));
-      }
+      /* مفيش نطق لاسم الورقة عند فتحها */
     } catch (e) {}
     return r;
   };
@@ -17878,6 +17886,243 @@ window.L4_NAME = {"كريم": "Karim", "سامي": "Sami", "رجب": "Ragab", "�
       if (!S['dock.files']) S['dock.files'] = 'ملف الأوراق';
     }
   } catch (e) {}
+})();
+
+/* ===================== PASS 9b: القوائم بتتشال وبترجع + البداية على القائمة الرئيسية ===================== */
+(function () {
+  'use strict';
+  var KEY = 'tft_uihide_v9';
+  function hidden() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function setHidden(v) { try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {} }
+
+  function css() {
+    if (document.getElementById('p9css')) return;
+    var st = document.createElement('style');
+    st.id = 'p9css';
+    st.textContent = [
+      '#tabs{transition:transform .28s ease, opacity .2s ease}',
+      '#dock{transition:transform .28s ease, opacity .2s ease}',
+      'body.p9hide #tabs{transform:translateY(-118%);opacity:0;pointer-events:none;display:none!important}',
+      'body.p9hide #dock{transform:translateY(118%);opacity:0;pointer-events:none;display:none!important}',
+      '#p9handle{position:absolute;z-index:70;left:50%;transform:translateX(-50%);',
+      '  top:0;padding:3px 14px 5px;border-radius:0 0 10px 10px;border:1px solid rgba(201,162,74,.5);',
+      '  border-top:0;background:rgba(14,11,8,.88);color:#e6c478;font:900 10px/1.5 Cairo,sans-serif;',
+      '  display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.4)}',
+      'body.p9hide #p9handle{top:auto;bottom:0;border-radius:10px 10px 0 0;border:1px solid rgba(201,162,74,.5);border-bottom:0}',
+      '#p9handle b{font-size:12px;line-height:1}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function ensure() {
+    css();
+    if (document.getElementById('p9handle')) return;
+    var host = document.getElementById('frame') || document.body;
+    var b = document.createElement('button');
+    b.id = 'p9handle';
+    b.type = 'button';
+    b.onclick = function () {
+      var v = !document.body.classList.contains('p9hide');
+      document.body.classList.toggle('p9hide', v);
+      setHidden(v);
+      label();
+      try { SFX.tap(); } catch (e) {}
+    };
+    host.appendChild(b);
+    label();
+  }
+
+  function label() {
+    var b = document.getElementById('p9handle');
+    if (!b) return;
+    var h = document.body.classList.contains('p9hide');
+    b.innerHTML = h ? '<b>⌄</b> القوائم' : '<b>⌃</b> شيل القوائم';
+    b.setAttribute('aria-label', h ? 'إظهار القوائم' : 'إخفاء القوائم');
+  }
+
+  function apply() {
+    document.body.classList.toggle('p9hide', hidden());
+    ensure();
+    label();
+  }
+
+  setInterval(apply, 1500);
+  if (document.readyState !== 'loading') setTimeout(apply, 400);
+  else document.addEventListener('DOMContentLoaded', function () { setTimeout(apply, 400); });
+
+  /* البداية دايمًا على القائمة الرئيسية — مفيش دخول تلقائي للعب */
+  function forceStart() {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('s') || q.get('ending') === '1' || q.get('dbg') === '1') return;
+      if (typeof state !== 'undefined' && state && state.screen !== 'start') {
+        if (typeof go === 'function') go('start');
+        else state.screen = 'start';
+      }
+      try { if (window.EXTRA && EXTRA.start) EXTRA.start(); } catch (e) {}
+    } catch (e) {}
+  }
+  var touched = false;
+  function mark() { touched = true; }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+    document.addEventListener(ev, mark, true);
+  });
+  setTimeout(function () { if (!touched) forceStart(); }, 900);
+})();
+
+/* ===================== PASS 9c: مشتريات المتجر حاجات حقيقية على المكتب ===================== */
+(function () {
+  'use strict';
+  var ART = {
+    up_coffee: '<svg viewBox="0 0 60 60" width="54" height="54"><ellipse cx="30" cy="52" rx="20" ry="4" fill="#000" opacity=".28"/><path d="M14 22h28v16a10 10 0 0 1-10 10h-8a10 10 0 0 1-10-10z" fill="#f4efe3" stroke="#cbbfa6"/><path d="M42 26h5a6 6 0 0 1 0 12h-5" fill="none" stroke="#cbbfa6" stroke-width="3"/><ellipse cx="28" cy="22" rx="14" ry="4" fill="#6b4a2a"/><path d="M24 12c2-4 0-6 2-9M32 12c2-4 0-6 2-9" stroke="#d9d2c2" stroke-width="2" fill="none" opacity=".7"/></svg>',
+    up_chair: '<svg viewBox="0 0 60 60" width="54" height="54"><ellipse cx="30" cy="54" rx="18" ry="4" fill="#000" opacity=".28"/><rect x="16" y="10" width="28" height="26" rx="7" fill="#5a3c22" stroke="#3a2515"/><rect x="13" y="34" width="34" height="8" rx="4" fill="#6b4a2a"/><rect x="18" y="42" width="4" height="10" fill="#3a2515"/><rect x="38" y="42" width="4" height="10" fill="#3a2515"/></svg>',
+    up_desk: '<svg viewBox="0 0 70 60" width="62" height="54"><ellipse cx="35" cy="54" rx="24" ry="4" fill="#000" opacity=".25"/><rect x="6" y="26" width="58" height="7" rx="3" fill="#8a6238"/><rect x="10" y="33" width="5" height="20" fill="#5a3c22"/><rect x="55" y="33" width="5" height="20" fill="#5a3c22"/><rect x="14" y="12" width="26" height="14" rx="2" fill="#e8e2d4" stroke="#c9bfa8"/><path d="M18 17h18M18 21h12" stroke="#b9ae95" stroke-width="1.4"/></svg>',
+    up_slot2: '<svg viewBox="0 0 60 64" width="52" height="56"><ellipse cx="30" cy="58" rx="20" ry="4" fill="#000" opacity=".28"/><rect x="14" y="8" width="32" height="48" rx="3" fill="#6b4a2a" stroke="#3a2515"/><rect x="18" y="14" width="24" height="12" rx="2" fill="#c9a24a" opacity=".85"/><rect x="18" y="30" width="24" height="12" rx="2" fill="#c9a24a" opacity=".6"/><circle cx="30" cy="20" r="2" fill="#2a1d12"/><circle cx="30" cy="36" r="2" fill="#2a1d12"/></svg>',
+    up_calls: '<svg viewBox="0 0 60 60" width="52" height="52"><ellipse cx="30" cy="54" rx="16" ry="4" fill="#000" opacity=".28"/><rect x="18" y="10" width="24" height="40" rx="5" fill="#1e242c" stroke="#0f1216"/><rect x="22" y="16" width="16" height="22" rx="2" fill="#3d5a6b"/><circle cx="30" cy="45" r="2.4" fill="#8fa3ad"/></svg>',
+    up_lab: '<svg viewBox="0 0 60 60" width="52" height="52"><ellipse cx="30" cy="54" rx="16" ry="4" fill="#000" opacity=".28"/><path d="M26 8h8v14l10 24a4 4 0 0 1-3.6 6H19.6A4 4 0 0 1 16 46l10-24z" fill="#cfe3ea" fill-opacity=".8" stroke="#8fb3c2"/><path d="M20 40h20l4 8H16z" fill="#6fb3a0" opacity=".85"/></svg>',
+    up_cctv: '<svg viewBox="0 0 60 60" width="52" height="52"><ellipse cx="30" cy="54" rx="16" ry="4" fill="#000" opacity=".28"/><rect x="12" y="18" width="34" height="16" rx="6" fill="#2a3038" stroke="#151a1f" transform="rotate(-12 29 26)"/><circle cx="44" cy="22" r="5" fill="#0f1216"/><circle cx="44" cy="22" r="2" fill="#c94a4a"/><rect x="26" y="32" width="4" height="14" fill="#3a424a"/></svg>'
+  };
+  var LABEL = { up_coffee: 'ماكينة قهوة', up_chair: 'كرسي مريح', up_desk: 'مكتب أوسع', up_slot2: 'خزانة الملفات', up_calls: 'تليفون شغل', up_lab: 'أدوات معمل', up_cctv: 'كاميرا مراقبة' };
+  var POSKEY = 'tft_deskpos_v8';
+
+  function owned() {
+    try { return ((typeof state !== 'undefined' && state && state.owned)) ? state.owned.filter(function (x) { return String(x).indexOf('up_') === 0; }) : []; }
+    catch (e) { return []; }
+  }
+  function posMap() {
+    try {
+      var all = JSON.parse(localStorage.getItem(POSKEY) || '{}');
+      var k = (window.CASE && CASE.code) ? CASE.code : 'desk';
+      return all[k] || {};
+    } catch (e) { return {}; }
+  }
+  function inject() {
+    var row = document.getElementById('d3row');
+    if (!row) return;
+    var have = owned();
+    Array.prototype.forEach.call(row.querySelectorAll('.d3-obj[data-p9]'), function (el) { el.remove(); });
+    if (!have.length) return;
+    var pm = posMap();
+    have.forEach(function (id, i) {
+      if (!ART[id]) return;
+      var el = document.createElement('div');
+      el.className = 'd3-obj';
+      el.setAttribute('data-obj', id);
+      el.setAttribute('data-p9', '1');
+      el.style.cssText = 'left:' + (30 + i * 92) + 'px;top:' + (150 + (i % 2) * 18) + 'px;width:64px;pointer-events:auto;touch-action:none;--r:0deg';
+      var p = pm['d3:' + id];
+      if (p && p.left != null) { el.style.left = p.left + 'px'; el.style.top = p.top + 'px'; }
+      el.title = LABEL[id] || '';
+      el.innerHTML = '<div class="d3-shadow"></div><div style="transform:rotate(0deg)">' + ART[id] + '</div><div class="d3-lit"></div>';
+      row.appendChild(el);
+    });
+  }
+  var t = null;
+  function later() { clearTimeout(t); t = setTimeout(inject, 260); }
+  try {
+    var st = document.getElementById('stage');
+    if (st) new MutationObserver(later).observe(st, { childList: true, subtree: true });
+  } catch (e) {}
+  setInterval(inject, 1800);
+  setTimeout(inject, 1200);
+})();
+
+/* ===================== PASS 9d: شخصية المحقق واحدة في كل المشاهد ===================== */
+(function () {
+  'use strict';
+  /* المحقق اللي بيلعبه اللاعب: صورة واحدة وصوت واحد في المحكمة والتليفون والمكتب */
+  var D = window.TFT_DETECTIVE = {
+    id: 'det', name: 'المحقق',
+    look: { gender: 'm', age: 34, skin: '#d8b48c', hair: '#1e1a16', cloth: '#243040', bg: '#20262c',
+            face: 2, hairStyle: 1, mouth: 1, glasses: false, glassStyle: 0, brow: 1, eyeGap: 1 }
+  };
+  D.voice = function () {
+    try { return window.TFT_VOICE ? TFT_VOICE.profile('det', 'm') : null; } catch (e) { return null; }
+  };
+  D.say = function (text) {
+    try {
+      if (!window.TFT_VOICE) return 0;
+      return TFT_VOICE.speak(String(text || ''), D.voice()) || 0;
+    } catch (e) { return 0; }
+  };
+  D.portrait = function () {
+    try { return window.GEN ? GEN.personPortrait(D.look) : ''; } catch (e) { return ''; }
+  };
+  window.TFT_DET_SAY = D.say;
+
+  /* كارت المحقق في شاشة المكتب */
+  function officeCard() {
+    try {
+      if (typeof state === 'undefined' || !state || state.screen !== 'office') return;
+      var st = document.getElementById('stage');
+      if (!st || st.querySelector('.p9det')) return;
+      var box = document.createElement('div');
+      box.className = 'p9det';
+      box.style.cssText = 'display:flex;align-items:center;gap:10px;margin:6px 10px 2px;padding:8px 10px;border-radius:14px;' +
+        'background:linear-gradient(180deg,rgba(32,26,18,.92),rgba(18,14,10,.92));border:1px solid rgba(201,162,74,.35)';
+      box.innerHTML = '<span style="width:46px;height:46px;border-radius:12px;overflow:hidden;flex:0 0 46px;display:block">' + D.portrait() + '</span>' +
+        '<span style="min-width:0"><b style="display:block;font:900 13px Cairo,sans-serif;color:#e9d3a4">المحقق</b>' +
+        '<span style="display:block;font:700 10px Cairo,sans-serif;color:#a99b7e">إنت. نفس الصوت في المحكمة والتليفون.</span></span>';
+      st.insertBefore(box, st.firstChild);
+    } catch (e) {}
+  }
+  setInterval(officeCard, 1500);
+  setTimeout(officeCard, 1000);
+})();
+
+/* ===================== PASS 9e: النهاية مش بتفتح غير عند ١٠٠ قضية مقفولة فعلاً ===================== */
+(function () {
+  'use strict';
+  var last = 0;
+  var flag = false;
+  window.__tftClosedNow = false;
+
+  /* أي رقم ١٠٠+ جاي من جلسة قديمة/تجريبية بيتصفّر — العداد بيتبني باللعب بس */
+  function sanitize() {
+    try {
+      if (typeof state === 'undefined' || !state) return;
+      var c = Number(state.closed || 0);
+      if (!isFinite(c) || c < 0) c = 0;
+      if (c >= 100) {
+        state.closed = 0;
+        try { if (typeof save === 'function') save(); } catch (e) {}
+      }
+      last = Number(state.closed || 0);
+      window.__tftClosedNow = false;
+    } catch (e) {}
+  }
+
+  function watch() {
+    try {
+      if (typeof state === 'undefined' || !state) return;
+      var c = Number(state.closed || 0);
+      if (!isFinite(c) || c < 0) c = 0;
+      if (c > last) {
+        last = c;
+        if (c >= 100) { window.__tftClosedNow = true; }
+      }
+    } catch (e) {}
+  }
+
+  function wrapArmed() {
+    try {
+      if (!window.END || END.__p9) return;
+      END.__p9 = 1;
+      var orig = END.armed;
+      END.armed = function () {
+        try {
+          if (window.__tftClosedNow !== true) return false;
+          if (Number((typeof state !== 'undefined' && state.closed) || 0) < 100) return false;
+        } catch (e) { return false; }
+        return typeof orig === 'function' ? orig.apply(END, arguments) : false;
+      };
+    } catch (e) {}
+  }
+
+  sanitize();
+  wrapArmed();
+  setInterval(function () { wrapArmed(); watch(); }, 700);
+  setTimeout(function () { sanitize(); wrapArmed(); }, 1200);
 })();
 
 </script>
