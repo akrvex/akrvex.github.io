@@ -1722,8 +1722,8 @@ ART.cctv = () => svgWrap(`
     <path d="M0 10 h200 M0 24 h200 M0 38 h200 M0 52 h200 M0 66 h200 M0 80 h200 M0 94 h200 M0 108 h200 M0 122 h200 M0 136 h200"/>
   </g>
   <g font-family="monospace" fill="#e9e4d4" opacity=".9" font-size="9">
-    <text x="8" y="14">CAM 02  21:44:56</text>
-    <text x="8" y="145" opacity=".7">STORE-14 / REC</text>
+    <text x="8" y="14">كام ٠٢  ٢١:٤٤:٥٦</text>
+    <text x="8" y="145" opacity=".7">ستور ١٤ / تسجيل</text>
   </g>
   <circle cx="182" cy="11" r="3.5" fill="#d34b3a"/>
 `, '#2b2823');
@@ -1735,8 +1735,8 @@ ART.calllog = () => svgWrap(`
   <rect x="67" y="16" width="66" height="118" rx="6" fill="#efe6d0"/>
   <rect x="88" y="12" width="24" height="3" rx="1.5" fill="#4a423a"/>
   <g fill="#3b3125" font-family="monospace" font-size="6.5">
-    <text x="72" y="30">21:41  out</text><text x="72" y="46">21:38  in</text>
-    <text x="72" y="62">19:40  out</text><text x="72" y="78">18:12  in</text><text x="72" y="94">17:05  out</text>
+    <text x="72" y="30">21:41  خارج</text><text x="72" y="46">21:38  داخل</text>
+    <text x="72" y="62">19:40  خارج</text><text x="72" y="78">18:12  داخل</text><text x="72" y="94">17:05  خارج</text>
   </g>
   <rect x="69" y="37" width="62" height="14" fill="#c0392b" opacity=".22"/>
   <g stroke="#8d7c5c" stroke-width=".8" opacity=".8">
@@ -1751,8 +1751,8 @@ ART.receipt = () => svgWrap(`
   <rect width="200" height="150" fill="#6f5c40"/>
   <path d="M64 8 h72 v122 l-6 6 -6 -6 -6 6 -6 -6 -6 6 -6 -6 -6 6 -6 -6 -6 6 -6 -6 -6 6 -6 -6 z" fill="#f4ead2"/>
   <g font-family="monospace" fill="#3a3024" font-size="7">
-    <text x="72" y="26" font-size="9" letter-spacing="1">CAFE EL NADA</text>
-    <text x="72" y="36" font-size="6" opacity=".7">TABLE 04</text>
+    <text x="72" y="26" font-size="9" letter-spacing="1">كافيه الندى</text>
+    <text x="72" y="36" font-size="6" opacity=".7">ترابيزة ٤</text>
   </g>
   <g stroke="#8d7c5c" stroke-width="1" stroke-dasharray="2 3" opacity=".8">
     <path d="M70 42 h60 M70 72 h60"/>
@@ -1764,7 +1764,7 @@ ART.receipt = () => svgWrap(`
   <text x="72" y="86" font-family="monospace" font-size="8" fill="#2a2118">21:05</text>
   <text x="72" y="98" font-family="monospace" font-size="11" fill="#8d2a20">65.00</text>
   <circle cx="112" cy="106" r="12" fill="none" stroke="#b04a3a" stroke-width="1.6" opacity=".65" transform="rotate(-12 112 106)"/>
-  <text x="104" y="109" font-family="monospace" font-size="5.5" fill="#b04a3a" opacity=".8">PAID</text>
+  <text x="104" y="109" font-family="monospace" font-size="5.5" fill="#b04a3a" opacity=".8">مدفوع</text>
 `, '#7a6748');
 
 /* ---------- دفتر الزوار ---------- */
@@ -1795,7 +1795,7 @@ ART.letter = () => svgWrap(`
   <rect width="200" height="150" fill="#6d5a3d"/>
   <rect x="14" y="8" width="172" height="134" fill="#f6eeda"/>
   <rect x="14" y="8" width="172" height="16" fill="#2f3a46"/>
-  <text x="24" y="19" font-family="monospace" font-size="7.5" fill="#e8dcc0">MANSour &amp; PARTNERS — LAW</text>
+  <text x="24" y="19" font-family="monospace" font-size="7.5" fill="#e8dcc0">منصور وشركاه — محاماة</text>
   <g fill="#4a3f30" opacity=".8">
     <rect x="26" y="36" width="120" height="3.4" rx="1.7"/>
     <rect x="26" y="46" width="146" height="2.6" rx="1.3"/><rect x="26" y="53" width="140" height="2.6" rx="1.3"/>
@@ -3406,6 +3406,8 @@ const S = {
 
   /* ---- tabs ---- */
   'tab.desk':      ['المكتب', 'Desk', 'Bureau', 'Escritorio'],
+  'tab.office':    ['المكتب والقضايا', 'Office', 'Bureau', 'Oficina'],
+  'tab.shop':      ['المتجر', 'Shop', 'Boutique', 'Tienda'],
   'tab.board':     ['السبورة', 'Board', 'Tableau', 'Tablero'],
   'tab.suspects':  ['المتهمون', 'Suspects', 'Suspects', 'Sospechosos'],
   'tab.docs':      ['الوثائق', 'Documents', 'Documents', 'Documentos'],
@@ -4256,7 +4258,7 @@ EXTRA.cctv = function () {
       <div class="coinpill" style="margin-inline-start:auto">${ICO.coin}${state.coins || 0}</div></div>
     <div class="camgrid">${CAMS.map(c => `<div class="cam" data-cam="${c.id}">
       <div class="frame" id="fr_${c.id}">${LOC_ART[c.art]()}
-        <div class="hud"><span class="rec">● REC</span><span id="ts_${c.id}">${c.t0}</span></div>
+        <div class="hud"><span class="rec">● تسجيل</span><span id="ts_${c.id}">${c.t0}</span></div>
         <div class="scan"></div><div class="grain"></div></div>
       <div class="ctrl">
         <input type="range" min="0" max="100" value="0" data-scrub="${c.id}">
@@ -4532,11 +4534,11 @@ EXTRA.settings = function () {
     <div style="display:grid;gap:9px">
       <button class="mtile" id="setMusic" style="flex-direction:row;align-items:center;justify-content:space-between">
         <span style="display:flex;align-items:center;gap:8px">${ICO.music}<b>${state.music ? '🎵' : '🔇'} Music</b></span>
-        <span style="font-size:10px;color:#cbb693">${state.music ? 'ON' : 'OFF'}</span>
+        <span style="font-size:10px;color:#cbb693">${state.music ? 'مفتوح' : 'مقفول'}</span>
       </button>
       <button class="mtile" id="setSfx" style="flex-direction:row;align-items:center;justify-content:space-between">
         <span style="display:flex;align-items:center;gap:8px">${ICO.soundOn}<b>SFX</b></span>
-        <span style="font-size:10px;color:#cbb693">${state.sfx ? 'ON' : 'OFF'}</span>
+        <span style="font-size:10px;color:#cbb693">${state.sfx ? 'مفتوح' : 'مقفول'}</span>
       </button>
       <button class="mtile" id="setFull" style="flex-direction:row;align-items:center;justify-content:space-between">
         <span style="display:flex;align-items:center;gap:8px">${ICO.expand}<b>${t('ui.fullscreen')}</b></span><span>⤢</span>
@@ -4854,13 +4856,15 @@ function placeToast() {
 /* ---------- tab row ---------- */
 const TABS = [
   { id: 'desk', key: 'tab.desk', icon: 'desk' },
+  { id: 'office', key: 'tab.office', icon: 'folder' },
+  { id: 'shop', key: 'tab.shop', icon: 'bag' },
   { id: 'board', key: 'tab.board', icon: 'board' },
   { id: 'suspects', key: 'tab.suspects', icon: 'users' },
   { id: 'docs', key: 'tab.docs', icon: 'doc' },
   { id: 'scene', key: 'tab.scene', icon: 'cam' },
   { id: 'files', key: 'tab.files', icon: 'folder' }
 ];
-const CASE_SCREENS = ['desk', 'board', 'accuse', 'verdict'];
+const CASE_SCREENS = ['desk', 'board', 'accuse', 'verdict', 'office', 'shop'];
 function unreadIn(tab) {
   return CASE.items.filter(i => i.tab === tab && !state.read.includes(i.id)).length;
 }
@@ -4878,7 +4882,7 @@ function renderTabs() {
   nav.querySelectorAll('.gtab').forEach(b => b.onclick = () => {
     SFX.tap(); buzz(8);
     const id = b.dataset.tab;
-    if (id === 'board') go('board'); else { state.tab = id; go('desk'); }
+    if (id === 'board') go('board'); else if (id === 'office' || id === 'shop') go(id); else { state.tab = id; go('desk'); }
   });
 }
 
@@ -6132,6 +6136,8 @@ boot();
 
   /* ---------------- i18n keys ---------------- */
   S['room.desk'] = ['المكتب', 'Desk', 'Bureau', 'Escritorio'];
+  S['room.office'] = ['المكتب والقضايا', 'Office', 'Bureau', 'Oficina'];
+  S['room.shop'] = ['المتجر', 'Shop', 'Boutique', 'Tienda'];
   S['room.board'] = ['السبورة', 'Board', 'Tableau', 'Pizarra'];
   S['room.phone'] = ['تليفونك', 'Your phone', 'Votre téléphone', 'Tu teléfono'];
 
@@ -6210,7 +6216,9 @@ boot();
   const ROOMS = [
     { id: 'desk', ico: () => ICO.desk, key: 'room.desk' },
     { id: 'board', ico: () => ICO.board, key: 'room.board' },
-    { id: 'phone', ico: () => ICO_PHONE, key: 'room.phone' }
+    { id: 'phone', ico: () => ICO_PHONE, key: 'room.phone' },
+    { id: 'office', ico: () => ICO.folder, key: 'room.office' },
+    { id: 'shop', ico: () => ICO.bag, key: 'room.shop' }
   ];
   const SUBTABS = [
     { id: 'desk', ico: () => ICO.folder, key: 'tab.desk' },
@@ -6219,7 +6227,7 @@ boot();
     { id: 'scene', ico: () => ICO.cam, key: 'tab.scene' },
     { id: 'files', ico: () => ICO.folder, key: 'tab.files' }
   ];
-  const CASE_ROOMS = ['desk', 'board', 'phone', 'accuse', 'verdict', 'court'];
+  const CASE_ROOMS = ['desk', 'board', 'phone', 'accuse', 'verdict', 'court', 'office', 'shop'];
 
   function renderRooms() {
     const nav = $('#tabs');
@@ -6230,7 +6238,7 @@ boot();
     const inDesk = state.screen === 'desk';
     nav.innerHTML =
       '<div class="roombar">' + ROOMS.map(r => {
-        const on = (r.id === 'desk' && inDesk) || (r.id === 'board' && state.screen === 'board') || (r.id === 'phone' && state.screen === 'phone');
+        const on = (r.id === 'desk' && inDesk) || (r.id === 'board' && state.screen === 'board') || (r.id === 'phone' && state.screen === 'phone') || (r.id === state.screen);
         return `<button class="rbtn ${on ? 'on' : ''}" data-room="${r.id}"><span class="em">${r.ico()}</span>${t(r.key)}</button>`;
       }).join('') + '</div>' +
       (inDesk ? '<div class="subtabs">' + SUBTABS.map(sb => {
@@ -6721,12 +6729,14 @@ boot();
       btn.classList.add(good ? 'ok' : 'no');
       $$c('.court2 .abtn').forEach(b => b.disabled = true);
       const judgeLine = good ? p7pick('ok') : p7pick('no');
+      say('pros', 'المحقق', (window.TFT_SAY ? TFT_SAY.court(cur.a[i]) : cur.a[i]), 'pros1', () => {
       say('judge', L('القاضي', 'Judge', 'Juge', 'Juez'), judgeLine, good ? 'judge_ok' : 'judge_no', () => {
         say(good ? 'pros' : 'def', good ? L('النيابة', 'Prosecution', 'Parquet', 'Fiscalia') : L('الدفاع', 'Defence', 'Defense', 'Defensa'), reply, good ? 'pros1' : 'def1', () => {
           stt.round++;
           if (stt.round >= lines.length) { stt.done = true; save(); EXTRA.court(); }
           else { save(); EXTRA.court(); }
         });
+      });
       });
     }
     function intro() {
@@ -7138,7 +7148,7 @@ boot();
     { id: 'case', em: IC.files, name: A('ملفات القضية', 'Case files', 'Dossiers', 'Archivos'), sub: `${CASE.items.length} ${A('ملف', 'files', 'fichiers', 'archivos')}` },
     { id: 'reports', em: IC.doc, name: A('التقارير', 'Reports', 'Rapports', 'Informes'), sub: A('طب شرعي ومعمل', 'Forensics and lab', 'Légiste et labo', 'Forense y laboratorio') },
     { id: 'records', em: IC.box, name: A('السجلات', 'Records', 'Registres', 'Registros'), sub: A('بنك وإيجار واتصالات', 'Bank, lease, calls', 'Banque, bail, appels', 'Banco, alquiler, llamadas') },
-    { id: 'cams', em: IC.cam, name: A('الكاميرات', 'Cameras', 'Caméras', 'Cámaras'), sub: 'CAM 1-4' },
+    { id: 'cams', em: IC.cam, name: A('الكاميرات', 'Cameras', 'Caméras', 'Cámaras'), sub: 'كام ١-٤' },
     { id: 'snake', em: IC.pad, name: A('التعبان', 'Snake', 'Serpent', 'Serpiente'), sub: A('وقت ضايع', 'Idle time', 'Temps mort', 'Tiempo muerto') },
     { id: 'photos', em: IC.img, name: A('صور المسرح', 'Scene photos', 'Photos', 'Fotos'), sub: A('دارك روم', 'Darkroom', 'Labo photo', 'Cuarto oscuro') },
     { id: 'notes', em: IC.note, name: A('ملاحظاتي', 'My notes', 'Mes notes', 'Mis notas'), sub: `${state.found.length} ${A('خيط', 'threads', 'fils', 'hilos')}` }
@@ -7331,7 +7341,7 @@ boot();
       <div class="cams-h">${A('تسجيل ٢٤ ساعة. اللي فات بيتمسح. دوس على أي كاميرا تفتح اللقطة.', '24-hour loop. Anything older is wiped. Tap a camera to open the frame.', 'Boucle 24 h. Touchez une caméra.', 'Bucle 24 h. Toca una cámara.')}</div>
       <div class="cams-grid">
         ${cams.map(c => `<button class="camcell" data-cam="${c.id}">
-          <div class="camscr">${camSvg(c.n)}<span class="rec">● REC</span><span class="camno">CAM ${c.n}</span><span class="camts">${c.n % 2 ? '00:41' : '01:07'}</span></div>
+          <div class="camscr">${camSvg(c.n)}<span class="rec">● تسجيل</span><span class="camno">كام ${c.n}</span><span class="camts">${c.n % 2 ? '00:41' : '01:07'}</span></div>
           <b>${c.name}</b></button>`).join('')}
       </div>
     </div>`;
@@ -11034,7 +11044,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
       if (w) w.style.display = '';
       typeText(document.getElementById('ptxt'), spoken, d);
       var st = document.getElementById('pstat');
-      if (st) st.innerHTML = (clip && cat !== 'alibi' ? '<b>في الملف:</b> ' + txt : '');
+      if (st) st.innerHTML = '<b>المحقق:</b> ' + (window.TFT_SAY ? TFT_SAY.call(cat === 'press' ? 'press' : 'ask') : '') + (clip && cat !== 'alibi' ? ' (' + txt + ')' : '');
       setTimeout(function () { var w2 = document.getElementById('pwave'); if (w2) w2.style.display = 'none'; }, Math.max(1200, d * 1000));
     }
 
@@ -12407,7 +12417,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
     row.className = 'mtile';
     row.style.cssText = 'flex-direction:row;align-items:center;justify-content:space-between';
     row.innerHTML = '<span style="display:flex;align-items:center;gap:8px"><b>صوت التعليق</b></span>' +
-      '<span id="setDub" style="font-size:10px;color:#cbb693">' + (dubOn() ? 'ON' : 'OFF') + '</span>';
+      '<span id="setDub" style="font-size:10px;color:#cbb693">' + (dubOn() ? 'مفتوح' : 'مقفول') + '</span>';
     row.onclick = function () { toggleDub(); };
     box.appendChild(row);
   }
@@ -12415,7 +12425,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
     setDub(!dubOn());
     if (!dubOn() && window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
     var b = document.getElementById('setDub');
-    if (b) b.textContent = dubOn() ? 'ON' : 'OFF';
+    if (b) b.textContent = dubOn() ? 'مفتوح' : 'مقفول';
     if (dubOn()) playClip('cup');
     try { if (typeof save === 'function') save(); } catch (e) {}
   }
@@ -12455,7 +12465,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
         '<div class="camgrid">' + cams.map(function (c) {
           return '<div class="cam" data-cam="' + c.id + '">' +
             '<div class="frame" id="fr_' + c.id + '">' + LOC_ART[c.art]() +
-            '<div class="hud"><span class="rec">● REC</span><span id="ts_' + c.id + '">' + c.t0 + '</span></div>' +
+            '<div class="hud"><span class="rec">● تسجيل</span><span id="ts_' + c.id + '">' + c.t0 + '</span></div>' +
             '<div class="scan"></div><div class="grain"></div></div>' +
             '<div class="ctrl"><input type="range" min="0" max="100" value="0" data-scrub="' + c.id + '">' +
             '<div class="ts"><span>' + c.t0 + '</span><span>' + c.t1 + '</span></div>' +
@@ -13557,7 +13567,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
     if (!retired() && !C.offers.length) C.offers = makeOffers(3);
     if (retired()) {
       s.innerHTML = (bgSrc ? '<div style="position:absolute;inset:0;z-index:0"><img src="' + bgSrc + '" style="width:100%;height:100%;object-fit:cover;opacity:.22"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,6,.9),rgba(6,5,4,.96))"></div></div>' : '') +
-        '<div class="m6 screen-in" style="position:relative;z-index:1"><div class="m6-sub">INBOX</div>' +
+        '<div class="m6 screen-in" style="position:relative;z-index:1"><div class="m6-sub">البريد</div>' +
         '<h1 class="m6-title" style="font-size:22px">'+T('إيميلات القضايا','Case emails')+'</h1>' +
         '<div class="m6-career" style="margin-top:10px"><div class="l"><span>'+T('المكتب قفل','Office closed')+'</span><span>'+T('اعتزلت','Retired')+'</span></div>' +
         '<div style="font-size:11px;color:#9a8a6c;margin-top:8px;line-height:1.9">'+T('المسيرة خلصت. مفيش قضايا جديدة، ومفيش عروض مستنية. الملفات اللي قفلتها هي اللي فضلت.','The career is over. No new cases, no offers waiting. Only the files you closed remain.')+'</div></div>' +
@@ -13566,7 +13576,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
       return;
     }
     s.innerHTML = (bgSrc ? '<div style="position:absolute;inset:0;z-index:0"><img src="' + bgSrc + '" style="width:100%;height:100%;object-fit:cover;opacity:.28"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,6,.82),rgba(6,5,4,.94))"></div></div>' : '') +
-      '<div class="m6 screen-in" style="position:relative;z-index:1"><div class="m6-sub">INBOX</div><h1 class="m6-title" style="font-size:22px">إيميلات القضايا</h1>' +
+      '<div class="m6 screen-in" style="position:relative;z-index:1"><div class="m6-sub">البريد</div><h1 class="m6-title" style="font-size:22px">إيميلات القضايا</h1>' +
       C.offers.map(function (o, i) {
         return '<div class="m6-mail"><b>' + o.t + '</b><span>' + o.from + ' · ' + T('أتعاب','fee') + ' ' + N(o.fee) + '</span>' +
           '<div class="acts"><button class="y" data-acc="' + i + '">'+T('اقبل القضية','Accept')+'</button><button data-dec="' + i + '">'+T('ارفض','Decline')+'</button></div></div>';
@@ -13590,7 +13600,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
     injectCSS(); paintOfficeClass();
     var s = stage(); if (!s) return;
     var lvl = level();
-    s.innerHTML = '<div class="m6 screen-in"><div class="m6-sub">OFFICE</div><h1 class="m6-title" style="font-size:22px">' + office().name + '</h1>' +
+    s.innerHTML = '<div class="m6 screen-in"><div class="m6-sub">المكتب</div><h1 class="m6-title" style="font-size:22px">' + office().name + '</h1>' +
       '<div class="m6-office" id="m6office"></div>' +
       '<div style="font-size:10.5px;color:#9a8a6c;margin:6px 0 8px">' + office().sub + '</div>' +
       '<div class="m6-list">' + OFFICES.map(function (o, i) {
@@ -13646,7 +13656,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
     var p = prefs(), s = stage(); if (!s) return;
     function row(id, title, sub, val) {
       return '<div class="m6-set"><div><b>' + title + '</b><span>' + sub + '</span></div>' +
-        '<button class="sw' + (val === 'on' ? ' on' : '') + '" data-set="' + id + '">' + (val === 'on' ? 'ON' : 'OFF') + '</button></div>';
+        '<button class="sw' + (val === 'on' ? ' on' : '') + '" data-set="' + id + '">' + (val === 'on' ? 'مفتوح' : 'مقفول') + '</button></div>';
     }
     s.innerHTML = '<div class="m6 screen-in"><div class="m6-sub">الإعدادات</div><h1 class="m6-title" style="font-size:22px">الإعدادات</h1>' +
       '<div class="m6-list">' +
@@ -17187,6 +17197,687 @@ window.L4_NAME = {"كريم": "Karim", "سامي": "Sami", "رجب": "Ragab", "�
   watchAudio();
 
   window.TFT_LOCK = { ar: true, clips: true };
+})();
+
+/* =========================================================================
+   PASS8-A — المحقق بيتكلم بكلامه هو: مولّد جمل للمحقق في المكالمات والمحكمة
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  /* ---------- المولّد: افتتاحية × حركة × قفلة ---------- */
+  var OPEN = [
+    'خليني أكون واضح من الأول',
+    'أنا مش هلف حول الموضوع',
+    'قبل أي كلام تاني',
+    'أنا هسأل سؤال واحد بس',
+    'أنا قاعد هنا عشان أعرف الحقيقة',
+    'أنا مش بتهم حد من غير ورق',
+    'أنا معايا اللي يقول الكلام ده',
+    'أنا هحكي اللي أنا شايفه بالترتيب',
+    'أنا مش مستعجل، خد وقتك',
+    'أنا عارف إن الكلام مش سهل',
+    'أنا هبدأ من الآخر',
+    'أنا هقول اللي في الملف بالحرف',
+    'أنا محتاج منك إجابة واحدة صريحة',
+    'أنا مش هنا عشان أضغط عليك',
+    'أنا قريت الملف كله قبل ما أجي',
+    'أنا سامع كلام كتير، وعايز أتأكد',
+    'أنا مش هسيب النقطة دي',
+    'أنا هحط الورق قدامك',
+    'أنا بأسأل عشان أفهم، مش عشان أتخانق',
+    'أنا هقول اللي حصل بالوقت',
+    'أنا عندي تفصيلة صغيرة محتاجة تفسير',
+    'أنا مش مقتنع بالحكاية بالشكل ده',
+    'أنا هرجع لنفس النقطة تاني',
+    'أنا بسمعك، بس فيه حاجة مش راكبة'
+  ];
+  var ACT = [
+    'والورق اللي في إيدي بيقول حاجة تانية',
+    'والمكالمة الأخيرة بتحطك في المكان',
+    'والبصمة في المكان مش بتاعت حد تاني',
+    'والشاهد شافك في التوقيت ده',
+    'والفاتورة مكتوب عليها اسمك',
+    'ووقت الوفاة مش سايب مجال للكلام ده',
+    'والدخول للمكان كان من غير كسر',
+    'والأداة اتلقيت في المكان اللي إنت فيه',
+    'والكاميرا سجلت العربية اللي إنت راكبها',
+    'والكشف بيقول إن التليفون كان مقفول',
+    'والملف فيه إيصال باسمك',
+    'والحساب البنكي فيه حركة في نفس اليوم',
+    'والشهود كلهم بيقولوا نفس التوقيت',
+    'والدليل المادي مش بيكدب',
+    'والمحضر مكتوب فيه اللي أنا بقوله دلوقتي',
+    'والأثر في المكان بيوصل ليك',
+    'والمكالمة اللي سجلناها بتحكي نفس الحكاية',
+    'والورقة اللي في الدرج بتخصك',
+    'والتوقيت اللي إنت قلته مش ممكن',
+    'والمكان اللي إنت فيه مش بعيد عن الحادثة'
+  ];
+  var TAIL = [
+    'ففسّرلي الحكاية دي',
+    'فقوللي إزاي ده حصل',
+    'فأنا محتاج إجابة',
+    'فوريني إنت شايفها إزاي',
+    'فالكلام ده محتاج دليل منك',
+    'فخلينا نتفق على الوقت',
+    'فده مش راكب مع اللي إنت قلته',
+    'فأنا سامعك، بس مش مقتنع',
+    'فأنا مستني تفسير واضح',
+    'فالملف مش هيسيب النقطة دي',
+    'فقوللي اسم حد يشهد لك',
+    'فالحكاية محتاجة دليل مش كلام'
+  ];
+
+  /* قوالب المحكمة: المحقق بيقول كلامه هو قبل رد القاضي */
+  var COURT_HEAD = [
+    'أنا هقول للمحكمة حاجة واحدة:',
+    'اللي أنا شايفه قدام المحكمة:',
+    'أنا مش هطول، بس النقطة دي مهمة:',
+    'أنا هسيب الورق يتكلم:',
+    'أنا هبدأ باللي مش قابل للجدل:',
+    'أنا هحط النقطة دي قدام المحكمة:',
+    'أنا عايز أضيف حاجة صغيرة:',
+    'أنا هقول اللي في المحضر بالحرف:',
+    'أنا مش هزود حاجة على الورق:',
+    'أنا هسأل سؤال وأسيب الإجابة للمحكمة:'
+  ];
+  var COURT_TAIL = [
+    'والقرار للمحكمة',
+    'وأنا مستعد أوضح أكتر',
+    'والورق قدام حضرة القاضي',
+    'وأنا معايا اللي يثبت كلامي',
+    'ومش هضيف كلمة على المحضر',
+    'وسيبوا المحكمة تحكم',
+    'وأنا تحت أمر المحكمة',
+    'والملف فيه التفاصيل',
+    'وأنا مش بتكلم من فراغ',
+    'والباقي واضح من الملف'
+  ];
+
+  /* قوالب المكالمة: سؤال المحقق */
+  var CALL_HEAD = [
+    'أنا هسألك سؤال واحد:',
+    'خد نفسك وفكر قبل ما ترد:',
+    'أنا عايز إجابة صريحة:',
+    'بلاش لف ودوران:',
+    'أنا معايا ورقة بتقول حاجة تانية:',
+    'فكر كويس في التوقيت:',
+    'أنا مش هسيب الموضوع:',
+    'أنا سامعك، بس قوللي الحقيقة:'
+  ];
+  var CALL_TAIL = [
+    'وقوللي إنت كنت فين',
+    'ومين يقدر يشهد لك',
+    'وإزاي دخلت المكان',
+    'وإيه اللي حصل بعد كده',
+    'وليه التليفون كان مقفول',
+    'ومين اللي شافك آخر مرة',
+    'وليه الأداة في المكان',
+    'وإيه علاقتك بالضحية'
+  ];
+
+  function pick(a) { return a[(Math.random() * a.length) | 0]; }
+  function ctxFill(s) {
+    var C = {};
+    try { C = (typeof CASE !== 'undefined' && CASE) ? CASE : {}; } catch (e) {}
+    var T = C.truth || {};
+    return String(s || '')
+      .replace(/\{place\}/g, T.place || 'المكان')
+      .replace(/\{victim\}/g, (C.victim && C.victim.name) || 'الضحية')
+      .replace(/\{suspect\}/g, (C.accused && C.accused.name) || 'المتهم')
+      .replace(/\{time\}/g, T.tDeath || 'الوقت ده');
+  }
+
+  /* جملة المحقق: ٢٤ × ٢٠ × ١٢ = ٥٧٦٠ احتمال */
+  function line() {
+    return ctxFill(pick(OPEN) + '، ' + pick(ACT) + '، ' + pick(TAIL) + '.');
+  }
+  function court(answer) {
+    var a = String(answer || '').replace(/\s+/g, ' ').trim();
+    return ctxFill(pick(COURT_HEAD) + ' ' + (a ? a + '، ' : '') + pick(COURT_TAIL) + '.');
+  }
+  function call(which) {
+    var tail = which === 'press' ? pick(CALL_TAIL) : pick(CALL_TAIL);
+    return ctxFill(pick(CALL_HEAD) + ' ' + tail + '.');
+  }
+
+  var combos = OPEN.length * ACT.length * TAIL.length;
+
+  window.TFT_SAY = {
+    next: line, court: court, call: call, combos: combos,
+    count: function () { return combos + COURT_HEAD.length * COURT_TAIL.length + CALL_HEAD.length * CALL_TAIL.length; }
+  };
+})();
+
+/* =========================================================================
+   PASS8-B — متجر تطوير حقيقي + تبويبات المتجر والمكتب + أرشيف القضايا
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  function owned(id) { try { return (state.owned || []).indexOf(id) >= 0; } catch (e) { return false; } }
+  function money(n) { try { return state.coins || 0; } catch (e) { return 0; } }
+
+  /* ---------- ١) عناصر التطوير وكل واحد له أثر حقيقي ---------- */
+  var UP = [
+    {
+      id: 'up_slot2', price: 600, art: 'cork', group: 'office',
+      name: 'خزانة الملفات',
+      desc: 'بتحفظ كل قضية قفلتها في أرشيف المكتب، والكود بيظهر في تبويب المكتب.',
+      effect: 'أرشيف القضايا المقفولة في المكتب'
+    },
+    {
+      id: 'up_coffee', price: 350, art: 'lamp', group: 'office',
+      name: 'ماكينة قهوة',
+      desc: 'بتخليك مركز: +15% عملات على كل قضية بتقفلها.',
+      effect: '+15% عملات'
+    },
+    {
+      id: 'up_chair', price: 450, art: 'chair', group: 'office',
+      name: 'كرسي تحقيق مريح',
+      desc: 'بتقعد مرتاح: نقطة إضافية في المحكمة مرة واحدة في كل قضية.',
+      effect: '+1 نقطة في المحكمة'
+    },
+    {
+      id: 'up_desk', price: 400, art: 'typewriter', group: 'office',
+      name: 'مكتب أوسع',
+      desc: 'مساحة أكبر على المكتب، والورق بياخد راحته في الترتيب.',
+      effect: 'مساحة المكتب +40%'
+    },
+    {
+      id: 'up_calls', price: 500, art: 'radio', group: 'pc',
+      name: 'برنامج تحليل المكالمات',
+      desc: 'بيضيف كشف مكالمات محلّل على المكتب فيه آخر مكالمة ووقت إغلاق التليفون.',
+      effect: 'دليل جديد: كشف مكالمات محلّل'
+    },
+    {
+      id: 'up_lab', price: 500, art: 'clock', group: 'pc',
+      name: 'برنامج المعمل',
+      desc: 'بيضيف تقرير معمل مطوّر على المكتب فيه النقطة الحاسمة في القضية.',
+      effect: 'دليل جديد: تقرير معمل مطوّر'
+    },
+    {
+      id: 'up_cctv', price: 450, art: 'plant', group: 'pc',
+      name: 'برنامج الكاميرات',
+      desc: 'بيضيف تفريغ كاميرا الشارع على المكتب بالتوقيت اللي الحركة فيه.',
+      effect: 'دليل جديد: تفريغ كاميرا'
+    }
+  ];
+  function has(id) { return owned(id); }
+  window.TFT_UP = { list: UP, has: has };
+
+  /* ---------- ٢) نضيفهم لمتجر اللعبة نفسه ---------- */
+  try {
+    UP.forEach(function (u) {
+      var found = SHOP.some(function (x) { return x.id === u.id; });
+      if (!found) {
+        SHOP.push({ id: u.id, price: u.price, noDecor: true, art: u.art, up: u.group,
+          name: [u.name, u.name, u.name, u.name], desc: [u.desc, u.desc, u.desc, u.desc] });
+      }
+    });
+  } catch (e) {}
+
+  /* ---------- ٣) الأثر: عملات أعلى ---------- */
+  try {
+    var _addCoins = window.addCoins;
+    if (typeof _addCoins === 'function' && !_addCoins.__p8) {
+      var w = function (n, ev) {
+        try { if (has('up_coffee') && n > 0) n = Math.round(n * 1.15); } catch (e) {}
+        return _addCoins.call(this, n, ev);
+      };
+      w.__p8 = 1;
+      window.addCoins = w;
+    }
+  } catch (e) {}
+
+  /* ---------- ٤) الأثر: أدلة إضافية على المكتب ---------- */
+  function addEvidence() {
+    try {
+      if (typeof CASE === 'undefined' || !CASE || !CASE.items || !CASE.items.length) return;
+      var T = CASE.truth || {};
+      function clone(tab, id, label, title, snip, para) {
+        if (CASE.items.some(function (x) { return x.id === id; })) return;
+        var base = CASE.items.filter(function (x) { return x.tab === tab; })[0] || CASE.items[0];
+        var it = JSON.parse(JSON.stringify(base));
+        it.id = id; it.tab = tab; it.label = label; it.title = title; it.snip = snip;
+        it.body = [{ t: 'p', x: para }, { t: 'note', x: 'ملف إضافي من متجر المكتب' }];
+        it.kind = base.kind;
+        CASE.items.push(it);
+      }
+      if (has('up_calls')) {
+        clone('docs', 'up_calls_log', 'كشف مكالمات محلّل', 'كشف المكالمات — نسخة المحلل',
+          'آخر مكالمة ' + (T.tCall || '—'),
+          'التحليل بيقول إن آخر مكالمة خرجت من تليفون الضحية الساعة ' + (T.tCall || '—') + '، والتليفون اتقفل بعدها بشوية. الرقم اللي اتصل اتكرر أكتر من مرة في نفس اليوم.');
+      }
+      if (has('up_lab')) {
+        clone('files', 'up_lab_report', 'تقرير معمل مطوّر', 'تقرير المعمل — تحليل موسّع',
+          'النقطة الحاسمة: ' + (T.decisive || '—'),
+          'التقرير الموسّع بيحدد النقطة الحاسمة في القضية: ' + (T.decisive || '—') + '. ده اللي بيربط المتهم بالواقعة.');
+      }
+      if (has('up_cctv')) {
+        clone('scene', 'up_cctv_dump', 'تفريغ كاميرا', 'تفريغ كاميرا الشارع',
+          'الحركة بين ' + (T.tSeenIn || '—') + ' و' + (T.tSeenOut || '—'),
+          'الكاميرا سجلت الحركة في الشارع بين ' + (T.tSeenIn || '—') + ' و' + (T.tSeenOut || '—') + '، والوفاة في الملف ' + (T.tDeath || '—') + '.');
+      }
+    } catch (e) {}
+  }
+  try {
+    var _newCase = window.newCase;
+    if (typeof _newCase === 'function' && !_newCase.__p8) {
+      var nc = function () {
+        var r = _newCase.apply(this, arguments);
+        addEvidence();
+        return r;
+      };
+      nc.__p8 = 1;
+      window.newCase = nc;
+    }
+  } catch (e) {}
+
+  /* ---------- ٥) الأثر: نقطة المحكمة + أرشيف المكتب ---------- */
+  try {
+    var _court = EXTRA.court;
+    EXTRA.court = function () {
+      try {
+        var stt = state.court;
+        if (has('up_chair') && stt && stt.round === 0 && !stt.__chair) {
+          stt.__chair = 1;
+          stt.score = (stt.score || 0) + 1;
+          try { save(); } catch (e) {}
+        }
+      } catch (e) {}
+      return _court.apply(this, arguments);
+    };
+  } catch (e) {}
+
+  /* ---------- ٦) المتجر: قسم تطوير حقيقي ---------- */
+  function upCard(u) {
+    var own = has(u.id);
+    var can = money() >= u.price;
+    var btn = own
+      ? '<button class="buy owned" disabled>مفعّل</button>'
+      : '<button class="buy" data-upbuy="' + u.id + '"' + (can ? '' : ' disabled') + '>اشتري · ' + u.price + '</button>';
+    return '<div class="shopcard upcard">' +
+      '<div class="art">' + ((window.DECOR_ART && DECOR_ART[u.art]) ? DECOR_ART[u.art]() : '') + '<span class="price">' + u.price + '</span></div>' +
+      '<div class="body"><b>' + u.name + '</b><div class="desc">' + u.desc + '</div>' +
+      '<div class="desc" style="color:#c9a962">الأثر: ' + u.effect + '</div>' + btn + '</div></div>';
+  }
+
+  var _shop = EXTRA.shop;
+  EXTRA.shop = function () {
+    _shop.apply(this, arguments);
+    try {
+      var wrap = document.querySelector('.shop-wrap .shopgrid');
+      if (!wrap || document.getElementById('p8up')) return;
+      var box = document.createElement('div');
+      box.id = 'p8up';
+      box.innerHTML =
+        '<div style="margin:14px 0 8px;font:900 13px Cairo,sans-serif;color:#f0dfb6">تطوير المكتب</div>' +
+        '<div class="shopgrid stagger" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+        UP.filter(function (u) { return u.group === 'office'; }).map(upCard).join('') + '</div>' +
+        '<div style="margin:14px 0 8px;font:900 13px Cairo,sans-serif;color:#f0dfb6">تطوير الكمبيوتر</div>' +
+        '<div class="shopgrid stagger" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+        UP.filter(function (u) { return u.group === 'pc'; }).map(upCard).join('') + '</div>';
+      wrap.parentNode.insertBefore(box, wrap.nextSibling);
+      Array.prototype.forEach.call(box.querySelectorAll('[data-upbuy]'), function (b) {
+        b.onclick = function () {
+          var u = UP.filter(function (x) { return x.id === b.getAttribute('data-upbuy'); })[0];
+          if (!u) return;
+          if (money() < u.price) { try { toast('العملات مش كفاية', 'bad'); } catch (e) {} return; }
+          state.coins -= u.price;
+          state.owned = state.owned || [];
+          state.owned.push(u.id);
+          try { SFX.good(); } catch (e) {}
+          try { save(); } catch (e) {}
+          try { toast('اتفعّل: ' + u.name, 'good'); } catch (e) {}
+          if (typeof CASE !== 'undefined' && CASE) addEvidence();
+          EXTRA.shop();
+        };
+      });
+    } catch (e) {}
+  };
+
+  /* ---------- ٧) تبويبات: المكتب والمتجر ---------- */
+  function tabBtn(id, label, on) {
+    return '<button class="gtab p8tab ' + (on ? 'on' : '') + '" data-p8tab="' + id + '">' + label + '</button>';
+  }
+  var _renderTabs = window.renderTabs;
+  if (typeof _renderTabs === 'function' && !_renderTabs.__p8) {
+    var rt = function () {
+      var r = _renderTabs.apply(this, arguments);
+      try {
+        var nav = document.getElementById('tabs');
+        if (!nav) return r;
+        var sc = state.screen;
+        var show = ['desk', 'board', 'accuse', 'verdict', 'office', 'shop'].indexOf(sc) >= 0;
+        nav.classList.toggle('gone', !show);
+        if (!show) return r;
+        var extra = tabBtn('office', 'المكتب', sc === 'office') + tabBtn('shop', 'المتجر', sc === 'shop');
+        nav.insertAdjacentHTML('beforeend', extra);
+        Array.prototype.forEach.call(nav.querySelectorAll('[data-p8tab]'), function (b) {
+          b.onclick = function () {
+            try { SFX.tap(); } catch (e) {}
+            var id = b.getAttribute('data-p8tab');
+            if (id === 'shop') { go('shop'); }
+            else { go('office'); }
+          };
+        });
+      } catch (e) {}
+      return r;
+    };
+    rt.__p8 = 1;
+    window.renderTabs = rt;
+    try { renderTabs = rt; } catch (e) {}
+  }
+
+  /* ---------- ٨) تبويب المكتب: القضايا المقبولة والأرشيف ---------- */
+  var _office = EXTRA.office;
+  if (typeof _office === 'function') EXTRA.office = function () {
+    _office.apply(this, arguments);
+    try {
+      var bag = document.getElementById('p7bag');
+      if (!bag) return;
+      var host = bag.parentNode;
+      if (document.getElementById('p8archive')) return;
+      var arch = readArch().slice(-8).reverse();
+      var box = document.createElement('div');
+      box.id = 'p8archive';
+      box.style.cssText = 'margin-top:10px;padding:10px 12px;border:1px solid rgba(201,162,74,.28);border-radius:12px;background:rgba(18,14,10,.72)';
+      box.innerHTML = '<div style="font:900 11px Cairo,sans-serif;color:#f0dfb6;margin-bottom:6px">القضايا المقبولة والأرشيف</div>' +
+        (has('up_slot2')
+          ? (arch.length
+            ? arch.map(function (a) { return '<div style="font:700 10px Cairo,sans-serif;color:#d8c39a;padding:3px 0">' + a.code + ' — ' + a.result + '</div>'; }).join('')
+            : '<div style="font:700 10px Cairo,sans-serif;color:#8a755a">الأرشيف فاضي — أول قضية تقفلها هتتسجل هنا.</div>')
+          : '<div style="font:700 10px Cairo,sans-serif;color:#8a755a">خزانة الملفات في المتجر بتحفظ كل قضية قفلتها هنا.</div>');
+      host.appendChild(box);
+    } catch (e) {}
+  };
+
+  /* ---------- ٩) المكتب أوسع ---------- */
+  try {
+    var _desk = window.renderDesk;
+    if (typeof _desk === 'function' && !_desk.__p8) {
+      var rd = function () {
+        var r = _desk.apply(this, arguments);
+        try {
+          if (has('up_desk')) {
+            var inner = document.querySelector('.desk-inner');
+            if (inner) inner.style.minHeight = Math.round((parseFloat(inner.style.height) || 700) * 1.4) + 'px';
+          }
+        } catch (e) {}
+        return r;
+      };
+      rd.__p8 = 1;
+      window.renderDesk = rd;
+      try { renderDesk = rd; } catch (e) {}
+    }
+  } catch (e) {}
+
+  /* ---------- ١٠) تسجيل نتيجة القضية في الأرشيف ---------- */
+  function readArch() {
+    try { return JSON.parse(localStorage.getItem('tft_archive_v8') || '[]'); } catch (e) { return []; }
+  }
+  function writeArch(list) {
+    try { localStorage.setItem('tft_archive_v8', JSON.stringify(list.slice(-40))); } catch (e) {}
+  }
+  window.TFT_ARCH = { read: readArch, write: writeArch };
+  try {
+    var _go8 = window.go;
+    if (typeof _go8 === 'function' && !_go8.__p8) {
+      var g8 = function (screen) {
+        var r = _go8.apply(this, arguments);
+        try {
+          if (screen === 'verdict' && has('up_slot2') && typeof CASE !== 'undefined' && CASE && CASE.code) {
+            var list = readArch();
+            if (!list.some(function (a) { return a.code === CASE.code; })) {
+              var won = !!(state.result && state.result.court && state.result.court.won);
+              list.push({ code: CASE.code, result: won ? 'كسبت' : 'خسرت' });
+              writeArch(list);
+            }
+          }
+        } catch (e) {}
+        return r;
+      };
+      g8.__p8 = 1;
+      window.go = g8;
+    }
+  } catch (e) {}
+})();
+
+/* =========================================================================
+   PASS8-C — الورق بيتسحب على المكتب ويقعد في مكانه
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  var KEY = 'tft_deskpos_v8';
+  function all() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function saveAll(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function caseKey() {
+    try { return (typeof CASE !== 'undefined' && CASE && (CASE.code || CASE.id)) || 'case'; } catch (e) { return 'case'; }
+  }
+  function posOf(id) {
+    var m = all()[caseKey()];
+    return m && m[id] ? m[id] : null;
+  }
+  function setPos(id, x, y) {
+    var a = all();
+    a[caseKey()] = a[caseKey()] || {};
+    a[caseKey()][id] = { x: Math.round(x * 10) / 10, y: Math.round(y) };
+    saveAll(a);
+  }
+
+  function applyPos(el) {
+    var id = el.getAttribute('data-obj');
+    if (!id) return;
+    var p = posOf(id);
+    if (!p) return;
+    el.style.right = p.x + '%';
+    el.style.top = p.y + 'px';
+    el.setAttribute('data-fixed', '1');
+    el.style.zIndex = '6';
+  }
+
+  function bind(el) {
+    if (el.__drag) return;
+    el.__drag = 1;
+    var start = null;
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button != null && e.button !== 0) return;
+      var inner = el.closest('.desk-inner');
+      if (!inner) return;
+      var r = inner.getBoundingClientRect();
+      var er = el.getBoundingClientRect();
+      start = { dx: e.clientX - er.left, dy: e.clientY - er.top, w: r.width, inner: inner, moved: false };
+      el.style.transition = 'none';
+      el.style.zIndex = '30';
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!start) return;
+      var inner = start.inner;
+      var r = inner.getBoundingClientRect();
+      var left = e.clientX - r.left - start.dx;
+      var top = e.clientY - r.top - start.dy;
+      var maxLeft = r.width - el.offsetWidth;
+      var maxTop = Math.max(0, inner.scrollHeight - el.offsetHeight - 4);
+      left = Math.max(0, Math.min(maxLeft, left));
+      top = Math.max(0, Math.min(maxTop, top));
+      var rightPct = 100 - ((left + el.offsetWidth) / r.width) * 100;
+      el.style.right = rightPct.toFixed(2) + '%';
+      el.style.top = top.toFixed(0) + 'px';
+      el.setAttribute('data-fixed', '1');
+      start.moved = true;
+      start.last = { x: rightPct, y: top };
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    function end(e) {
+      if (!start) return;
+      var st = start;
+      start = null;
+      el.style.zIndex = '';
+      try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (st.moved && st.last) {
+        setPos(el.getAttribute('data-obj'), st.last.x, st.last.y);
+        try { if (window.SFX && SFX.paper) SFX.paper(); } catch (err) {}
+        try { toast('الورقة اتحركت — هتفضل في مكانها', 'good'); } catch (err) {}
+      }
+    }
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  }
+
+  function scan() {
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll('.desk-inner .obj[data-obj]'), function (el) {
+        applyPos(el); bind(el);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('#d3row .d3-obj[data-obj]'), function (el) {
+        d3pos(el);
+      });
+      bindD3();
+    } catch (e) {}
+  }
+
+  /* ---------- مكتب الغرفة (d3): سحب حر ---------- */
+  function keyOf(el) { return 'd3:' + (el.getAttribute('data-obj') || ''); }
+  function d3pos(el) {
+    el.style.pointerEvents = 'auto';
+    el.style.touchAction = 'none';
+    var p = posOf(keyOf(el));
+    if (p && p.left != null) { el.style.left = p.left + 'px'; el.style.top = p.top + 'px'; }
+  }
+  /* بنجيب الورقة اللي تحت الإصبع مهما كان فوقها زينة أو إيد */
+  function d3under(x, y) {
+    var list = [];
+    try { list = document.elementsFromPoint(x, y) || []; } catch (e) { list = []; }
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (!el || !el.closest) continue;
+      if (!el.closest('#d3row')) continue;
+      var o = el.closest('.d3-obj[data-obj]');
+      if (o) return o;
+    }
+    return null;
+  }
+  var D3 = null;
+  function bindD3() {
+    if (window.__d3bound) return;
+    var stage = document.getElementById('stage');
+    if (!stage) return;
+    window.__d3bound = 1;
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.button != null && e.button !== 0) return;
+      var el = d3under(e.clientX, e.clientY);
+      if (!el) return;
+      var kx = 1, ky = 1;
+      try {
+        var pl = document.getElementById('d3plane');
+        if (pl && pl.offsetWidth) {
+          var pr = pl.getBoundingClientRect();
+          kx = (pr.width / pl.offsetWidth) || 1;
+          ky = (pl.offsetHeight ? (pr.height / pl.offsetHeight) : kx) || 1;
+        }
+      } catch (err) {}
+      D3 = { el: el, x: e.clientX, y: e.clientY, kx: kx, ky: ky,
+             left: parseFloat(el.style.left) || 0, top: parseFloat(el.style.top) || 0, moved: false };
+      el.style.zIndex = '50';
+      el.style.transition = 'none';
+      e.stopPropagation();
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    }, true);
+    stage.addEventListener('pointermove', function (e) {
+      if (!D3) return;
+      var dx = e.clientX - D3.x, dy = e.clientY - D3.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) D3.moved = true;
+      D3.el.style.left = Math.max(0, D3.left + dx / D3.kx).toFixed(0) + 'px';
+      D3.el.style.top = Math.max(0, D3.top + dy / D3.ky).toFixed(0) + 'px';
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    function end(e) {
+      if (!D3) return;
+      var d = D3;
+      D3 = null;
+      d.el.style.zIndex = '';
+      try { d.el.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (!d.moved) return;
+      /* السحب ميفتحش قائمة الورقة ولا يسيبلها بطاقة فوق المكتب */
+      try { e.stopPropagation(); } catch (err) {}
+      try { var gz = document.getElementById('d3gaze'); if (gz) gz.classList.remove('on'); } catch (err) {}
+      var a = all();
+      a[caseKey()] = a[caseKey()] || {};
+      a[caseKey()][keyOf(d.el)] = { left: parseFloat(d.el.style.left) || 0, top: parseFloat(d.el.style.top) || 0 };
+      saveAll(a);
+      d.el.__justDragged = Date.now();
+      window.__d3last = Date.now();
+      try { if (window.SFX && SFX.paper) SFX.paper(); } catch (err) {}
+      try { toast('الورقة اتحركت — هتفضل في مكانها', 'good'); } catch (err) {}
+    }
+    stage.addEventListener('pointerup', end, true);
+    stage.addEventListener('pointercancel', end, true);
+    /* السحب مش بيفتح الورقة */
+    function swallow(e) {
+      if (!window.__d3last || Date.now() - window.__d3last > 500) return;
+      var t = (e.target && e.target.closest) ? e.target.closest('.d3-obj') : null;
+      if (t) { e.stopPropagation(); e.preventDefault(); }
+    }
+    stage.addEventListener('click', swallow, true);
+    document.addEventListener('click', swallow, true);
+    document.addEventListener('pointerup', function (e) {
+      if (!window.__d3last || Date.now() - window.__d3last > 500) return;
+      var t = (e.target && e.target.closest) ? e.target.closest('.d3-obj') : null;
+      if (t) { e.stopPropagation(); }
+    }, true);
+  }
+
+  /* كل ما المكتب يتعاد رسمه، بنرجّع الأماكن اللي اللاعب حطها */
+  try {
+    var st = document.getElementById('stage');
+    if (st && !st.__p8c) {
+      st.__p8c = 1;
+      new MutationObserver(function () { scan(); }).observe(st, { childList: true, subtree: true });
+    }
+  } catch (e) {}
+  setTimeout(scan, 1200);
+
+  /* زر صغير لترتيب الورق تاني زي الأصل */
+  function resetBtn() {
+    try {
+      if (document.getElementById('p8reset')) return;
+      var host = document.getElementById('dock') || document.getElementById('frame');
+      if (!host) return;
+      var b = document.createElement('button');
+      b.id = 'p8reset';
+      b.textContent = 'رتّب الورق';
+      b.style.cssText = 'position:absolute;left:8px;bottom:8px;z-index:60;padding:5px 10px;border-radius:9px;' +
+        'border:1px solid rgba(201,162,74,.45);background:rgba(14,11,8,.85);color:#e6c478;font:900 10px Cairo,sans-serif';
+      b.onclick = function () {
+        try {
+          var a = all();
+          delete a[caseKey()];
+          saveAll(a);
+          if (typeof renderDesk === 'function') renderDesk();
+          try { toast('الورق رجع لترتيبه', 'good'); } catch (e) {}
+        } catch (e) {}
+      };
+      host.appendChild(b);
+    } catch (e) {}
+  }
+  setTimeout(resetBtn, 1500);
+
+  window.TFT_DRAG = { scan: scan, posOf: posOf };
+})();
+
+/* ===================== PASS 8d: نصوص ناقصة ===================== */
+(function () {
+  'use strict';
+  try {
+    if (typeof S === 'object' && S) {
+      if (!S['dock.suspects']) S['dock.suspects'] = 'ملف المتهمين';
+      if (!S['dock.files']) S['dock.files'] = 'ملف الأوراق';
+    }
+  } catch (e) {}
 })();
 
 </script>
