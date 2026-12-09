@@ -1252,7 +1252,7 @@ header{box-shadow:0 1px 0 var(--hair)}
   background:linear-gradient(160deg, rgba(200,230,255,.16), rgba(200,230,255,0) 62%)}
 </style>
 </head>
-<body>
+<body><div id="p9boot" style="position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#0d0a07;color:#e8d9b5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;font:800 15px/1.7 Cairo,system-ui,sans-serif;direction:rtl"><div>بيتحمّل…</div><div style="font:700 11px/1.4 Cairo,system-ui,sans-serif;color:#9a8a6c">الأثر الأخير</div></div>
 <div id="frame">
 <div id="app">
   <div class="noise"></div>
@@ -3420,7 +3420,7 @@ const S = {
 
   /* ---- tabs ---- */
   'tab.desk':      ['المكتب', 'Desk', 'Bureau', 'Escritorio'],
-  'tab.office':    ['المكتب والقضايا', 'Office', 'Bureau', 'Oficina'],
+  'tab.office':    ['القضايا', 'Office', 'Bureau', 'Oficina'],
   'tab.shop':      ['المتجر', 'Shop', 'Boutique', 'Tienda'],
   'tab.board':     ['السبورة', 'Board', 'Tableau', 'Tablero'],
   'tab.suspects':  ['المتهمون', 'Suspects', 'Suspects', 'Sospechosos'],
@@ -4679,7 +4679,7 @@ function toggleFullscreen() {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const byId = id => CASE.items.find(i => i.id === id);
-const SAVE_KEY = 'finaltrace.v3';
+const SAVE_KEY = 'finaltrace.v3-e';
 
 const state = {
   screen: 'desk',        // desk | board | accuse | court | verdict | menu | shop | missions | cctv | settings
@@ -5187,7 +5187,7 @@ function openNotebook() {
   if (window.d3ExitFree) window.d3ExitFree();
   const L = (a, b, c, d) => (typeof A === 'function') ? A(a, b, c, d) : a;
   const code = (typeof CASE !== 'undefined' && CASE && CASE.code) ? CASE.code : 'x';
-  const key = 'tft_nb_' + code;
+  const key = 'tft_nb_-e' + code;
   let val = '';
   try { val = localStorage.getItem(key) || ''; } catch (e) {}
   const wrap = document.getElementById('d3wrap');
@@ -6820,7 +6820,7 @@ boot();
   state.chalk = state.chalk || {};
   state.snakeBest = state.snakeBest || 0;
   try {
-    const raw = localStorage.getItem('finaltrace.v3r');
+    const raw = localStorage.getItem('finaltrace.v3r-e');
     if (raw) {
       const s = JSON.parse(raw);
       state.pins = s.pins || {}; state.placed = s.placed || {};
@@ -6830,7 +6830,7 @@ boot();
   const _save0 = save;
   save = function () {
     try {
-      localStorage.setItem('finaltrace.v3r', JSON.stringify({
+      localStorage.setItem('finaltrace.v3r-e', JSON.stringify({
         pins: state.pins, placed: state.placed, chalk: state.chalk, snakeBest: state.snakeBest
       }));
     } catch (e) {}
@@ -12683,7 +12683,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
     hall: '<svg class="eu-i" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11" fill="none" stroke="#e6c478" stroke-width="1.6"/><path d="M9 20v-6h6v6" fill="none" stroke="#e6c478" stroke-width="1.6"/></svg>'
   };
 
-  var KEY = 'finaltrace.ending.v1';
+  var KEY = 'finaltrace.ending.v1-e';
   var END = { retired: false, seen: false, t0: 0, raf: 0, playing: false, fixed: null, debug: false };
   try {
     var raw = localStorage.getItem(KEY);
@@ -13385,7 +13385,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
    ========================================================================= */
 (function () {
   'use strict';
-  var KEY = 'tft_career_v6';
+  var KEY = 'tft_career_v6-e';
   var C = { introSeen: false, cineSeen: false, started: false, level: 0, fame: 0, money: 0, solved: 0, offers: [], lastCase: '', counted: {} };
   try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) if (k in C) C[k] = o[k]; } } catch (e) {}
   function saveC() { try { localStorage.setItem(KEY, JSON.stringify(C)); } catch (e) {} }
@@ -13668,11 +13668,11 @@ s100: 'خلاص، أنا هقول كل حاجة.'
   /* ---------------- الإعدادات ---------------- */
   function prefs() {
     var p = { quality: 'high', voices: 'on', music: 'on', fit: 1 };
-    try { var r = localStorage.getItem('tft_prefs6'); if (r) { var o = JSON.parse(r); for (var k in o) if (k in p) p[k] = o[k]; } } catch (e) {}
+    try { var r = localStorage.getItem('tft_prefs6-e'); if (r) { var o = JSON.parse(r); for (var k in o) if (k in p) p[k] = o[k]; } } catch (e) {}
     return p;
   }
   function setPrefs(p) {
-    try { localStorage.setItem('tft_prefs6', JSON.stringify(p)); } catch (e) {}
+    try { localStorage.setItem('tft_prefs6-e', JSON.stringify(p)); } catch (e) {}
     var q = p.quality === 'low' ? 'low' : (p.quality === 'mid' ? 'mid' : 'high');
     document.body.classList.remove('tft-q-high', 'tft-q-mid', 'tft-q-low', 'tft-lite');
     document.body.classList.add('tft-q-' + q);
@@ -14658,7 +14658,7 @@ window.FILM_AUDIO_DATA = {"txt": {"باسم كلية الحقوق، أبارك �
   }
   function voicesOn() {
     try {
-      var r = localStorage.getItem('tft_prefs6');
+      var r = localStorage.getItem('tft_prefs6-e');
       if (r) { var o = JSON.parse(r); if (o && o.voices === 'off') return false; }
     } catch (e) {}
     return true;
@@ -16137,7 +16137,7 @@ window.L4_NAME = {"كريم": "Karim", "سامي": "Sami", "رجب": "Ragab", "�
   function isEn() { try { return state && state.lang === 'en'; } catch (e) { return false; } }
   function A(ar, en) { return isEn() ? en : ar; }
   function C() { try { return window.TFT_CAREER ? TFT_CAREER.get() : null; } catch (e) { return null; } }
-  function saveC() { try { localStorage.setItem('tft_career_v6', JSON.stringify(C())); } catch (e) {} }
+  function saveC() { try { localStorage.setItem('tft_career_v6-e', JSON.stringify(C())); } catch (e) {} }
   function tap() { try { if (window.SFX && SFX.tap) SFX.tap(); } catch (e) {} }
   function retiredNow() {
     try { if (window.END && END.retired) return true; } catch (e) {}
@@ -16147,7 +16147,7 @@ window.L4_NAME = {"كريم": "Karim", "سامي": "Sami", "رجب": "Ragab", "�
   function stageEl() { return document.getElementById('stage'); }
 
   /* القضية اللي في الشنطة — مفتاح خاص بينا، عشان محفوظ اللعبة ميمسحوش */
-  var BAG_KEY = 'tft_casebag_v7';
+  var BAG_KEY = 'tft_casebag_v7-e';
   function readBag() {
     var o = {};
     try { o = JSON.parse(localStorage.getItem(BAG_KEY) || '{}') || {}; } catch (e) { o = {}; }
@@ -17651,10 +17651,10 @@ window.TFT_CLIPS = {"clerk1": {"t": "القضية رقم مية وأربعة. ا
 
   /* ---------- ١٠) تسجيل نتيجة القضية في الأرشيف ---------- */
   function readArch() {
-    try { return JSON.parse(localStorage.getItem('tft_archive_v8') || '[]'); } catch (e) { return []; }
+    try { return JSON.parse(localStorage.getItem('tft_archive_v8-e') || '[]'); } catch (e) { return []; }
   }
   function writeArch(list) {
-    try { localStorage.setItem('tft_archive_v8', JSON.stringify(list.slice(-40))); } catch (e) {}
+    try { localStorage.setItem('tft_archive_v8-e', JSON.stringify(list.slice(-40))); } catch (e) {}
   }
   window.TFT_ARCH = { read: readArch, write: writeArch };
   try {
@@ -17686,7 +17686,7 @@ window.TFT_CLIPS = {"clerk1": {"t": "القضية رقم مية وأربعة. ا
 (function () {
   'use strict';
 
-  var KEY = 'tft_deskpos_v8';
+  var KEY = 'tft_deskpos_v8-e';
   function all() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
   function saveAll(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
   function caseKey() {
@@ -17918,7 +17918,7 @@ window.TFT_CLIPS = {"clerk1": {"t": "القضية رقم مية وأربعة. ا
 /* ===================== PASS 9b: القوائم بتتشال وبترجع + البداية على القائمة الرئيسية ===================== */
 (function () {
   'use strict';
-  var KEY = 'tft_uihide_v9';
+  var KEY = 'tft_uihide_v9-e';
   function hidden() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
   function setHidden(v) { try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {} }
 
@@ -18010,7 +18010,7 @@ window.TFT_CLIPS = {"clerk1": {"t": "القضية رقم مية وأربعة. ا
     up_cctv: '<svg viewBox="0 0 60 60" width="52" height="52"><ellipse cx="30" cy="54" rx="16" ry="4" fill="#000" opacity=".28"/><rect x="12" y="18" width="34" height="16" rx="6" fill="#2a3038" stroke="#151a1f" transform="rotate(-12 29 26)"/><circle cx="44" cy="22" r="5" fill="#0f1216"/><circle cx="44" cy="22" r="2" fill="#c94a4a"/><rect x="26" y="32" width="4" height="14" fill="#3a424a"/></svg>'
   };
   var LABEL = { up_coffee: 'ماكينة قهوة', up_chair: 'كرسي مريح', up_desk: 'مكتب أوسع', up_slot2: 'خزانة الملفات', up_calls: 'تليفون شغل', up_lab: 'أدوات معمل', up_cctv: 'كاميرا مراقبة' };
-  var POSKEY = 'tft_deskpos_v8';
+  var POSKEY = 'tft_deskpos_v8-e';
 
   function owned() {
     try { return ((typeof state !== 'undefined' && state && state.owned)) ? state.owned.filter(function (x) { return String(x).indexOf('up_') === 0; }) : []; }
@@ -18185,17 +18185,17 @@ window.TFT_CLIPS = {"clerk1": {"t": "القضية رقم مية وأربعة. ا
   } catch (e) {}
   if (weak) {
     try {
-      var raw = localStorage.getItem('tft_prefs6');
+      var raw = localStorage.getItem('tft_prefs6-e');
       var p = raw ? JSON.parse(raw) : {};
       if (!p || typeof p !== 'object') p = {};
       if (!p.quality) {
         p.quality = 'low';
-        localStorage.setItem('tft_prefs6', JSON.stringify(p));
+        localStorage.setItem('tft_prefs6-e', JSON.stringify(p));
       }
     } catch (e) {}
     setInterval(function () {
       try {
-        var raw2 = localStorage.getItem('tft_prefs6');
+        var raw2 = localStorage.getItem('tft_prefs6-e');
         var p2 = raw2 ? JSON.parse(raw2) : {};
         if (p2 && p2.quality === 'low') {
           if (!document.body.classList.contains('tft-lite')) document.body.classList.add('tft-lite');
@@ -18287,6 +18287,196 @@ window.TFT_CLIPS = {"clerk1": {"t": "القضية رقم مية وأربعة. ا
   } catch (e3) {}
 })();
 
+/* ===================== PASS 9h: صوت حقيقي على أي موبايل — سياق صوت من أول لمسة ===================== */
+(function () {
+  'use strict';
+  var ctx = null, master = null, an = null;
+
+  function ensure() {
+    try {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = 1;
+        an = ctx.createAnalyser();
+        an.fftSize = 2048;
+        master.connect(an);
+        an.connect(ctx.destination);
+        window.__tftCtx = ctx;
+        window.__tftMaster = master;
+        window.__tftAnalyser = an;
+      }
+      if (ctx.state === 'suspended') { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); }
+      return ctx;
+    } catch (e) { return null; }
+  }
+  window.__tftEnsureAudio = ensure;
+
+  /* أي ملف صوت في اللعبة يعدّي على سياق الصوت بعد ما السياق يشتغل */
+  try {
+    var origPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      try {
+        if (ctx && ctx.state === 'running' && !this.__tftRouted) {
+          try { var src = ctx.createMediaElementSource(this); src.connect(master); this.__tftRouted = 1; } catch (e0) {}
+        }
+        if (typeof state !== 'undefined' && state) { this.muted = !!state.muted; }
+      } catch (e1) {}
+      return origPlay.apply(this, arguments);
+    };
+  } catch (e2) {}
+
+  /* أول لمسة حقيقية = إنشاء السياق؛ وكل لمسة بعدها بتعمل resume */
+  ['pointerdown', 'touchstart', 'mousedown', 'click', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function () { ensure(); }, true);
+  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) ensure(); });
+
+  /* مفتاح صوت ظاهر على القائمة الرئيسية */
+  function label() {
+    var m = false;
+    try { m = !!(typeof state !== 'undefined' && state && state.muted); } catch (e) {}
+    var on = ctx && ctx.state === 'running' && !m;
+    return m ? 'الصوت مقفول — دوس للتشغيل' : (on ? 'الصوت شغال' : 'دوس لتشغيل الصوت');
+  }
+  function toggle() {
+    try {
+      ensure();
+      var running = !!(ctx && ctx.state === 'running');
+      var mutedNow = !!(typeof state !== 'undefined' && state && state.muted);
+      var wantOn = mutedNow ? true : running;
+      if (typeof state !== 'undefined' && state) {
+        state.muted = !wantOn;
+        try { if (typeof save === 'function') save(); } catch (e0) {}
+      }
+      if (master) master.gain.value = (state && state.muted) ? 0 : 1;
+      try { Array.prototype.forEach.call(document.querySelectorAll('audio,video'), function (m) { m.muted = !!(state && state.muted); }); } catch (e3) {}
+      try {
+        if (state && state.muted && window.speechSynthesis) window.speechSynthesis.cancel();
+      } catch (e1) {}
+    } catch (e2) {}
+    paint();
+  }
+  function paint() {
+    var b = document.getElementById('p9snd');
+    if (b) { b.textContent = label(); b.setAttribute('aria-pressed', (ctx && ctx.state === 'running') ? 'true' : 'false'); }
+  }
+  function mount() {
+    if (document.getElementById('p9snd')) return true;
+    var host = document.getElementById('stage') || document.body;
+    if (!host) return false;
+    var b = document.createElement('button');
+    b.id = 'p9snd';
+    b.type = 'button';
+    b.textContent = label();
+    b.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:9999;padding:9px 13px;border-radius:12px;' +
+      'border:1px solid rgba(232,196,120,.55);background:rgba(20,16,10,.82);color:#f0d9a8;' +
+      'font:800 12px/1.2 Cairo,system-ui,sans-serif;touch-action:manipulation';
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); toggle(); }, true);
+    b.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); ensure(); }, true);
+    host.appendChild(b);
+    return true;
+  }
+  mount();
+  setInterval(function () { mount(); paint(); }, 1200);
+  window.TFT_SOUND_BTN = { toggle: toggle, label: label };
+})();
+
+/* ===================== PASS 9i: بار علوي بلا فيضان + مكتب مفتوح فيه تصرف ===================== */
+(function () {
+  'use strict';
+  var st = document.createElement('style');
+  st.id = 'p9i-css';
+  st.textContent = [
+    /* بار القائمة الرئيسية بيفيض على الشاشة ويغطي المشهد — بنخفيه، القائمة عندها أزرارها */
+    '#tabs.p9m6hide{display:none!important}',
+    '#tabs::before,#tabs::after,#tabs.glassbar::after{display:none!important;content:none!important;width:0!important}',
+    '#tabs.glassbar{display:block!important;height:auto!important;min-height:34px!important;max-height:74px!important;overflow:hidden!important;padding:3px 6px 4px!important}',
+    /* بار الغرف على أي شاشة: سطر واحد، مفيش فيضان أفقي */
+    '#tabs{box-sizing:border-box!important;max-width:100%!important;overflow:hidden!important;height:auto!important;min-height:30px!important}',
+    '#tabs .roombar{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;overflow:hidden!important;max-width:100%!important}',
+    '#tabs .rbtn{flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:10.5px!important;padding:5px 3px!important}',
+    '#tabs .rbtn .lbl{overflow:hidden!important;text-overflow:ellipsis!important}',
+    '#tabs .subtabs{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;max-width:100%!important}',
+    '#tabs .stab{flex:0 0 auto!important;white-space:nowrap!important}',
+    '#p9go{display:block;margin:10px auto 0;padding:11px 18px;border-radius:12px;border:1px solid rgba(232,196,120,.55);' +
+      'background:linear-gradient(180deg,#2f9e5a,#1f6d3c);color:#f2fff6;font:800 13px/1.2 Cairo,system-ui,sans-serif;touch-action:manipulation}'
+  ].join('\n');
+  document.head.appendChild(st);
+
+  function screen() { try { return (typeof state !== 'undefined' && state) ? state.screen : null; } catch (e) { return null; } }
+
+  /* ١) البار فوق القائمة الرئيسية مش بيتعرض خالص */
+  function tidyNav() {
+    var nav = document.getElementById('tabs');
+    if (!nav) return;
+    var s = screen();
+    if (s === 'start' || s === 'cinema') nav.classList.add('p9m6hide');
+    else nav.classList.remove('p9m6hide');
+  }
+
+  /* ٢) المكتب فاضي؟ يبقى فيه زرار واضح يوديه على التليفون بدل شاشة ميتة */
+  function officeCta() {
+    var s = screen();
+    var existing = document.getElementById('p9go');
+    if (s !== 'office') { if (existing) existing.remove(); return; }
+    var hasCase = false;
+    try { hasCase = !!(typeof CASE !== 'undefined' && CASE && state && state.caseOpened); } catch (e) {}
+    if (hasCase) { if (existing) existing.remove(); return; }
+    if (existing) return;
+    var b = document.createElement('button');
+    b.id = 'p9go';
+    b.type = 'button';
+    b.textContent = 'افتح التليفون واقبل قضية';
+    b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:64px;z-index:9998;' +
+      'padding:11px 18px;border-radius:12px;border:1px solid rgba(232,196,120,.55);' +
+      'background:linear-gradient(180deg,#2f9e5a,#1f6d3c);color:#f2fff6;font:800 13px/1.2 Cairo,system-ui,sans-serif;' +
+      'touch-action:manipulation;box-shadow:0 8px 22px #0008';
+    var host = document.body;
+    function goPhone(ev) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      try { if (typeof go === 'function') go('phone'); else if (typeof state !== 'undefined') state.screen = 'phone'; } catch (e) {}
+    }
+    b.addEventListener('click', goPhone, true);
+    b.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); }, true);
+    b.addEventListener('touchstart', function (ev) { ev.stopPropagation(); }, true);
+    host.appendChild(b);
+  }
+
+  setInterval(function () { tidyNav(); officeCta(); }, 400);
+  setTimeout(function () { tidyNav(); officeCta(); }, 60);
+  window.TFT_UI9I = { tidyNav: tidyNav, officeCta: officeCta };
+})();
+
+/* ===================== PASS 9j: شاشة تحميل + إخفاء الغطاء أول ما اللعبة تجهز ===================== */
+(function () {
+  'use strict';
+  var boot = document.getElementById('p9boot');
+  if (!boot) return;
+  var done = false;
+  function hide() {
+    if (done) return; done = true;
+    try {
+      boot.style.transition = 'opacity .25s ease';
+      boot.style.opacity = '0';
+      setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, 320);
+    } catch (e) { try { boot.parentNode.removeChild(boot); } catch (e2) {} }
+  }
+  function ready() {
+    try {
+      if (typeof state === 'undefined' || !state) return false;
+      var stage = document.getElementById('stage');
+      if (!stage || !stage.children.length) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+  var iv = setInterval(function () { if (ready()) { clearInterval(iv); hide(); } }, 120);
+  setTimeout(function () { clearInterval(iv); hide(); }, 12000);
+  document.addEventListener('pointerdown', function () { if (ready()) hide(); }, true);
+})();
+
 /* =========================================================================
    PASS7-END — نسخة اختبار النهاية: ١٠٠ قضية محلولة من أول ما تفتح
    ========================================================================= */
@@ -18299,7 +18489,7 @@ window.TFT_CLIPS = {"clerk1": {"t": "القضية رقم مية وأربعة. ا
       if (state.closed !== 100) state.closed = 100;
       state.retired = false; state.unlimited = false;
       if (window.END) { END.retired = false; END.seen = false; }
-      try { localStorage.removeItem('finaltrace.ending.v1'); } catch (e) {}
+      try { localStorage.removeItem('finaltrace.ending.v1-e'); } catch (e) {}
     } catch (e) {}
   }
 
