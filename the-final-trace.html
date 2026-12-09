@@ -9553,6 +9553,11 @@ s100: 'خلاص، أنا هقول كل حاجة.'
     { name: 'شاليه مصيف', room: 'غرفة النوم', group: 'outdoor' }
   ];
 
+  /* EN template switch: Arabic bank untouched, English built only when the language is English */
+  function EN_ON(){ try { return typeof state !== 'undefined' && state && state.lang === 'en'; } catch(e){ return false; } }
+  function TX(ar, en){ return EN_ON() ? en : ar; }
+  function L4P(t){ try { if (EN_ON() && window.L4 && window.L4.s) return window.L4.s(t); } catch(e){} return t; }
+
   var MOTIVES = [
     { id: 'money', label: 'المال والشراكة', hint: 'شريك عايز يخرج بفلوس' },
     { id: 'debt', label: 'دين متأخر', hint: 'قرض مش عارف يسدده' },
@@ -10056,21 +10061,21 @@ s100: 'خلاص، أنا هقول كل حاجة.'
     var fiberOn = pick(['حلقة الباب', 'كرسي المكتب', 'حرف الطرابيزة', 'مقبض الأداة', 'الشباك']);
 
     var traceFacts = traces.map(function (tr0) { var id = tr0.id; return (function (id) {
-      if (id === 'prints') return { id: id, name: 'بصمة', short: 'بصمة إبهام على ' + printOn,
-        kv: [['البصمة', 'إبهام يمين — كاملة وواضحة على ' + printOn], ['المقارنة', 'مطابقة لبصمات ' + C.name + ' المسجلة في ملف قديم']],
-        text: 'البصمة على ' + printOn + ' بتاعة ' + C.name + ' بالظبط.' };
-      if (id === 'hair') return { id: id, name: 'شعر', short: 'شعرتين بجذور في إيد الضحية',
-        kv: [['الشعر', 'شعرتين بجذور، لونهم ' + hairName(C.look.hair)], ['المقارنة', 'مش بتاع الضحية (شعره ' + hairName(victimLook.hair) + ') — مطابق لـ ' + C.name]],
-        text: 'الشعر اللي في إيد الضحية لونه ' + hairName(C.look.hair) + '، وده لون شعر ' + C.name + ' مش شعر الضحية.' };
-      if (id === 'fiber') return { id: id, name: 'ألياف', short: 'ألياف لون ' + C.coat + ' على ' + fiberOn,
-        kv: [['الألياف', 'قماش لونه ' + C.coat + ' عالق في ' + fiberOn], ['المقارنة', 'نفس قماش المعطف اللي لابسه ' + C.name]],
-        text: 'ألياف لون ' + C.coat + ' في ' + fiberOn + '، و' + C.name + ' هو اللي لابس المعطف ده.' };
-      if (id === 'shoe') return { id: id, name: 'أثر جزمة', short: 'أثر جزمة مقاس ' + N(C.shoe) + ' في ' + room,
-        kv: [['الأثر', 'أثر جزمة مقاس ' + N(C.shoe) + '، نقش نعل مستورد'], ['المقارنة', 'مقاس ' + N(C.shoe) + ' موجود في ملف واحد بس من الأربعة']],
-        text: 'أثر الجزمة مقاس ' + N(C.shoe) + '، والمقاس ده في ملف ' + C.name + ' بس.' };
-      if (id === 'blood') return { id: id, name: 'دم', short: 'قطرات دم بفصيلة ' + C.blood,
-        kv: [['الدم', 'قطرات على الأرض بفصيلة ' + C.blood], ['المقارنة', 'الضحية فصيلته ' + victim.blood + ' — يعني الدم ده مش بتاعه']],
-        text: 'الدم على الأرض فصيلته ' + C.blood + '، و' + C.name + ' فصيلته ' + C.blood + '.' };
+      if (id === 'prints') return { id: id, name: 'بصمة', short: TX('بصمة إبهام على ' + printOn, 'Thumb print on ' + L4P(printOn)),
+        kv: [['البصمة', TX('إبهام يمين — كاملة وواضحة على ' + printOn, 'Right thumb — complete and clear on ' + L4P(printOn))], ['المقارنة', TX('مطابقة لبصمات ' + C.name + ' المسجلة في ملف قديم', 'matches the prints of ' + C.name + ' on an old file')]],
+        text: TX('البصمة على ' + printOn + ' بتاعة ' + C.name + ' بالظبط.', 'The print on ' + L4P(printOn) + ' belongs to ' + C.name + '.') };
+      if (id === 'hair') return { id: id, name: 'شعر', short: TX('شعرتين بجذور في إيد الضحية', 'Two hairs with roots in the victim hand'),
+        kv: [['الشعر', TX('شعرتين بجذور، لونهم ' + hairName(C.look.hair), 'Two hairs with roots, colour ' + L4P(hairName(C.look.hair)))], ['المقارنة', TX('مش بتاع الضحية (شعره ' + hairName(victimLook.hair) + ') — مطابق لـ ' + C.name, 'not the victim (hair ' + L4P(hairName(victimLook.hair)) + ') — matches ' + C.name)]],
+        text: TX('الشعر اللي في إيد الضحية لونه ' + hairName(C.look.hair) + '، وده لون شعر ' + C.name + ' مش شعر الضحية.', 'The hair in the victim hand is ' + L4P(hairName(C.look.hair)) + ', which is the hair colour of ' + C.name + ', not the victim.') };
+      if (id === 'fiber') return { id: id, name: 'ألياف', short: TX('ألياف لون ' + C.coat + ' على ' + fiberOn, L4P(C.coat) + ' fibres on ' + L4P(fiberOn)),
+        kv: [['الألياف', TX('قماش لونه ' + C.coat + ' عالق في ' + fiberOn, L4P(C.coat) + ' cloth caught in ' + L4P(fiberOn))], ['المقارنة', TX('نفس قماش المعطف اللي لابسه ' + C.name, 'the same cloth as the coat ' + C.name + ' is wearing')]],
+        text: TX('ألياف لون ' + C.coat + ' في ' + fiberOn + '، و' + C.name + ' هو اللي لابس المعطف ده.', L4P(C.coat) + ' fibres in ' + L4P(fiberOn) + ', and ' + C.name + ' is the one wearing that coat.') };
+      if (id === 'shoe') return { id: id, name: 'أثر جزمة', short: TX('أثر جزمة مقاس ' + N(C.shoe) + ' في ' + room, 'Shoe print, size ' + N(C.shoe) + ' in ' + L4P(room)),
+        kv: [['الأثر', TX('أثر جزمة مقاس ' + N(C.shoe) + '، نقش نعل مستورد', 'Shoe print, size ' + N(C.shoe) + ', imported sole pattern')], ['المقارنة', TX('مقاس ' + N(C.shoe) + ' موجود في ملف واحد بس من الأربعة', 'size ' + N(C.shoe) + ' is on only one of the four files')]],
+        text: TX('أثر الجزمة مقاس ' + N(C.shoe) + '، والمقاس ده في ملف ' + C.name + ' بس.', 'The shoe print is size ' + N(C.shoe) + ', and that size is on the file of ' + C.name + ' only.') };
+      if (id === 'blood') return { id: id, name: 'دم', short: TX('قطرات دم بفصيلة ' + C.blood, 'Blood drops, type ' + C.blood),
+        kv: [['الدم', TX('قطرات على الأرض بفصيلة ' + C.blood, 'Drops on the floor, type ' + C.blood)], ['المقارنة', TX('الضحية فصيلته ' + victim.blood + ' — يعني الدم ده مش بتاعه', 'the victim is ' + victim.blood + ' — so this blood is not the victim')]],
+        text: TX('الدم على الأرض فصيلته ' + C.blood + '، و' + C.name + ' فصيلته ' + C.blood + '.', 'The blood on the floor is type ' + C.blood + ', and ' + C.name + ' is type ' + C.blood + '.') };
       var idText = {
         'موبايل': 'موبايل مقفول، والرقم اللي جواه رقم ' + C.name + ' (' + C.phone + ')',
         'نظارة': 'نظارة طبية، والمقاس في الروشتة باسم ' + C.name,
@@ -10081,9 +10086,9 @@ s100: 'خلاص، أنا هقول كل حاجة.'
         'محفظة': 'محفظة فيها كارنيه باسم ' + C.name,
         'ساعة': 'ساعة على وشها محفور «لـ ' + C.name + '»'
       };
-      return { id: 'forgot', name: forgotObj.n, short: forgotObj.n + ' ' + (forgotObj.f ? 'اتنسيت' : 'اتنسى') + ' في ' + forgotWhere,
-        kv: [['الحاجة', idText[forgotObj.n]], ['مكانها', forgotWhere]],
-        text: forgotObj.n + ' ' + (forgotObj.f ? 'اتنسيت' : 'اتنسى') + ' في ' + room + '، و' + (forgotObj.f ? 'عليها' : 'عليه') + ' اسم ' + C.name + '.' };
+      return { id: 'forgot', name: forgotObj.n, short: TX(forgotObj.n + ' ' + (forgotObj.f ? 'اتنسيت' : 'اتنسى') + ' في ' + forgotWhere, L4P(forgotObj.n) + ' was left ' + L4P(forgotWhere)),
+        kv: [['الحاجة', TX(idText[forgotObj.n], L4P(idText[forgotObj.n]))], ['مكانها', TX(forgotWhere, L4P(forgotWhere))]],
+        text: TX(forgotObj.n + ' ' + (forgotObj.f ? 'اتنسيت' : 'اتنسى') + ' في ' + room + '، و' + (forgotObj.f ? 'عليها' : 'عليه') + ' اسم ' + C.name + '.', L4P(forgotObj.n) + ' was left in ' + L4P(room) + ', with the name ' + C.name + '.') };
     })(id); });
 
     /* ---- الشهود ---- */
@@ -10340,9 +10345,9 @@ s100: 'خلاص، أنا هقول كل حاجة.'
       ] });
 
     push({ id: 'photo_camera', kind: 'photo', tab: 'scene', art: 'camera',
-      label: 'أداة الجريمة', title: weaponFound ? 'أداة الجريمة — ' + weaponObj : 'أداة الجريمة — مش موجودة',
+      label: 'أداة الجريمة', title: weaponFound ? TX('أداة الجريمة — ' + weaponObj, 'Murder weapon — ' + L4P(weaponObj)) : TX('أداة الجريمة — مش موجودة', 'Murder weapon — not found'),
       sub: 'مسرح الجريمة — ' + P.short, chip: 'صورة',
-      snip: weaponFound ? weaponObj + ' اتلقى ' + weaponWhere + '.' : 'الأداة مش موجودة في المكان.',
+      snip: weaponFound ? TX(weaponObj + ' اتلقى ' + weaponWhere + '.', L4P(weaponObj) + ' was found ' + L4P(weaponWhere) + '.') : TX('الأداة مش موجودة في المكان.', 'The weapon is not at the scene.'),
       body: weaponFound ? [
         { t: 'kv', k: 'الأداة', v: weaponObj },
         { t: 'kv', k: 'مكانها', v: weaponWhere },
@@ -11365,48 +11370,52 @@ s100: 'خلاص، أنا هقول كل حاجة.'
   }
 
   /* أكتر من ١٢٠ تدخل عشوائي، كله من القضية الحالية */
+  function ENON(){ try { return typeof state !== 'undefined' && state && state.lang === 'en'; } catch (e) { return false; } }
+  function TX(a, b){ return ENON() ? b : a; }
+  function LP(t){ try { if (ENON() && window.L4 && window.L4.s) return window.L4.s(t); } catch (e) {} return t; }
+
   var KINDS = ['تحديث', 'ملاحظة', 'تنبيه', 'سؤال', 'تحذير'];
   function interventions() {
     var f = facts(), T = f.T, sus = f.sus, seed = h32((f.C.code || '') + 'iv');
     var names = sus.map(function (s) { return s.label; });
     var tpl = [
-      'المساعد في ' + (T.place || 'المكان') + '، بيسأل الجيران عن ' + (T.tDeath || 'وقت الوفاة') + '.',
-      'وصل تقرير: ' + (names[0] || 'المتهم') + ' كان في ' + (T.place || 'المكان') + ' قبل الحادثة بساعة.',
-      'المساعد طلب كشف المكالمات، ' + (T.tCall || '') + ' فيه رقم متكرر.',
-      'الجيران قالوا إنهم سمعوا صوت خلاف في ' + (T.tDeath || 'الوقت ده') + '.',
-      'المساعد بيقول إن باب المكان كان مفتوح من غير كسر.',
-      'وصلت صورة من كاميرا الشارع، محتاجة مراجعة.',
-      'المساعد خلص المراجعة: مفيش بصمات جديدة على الأداة.',
-      'تنبيه: ' + (names[1] || 'شاهد') + ' غيّر كلامه في المكالمة التانية.',
-      'المساعد رجع من بيت ' + (names[0] || 'المتهم') + '، الباب مقفول من يومين.',
-      'سؤال من المساعد: نطلب إذن تفتيش ولا نكمل بالورق اللي معانا؟',
-      'المساعد لقى إيصال في الزبالة قصاد المكان، ' + (T.tDeath || '') + ' بالظبط.',
-      'تحذير: في حد بيراقب المكتب من الشارع من الصبح.',
-      'المساعد قال إن ' + (names[2] || 'شاهد') + ' كان بيشتغل في نفس الشارع.',
-      'وصل تقرير المعمل: ' + ((T.traces || []).length ? 'آثار مطابقة لملف القضية.' : 'مفيش آثار مطابقة.'),
-      'المساعد طلب نسخة من تقرير الطبيب الشرعي.',
-      'الشاهد الجديد بيقول إنه شاف عربية واقفة ' + (T.tEntry || '') + '.',
-      'المساعد خلص المراجعة، محتاج توقيعك على المحضر.',
-      'المكتب استلم خطاب من النيابة بخصوص القضية.',
-      'المساعد بيقول إن كاميرا المدخل كانت متعطلة ' + (T.tDeath || 'الوقت ده') + '.',
-      'وصلت ملاحظة: نفس الأداة اتذكرت في قضية قديمة.',
-      'المساعد عايز يعرف: نكلم الشاهد تاني ولا نسيبه؟',
-      'الشاهد ' + (names[0] || 'الأول') + ' طلب محامي قبل الاستجواب.',
-      'المساعد لقى شهادة ميلاد في درج المكتب.',
-      'تنبيه: ميعاد الجلسة اتقدّم يوم.',
-      'المساعد رجع بتقرير: الطريق من مكانه للمكان ' + N(3 + (seed % 20)) + ' دقايق.',
-      'وصل فاكس من المستشفى بخصوص وقت الوفاة.',
-      'المساعد بيقول إن ' + (names[3] || 'متهم') + ' سأل عن القضية في القسم.',
-      'ملاحظة: في حد اتصل بالمكتب وسأل عنك، رفض يسيب اسمه.',
-      'المساعد محتاج عربية تانية، الأولانية عطلت.',
-      'وصل تقرير: في كيس أسود في سلة الزبالة قصاد العمارة.'
+      TX('المساعد في ' + (T.place || 'المكان') + '، بيسأل الجيران عن ' + (T.tDeath || 'وقت الوفاة') + '.', 'The assistant is at ' + LP(T.place || 'the place') + ', asking the neighbours about ' + (T.tDeath || 'the time of death') + '.'),
+      TX('وصل تقرير: ' + (names[0] || 'المتهم') + ' كان في ' + (T.place || 'المكان') + ' قبل الحادثة بساعة.', 'A report came in: ' + (names[0] || 'the suspect') + ' was at ' + LP(T.place || 'the place') + ' an hour before it happened.'),
+      TX('المساعد طلب كشف المكالمات، ' + (T.tCall || '') + ' فيه رقم متكرر.', 'The assistant asked for the call log, ' + (T.tCall || '') + ' there is a repeated number.'),
+      TX('الجيران قالوا إنهم سمعوا صوت خلاف في ' + (T.tDeath || 'الوقت ده') + '.', 'The neighbours said they heard an argument at ' + (T.tDeath || 'that time') + '.'),
+      TX('المساعد بيقول إن باب المكان كان مفتوح من غير كسر.', 'The assistant says the door of the place was open with no break-in.'),
+      TX('وصلت صورة من كاميرا الشارع، محتاجة مراجعة.', 'A photo came in from the street camera, it needs a look.'),
+      TX('المساعد خلص المراجعة: مفيش بصمات جديدة على الأداة.', 'The assistant finished the review: no new prints on the tool.'),
+      TX('تنبيه: ' + (names[1] || 'شاهد') + ' غيّر كلامه في المكالمة التانية.', 'Alert: ' + (names[1] || 'a witness') + ' changed his story on the second call.'),
+      TX('المساعد رجع من بيت ' + (names[0] || 'المتهم') + '، الباب مقفول من يومين.', 'The assistant came back from the house of ' + (names[0] || 'the suspect') + ', the door has been shut for two days.'),
+      TX('سؤال من المساعد: نطلب إذن تفتيش ولا نكمل بالورق اللي معانا؟', 'Question from the assistant: do we ask for a search warrant or carry on with the papers we have?'),
+      TX('المساعد لقى إيصال في الزبالة قصاد المكان، ' + (T.tDeath || '') + ' بالظبط.', 'The assistant found a receipt in the rubbish opposite the place, ' + (T.tDeath || '') + ' exactly.'),
+      TX('تحذير: في حد بيراقب المكتب من الشارع من الصبح.', 'Warning: someone has been watching the office from the street since morning.'),
+      TX('المساعد قال إن ' + (names[2] || 'شاهد') + ' كان بيشتغل في نفس الشارع.', 'The assistant said that ' + (names[2] || 'a witness') + ' worked on the same street.'),
+      TX('وصل تقرير المعمل: ' + ((T.traces || []).length ? 'آثار مطابقة لملف القضية.' : 'مفيش آثار مطابقة.'), 'The lab report came in: ' + ((T.traces || []).length ? 'traces match the case file.' : 'no matching traces.')),
+      TX('المساعد طلب نسخة من تقرير الطبيب الشرعي.', 'The assistant asked for a copy of the coroner report.'),
+      TX('الشاهد الجديد بيقول إنه شاف عربية واقفة ' + (T.tEntry || '') + '.', 'The new witness says he saw a parked car ' + (T.tEntry || '') + '.'),
+      TX('المساعد خلص المراجعة، محتاج توقيعك على المحضر.', 'The assistant finished the review, he needs your signature on the record.'),
+      TX('المكتب استلم خطاب من النيابة بخصوص القضية.', 'The office received a letter from the prosecution about the case.'),
+      TX('المساعد بيقول إن كاميرا المدخل كانت متعطلة ' + (T.tDeath || 'الوقت ده') + '.', 'The assistant says the entrance camera was down ' + (T.tDeath || 'at that time') + '.'),
+      TX('وصلت ملاحظة: نفس الأداة اتذكرت في قضية قديمة.', 'A note came in: the same tool was mentioned in an old case.'),
+      TX('المساعد عايز يعرف: نكلم الشاهد تاني ولا نسيبه؟', 'The assistant wants to know: do we call the witness again or leave him?'),
+      TX('الشاهد ' + (names[0] || 'الأول') + ' طلب محامي قبل الاستجواب.', 'The witness ' + (names[0] || 'first on the list') + ' asked for a lawyer before the interview.'),
+      TX('المساعد لقى شهادة ميلاد في درج المكتب.', 'The assistant found a birth certificate in the office drawer.'),
+      TX('تنبيه: ميعاد الجلسة اتقدّم يوم.', 'Alert: the hearing has been moved a day earlier.'),
+      TX('المساعد رجع بتقرير: الطريق من مكانه للمكان ' + N(3 + (seed % 20)) + ' دقايق.', 'The assistant came back with a report: the road from his place to the scene is ' + N(3 + (seed % 20)) + ' minutes.'),
+      TX('وصل فاكس من المستشفى بخصوص وقت الوفاة.', 'A fax came in from the hospital about the time of death.'),
+      TX('المساعد بيقول إن ' + (names[3] || 'متهم') + ' سأل عن القضية في القسم.', 'The assistant says that ' + (names[3] || 'a suspect') + ' asked about the case at the station.'),
+      TX('ملاحظة: في حد اتصل بالمكتب وسأل عنك، رفض يسيب اسمه.', 'Note: someone called the office asking for you, refused to leave a name.'),
+      TX('المساعد محتاج عربية تانية، الأولانية عطلت.', 'The assistant needs another car, the first one broke down.'),
+      TX('وصل تقرير: في كيس أسود في سلة الزبالة قصاد العمارة.', 'A report came in: a black bag in the rubbish bin opposite the building.')
     ];
     var out = [];
     var EXTRA = [
-      ' — رقم الملف ' + N(100 + (seed % 800)),
-      ' — الساعة ' + N(1 + (seed % 11)) + ':' + N(10 + (seed % 49)),
-      ' — المسافة ' + N(2 + (seed % 18)) + ' دقيقة',
-      ' — مسجل في دفتر المكتب ' + N(1 + (seed % 30)) + '/' + N(1 + (seed % 12))
+      TX(' — رقم الملف ' + N(100 + (seed % 800)), ' — file number ' + N(100 + (seed % 800))),
+      TX(' — الساعة ' + N(1 + (seed % 11)) + ':' + N(10 + (seed % 49)), ' — at ' + N(1 + (seed % 11)) + ':' + N(10 + (seed % 49))),
+      TX(' — المسافة ' + N(2 + (seed % 18)) + ' دقيقة', ' — distance ' + N(2 + (seed % 18)) + ' minutes'),
+      TX(' — مسجل في دفتر المكتب ' + N(1 + (seed % 30)) + '/' + N(1 + (seed % 12)), ' — logged in the office book ' + N(1 + (seed % 30)) + '/' + N(1 + (seed % 12)))
     ];
     var PL = [];
     try { PL = window.TFT_BULK ? window.TFT_BULK.sample('iv-places', window.TFT_BULK.places, 900) : []; } catch (e) { PL = []; }
@@ -11415,7 +11424,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
         out.push({ k: KINDS[(seed + i + k) % KINDS.length], t: tpl[i] + EXTRA[k] });
       }
       if (PL.length) {
-        out.push({ k: KINDS[(seed + i + 2) % KINDS.length], t: tpl[i] + ' — الموقع: ' + PL[(i * 7) % PL.length] });
+        out.push({ k: KINDS[(seed + i + 2) % KINDS.length], t: tpl[i] + TX(' — الموقع: ', ' — location: ') + LP(PL[(i * 7) % PL.length]) });
       }
     }
     /* ترتيب ثابت لكل قضية، ومفيش تكرار في أول ٢٠ */
@@ -15306,6 +15315,380 @@ window.L4_TAB = Object.assign(window.L4_TAB, {"وسيطة عقارية": {"en": 
 (window.L4_PAT.en = window.L4_PAT.en || []).push({re: /^Case (\d+) — الغرفة (\d+)$/, to: 'Case $1 — Room $2'});
 
 window.L4_TAB = Object.assign(window.L4_TAB, {"مصممة جرافيك": {"en": "Graphic designer", "fr": "Graphiste", "es": "Diseñadora gráfica"}, "طبيبة أسنان": {"en": "Dentist", "fr": "Dentiste", "es": "Dentista"}, "مهندسة مدنية": {"en": "Civil engineer", "fr": "Ingénieure civile", "es": "Ingeniera civil"}, "محامية": {"en": "Lawyer", "fr": "Avocate", "es": "Abogada"}, "مديرة الحسابات": {"en": "Account manager", "fr": "Directrice de comptes", "es": "Gerente de cuentas"}, "سائقة تاكسي": {"en": "Taxi driver", "fr": "Chauffeur de taxi", "es": "Taxista"}, "بائعة أقمشة": {"en": "Fabric seller", "fr": "Vendeuse de tissus", "es": "Vendedora de telas"}, "مبرمجة": {"en": "Programmer", "fr": "Développeuse", "es": "Programadora"}, "خطاطة": {"en": "Calligrapher", "fr": "Calligraphe", "es": "Calígrafa"}, "ممثلة": {"en": "Actor", "fr": "Actrice", "es": "Actriz"}, "مخرجة": {"en": "Director", "fr": "Réalisatrice", "es": "Directora"}, "ناقدة سينمائية": {"en": "Film critic", "fr": "Critique de cinéma", "es": "Crítica de cine"}, "موظفة أرشيف": {"en": "Archive clerk", "fr": "Archiviste", "es": "Archivera"}, "طباخة": {"en": "Cook", "fr": "Cuisinière", "es": "Cocinera"}, "خبازة": {"en": "Baker", "fr": "Boulangère", "es": "Panadera"}, "جزارة": {"en": "Butcher", "fr": "Bouchère", "es": "Carnicera"}, "نجارة": {"en": "Carpenter", "fr": "Menuisière", "es": "Carpintera"}, "كهربائية": {"en": "Electrician", "fr": "Électricienne", "es": "Electricista"}, "سباكة": {"en": "Plumber", "fr": "Plombière", "es": "Fontanera"}, "محاسبة قانونية": {"en": "Certified accountant", "fr": "Comptable agréée", "es": "Contadora titulada"}});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"؟": {"en": "?"},
+"التحقيق الجنائي": {"en": "Criminal investigation"},
+"علوم الأدلة": {"en": "Evidence science"},
+"القانون والنظام": {"en": "Law and order"},
+"اضغط اتصل": {"en": "Tap to call"},
+"اسأله عن حجته": {"en": "Ask about his alibi"},
+"اسأليها عن حجتها": {"en": "Ask about her alibi"},
+"اضغط عليه بالدليل": {"en": "Press him with the evidence"},
+"اقفل": {"en": "Hang up"},
+"اتصل": {"en": "Call"},
+"قريبة الضحية": {"en": "Victim's relative"},
+"قريب الضحية": {"en": "Victim's relative"},
+"عندك إيه؟": {"en": "What do you have?"},
+"عندك ايه؟": {"en": "What do you have?"},
+"مش محتاج أقول حاجة, المحضر كفاية.": {"en": "Nothing to add, the report says enough."},
+"مش محتاج أقول حاجة، المحضر كفاية.": {"en": "Nothing to add, the report says enough."},
+"عندي إنه راجل أعمال ومش ممكن يعمل كده.": {"en": "I have that he is a businessman and could not do that."},
+"150 تدخل متاح — كل واحد بيتولّد من القضية دي": {"en": "150 interventions available - each one generated from this case"},
+"تحذير:": {"en": "Warning:"},
+"تنبيه:": {"en": "Alert:"},
+"سؤال:": {"en": "Question:"},
+"ملاحظة:": {"en": "Note:"},
+"تحديث:": {"en": "Update:"},
+"أرشيف السجلات": {"en": "Records archive"},
+"أوراق سفر": {"en": "Travel papers"},
+"جواز محجوز": {"en": "Held passport"},
+"اختلاس": {"en": "Embezzlement"},
+"أرقام مش مظبوطة": {"en": "Numbers that don't add up"},
+"بضاعة مغشوشة": {"en": "Counterfeit goods"},
+"غيرة": {"en": "Jealousy"},
+"علاقة قديمة": {"en": "Old relationship"},
+"كبّر أو صغّر اللعبة لحد ما تدخل الشاشة": {"en": "Scale the game until it fits the screen"},
+"عربي / English": {"en": "Arabic / English"},
+"مفيش حد دخل من البوابة في الوقت ده.": {"en": "Nobody came through the gate at that time."},
+"الدخول من الباب الجانبي": {"en": "Entry through the side door"},
+"بيت": {"en": "House of"},
+"عنوان في": {"en": "Address in"},
+"Building": {"en": "Building"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"المتهم بيقول إنه كان في": {"en": "The defendant says he was at"},
+"المتهمة بتقول إنها كانت في": {"en": "The defendant says she was at"},
+"الشاهد بيقول إنه كان في": {"en": "The witness says he was at"},
+"بتقول إنها كانت في": {"en": "says she was at"},
+"بيقول إنه كان في": {"en": "says he was at"},
+"الورقة بتاعة": {"en": "The paper from"},
+"مكتوبة بخط واحد": {"en": "is written in one hand"},
+"وده يخليها مش دليل": {"en": "which makes it useless as evidence"},
+"إيصال المقهى بتثبت إنه دخل": {"en": "The café receipt shows he entered"},
+"بتثبت إنه دخل": {"en": "shows he entered"},
+"بتثبت إنها دخلت": {"en": "shows she entered"},
+"في مقبض الأداة": {"en": "on the tool handle"},
+"على مقبض الأداة": {"en": "on the tool handle"},
+"هو اللي لابس المعطف ده": {"en": "is the one wearing that coat"},
+"هي اللي لابسة المعطف ده": {"en": "is the one wearing that coat"},
+"لون أسود": {"en": "black"},
+"لون": {"en": "colour"},
+"المساعد طلب": {"en": "The assistant asked for"},
+"المساعد بيقول إن": {"en": "The assistant says that"},
+"المساعد خلص المراجعة:": {"en": "The assistant finished the review:"},
+"كشف المكالمات": {"en": "the call log"},
+"فيه رقم متكرر": {"en": "there is a repeated number"},
+"الجيران قالوا إنهم سمعوا صوت خلاف": {"en": "The neighbours said they heard an argument"},
+"صوت خلاف": {"en": "an argument"},
+"المسافة": {"en": "Distance"},
+"الموقع:": {"en": "Location:"},
+"في الحي": {"en": "in the neighbourhood"},
+"باب المكان كان": {"en": "the door of the place was"},
+"من غير كسر": {"en": "with no break-in"},
+"مفيش بصمات جديدة على الأداة": {"en": "no new prints on the tool"},
+"الساعة": {"en": "at"},
+"مكالمة واردة": {"en": "an incoming call"},
+"من رقم مسجل باسم": {"en": "from a number registered to"},
+"والاسم اللي في الوثيقة": {"en": "and the name on the document"},
+"من جوه": {"en": "from inside"},
+"قطعة": {"en": "a piece of"},
+"حادة اتلقى على الأرض جنب": {"en": "sharp was found on the floor next to"},
+"إنتاج مقلد": {"en": "fake production"},
+"دقيقة": {"en": "minutes"},
+"ثانية": {"en": "seconds"},
+"بس": {"en": "but"},
+"اللي": {"en": "who"},
+"مفيش": {"en": "there is no"},
+"من": {"en": "from"},
+"لـ": {"en": "to"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"قاعة الأفراح": {"en": "Wedding hall"},
+"فيديو الفرح": {"en": "The wedding video"},
+"اللقطة بتحط شخص بنفس وصف": {"en": "The shot shows a person matching the description of"},
+"بنفس وصف": {"en": "matching the description of"},
+"في المكان في نفس الدقايق": {"en": "at the place in the same minutes"},
+"الشاهد الجديد بيقول إنه شاف عربية واقفة": {"en": "The new witness says he saw a parked car"},
+"شاف عربية واقفة": {"en": "saw a parked car"},
+"مسجل في دفتر": {"en": "logged in the book of"},
+"استلم خطاب": {"en": "received a letter"},
+"بخصوص القضية": {"en": "about the case"},
+"وصلت ملاحظة:": {"en": "A note came in:"},
+"نفس الأداة اتذكرت في": {"en": "the same tool was mentioned in"},
+"قديمة": {"en": "an old"},
+"ورا": {"en": "behind"},
+"من الباب الجانبي": {"en": "through the side door"},
+"الباب الجانبي": {"en": "side door"},
+"الدخول": {"en": "Entry"},
+"السجلات المدنية": {"en": "civil records"},
+"النيابة": {"en": "the prosecution"},
+"الصفا": {"en": "Al-Safa"},
+"ست بمعطف كحلي غامق يدخل": {"en": "a woman in a dark navy coat enters"},
+"راجل بمعطف غامق يدخل": {"en": "a man in a dark coat enters"},
+"يخرج": {"en": "leaves"},
+"الباب سليم": {"en": "The door is intact"},
+"القفل اتقفل": {"en": "the lock was locked"},
+"بره بمفتاح": {"en": "from outside with a key"},
+"الأداة مش موجودة في المكان.": {"en": "The tool is not at the scene."},
+"بيسجل": {"en": "records"},
+"أرض متنازع عليها": {"en": "Disputed land"},
+"حدود وأوراق": {"en": "Boundaries and papers"},
+"تغطية فضيحة": {"en": "Covering up a scandal"},
+"حاجة مكنتش تطلع": {"en": "Something that was not meant to come out"},
+"المال والشراكة": {"en": "Money and the partnership"},
+"شريك عايز يخرج بفلوس": {"en": "A partner who wants out with the money"}
+});
+(window.L4_PAT.en = window.L4_PAT.en || []).push(
+  {re: /^Case قتل في (.+)$/, to: 'Murder case in $1'},
+  {re: /^مطلوب محامي في (.+)$/, to: 'A lawyer wanted in $1'},
+  {re: /[\u0600-\u06FF]+(?: [\u0600-\u06FF]+)*…/g, to: '…'}
+);
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"كافيه وسط البلد": {"en": "Downtown café"},
+"كافيه": {"en": "Café"},
+"وسط البلد": {"en": "Downtown"},
+"مدرس رياضيات": {"en": "Maths teacher"},
+"مدرسة رياضيات": {"en": "Maths teacher"},
+"رياضيات": {"en": "Maths"},
+"رمادي": {"en": "grey"},
+"حجر طاحونة": {"en": "a millstone"},
+"انتقام شخصي": {"en": "Personal revenge"},
+"خلاف قديم": {"en": "Old dispute"},
+"مكان واحد لاتنين": {"en": "One place for two people"},
+"الطريق من مكانه للمكان": {"en": "The road from his place to the scene"},
+"وصل فاكس من المستشفى": {"en": "A fax arrived from the hospital"},
+"المساعد لقى شهادة ميلاد في درج": {"en": "The assistant found a birth certificate in the drawer of"},
+"قبل الاستجواب": {"en": "before the interview"},
+"طلب محامي": {"en": "asked for a lawyer"},
+"وقت الوفاة": {"en": "the time of death"},
+"شخص بيدخل": {"en": "a person enters"},
+"بيدخل": {"en": "enters"},
+"دقايق": {"en": "minutes"},
+"المستشفى": {"en": "the hospital"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"جامع الحي": {"en": "the neighbourhood mosque"},
+"المساعد قال إن": {"en": "The assistant said that"},
+"كان بيشتغل في نفس الشارع": {"en": "worked on the same street"},
+"وصل تقرير": {"en": "A report arrived from"},
+"مفيش آثار مطابقة": {"en": "no matching traces"},
+"مفيش أثر دخول": {"en": "no sign of entry"},
+"المساعد خلص المراجعة,": {"en": "The assistant finished the review,"},
+"محتاج توقيعك على المحضر": {"en": "needs your signature on the record"},
+"راجل بمعطف أخضر زيتي يدخل": {"en": "a man in an olive-green coat enters"},
+"راجل بمعطف": {"en": "a man in a coat"},
+"ست بمعطف": {"en": "a woman in a coat"},
+"عقد هيضيع": {"en": "A contract about to be lost"},
+"صفقة على وشك": {"en": "A deal about to close"},
+"تهريب": {"en": "Smuggling"},
+"شحنة في الطريق": {"en": "A shipment on its way"},
+"من بره": {"en": "from outside"},
+"آثار": {"en": "traces"},
+"بيشتغل": {"en": "works"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"المال والشراكة": {"en": "Money and the partnership"},
+"شريك عايز يخرج بفلوس": {"en": "A partner who wants out with the money"},
+"دين متأخر": {"en": "Overdue debt"},
+"قرض مش عارف يسدده": {"en": "A loan he cannot repay"},
+"الميراث": {"en": "Inheritance"},
+"حصة في بيت قديم": {"en": "A share in an old house"},
+"سرقة": {"en": "Theft"},
+"حاجة من المكان": {"en": "Something from the place"},
+"انتقام شخصي": {"en": "Personal revenge"},
+"خلاف قديم": {"en": "An old dispute"},
+"تغطية فضيحة": {"en": "Covering up a scandal"},
+"حاجة مكنتش تطلع": {"en": "Something that was not meant to come out"},
+"غيرة": {"en": "Jealousy"},
+"علاقة قديمة": {"en": "An old relationship"},
+"ابتزاز": {"en": "Blackmail"},
+"حد كان بيهدد": {"en": "Someone was threatening him"},
+"أرض متنازع عليها": {"en": "Disputed land"},
+"حدود وأوراق": {"en": "Boundaries and papers"},
+"عقد هيضيع": {"en": "A contract about to be lost"},
+"صفقة على وشك": {"en": "A deal about to close"},
+"ترقية": {"en": "Promotion"},
+"مكان واحد لاتنين": {"en": "One place for two people"},
+"إسكات شاهد": {"en": "Silencing a witness"},
+"حاجة اتقالت": {"en": "Something that was said"},
+"علاقة سرية": {"en": "A secret affair"},
+"حد عرف": {"en": "Someone found out"},
+"حضانة": {"en": "Custody"},
+"خلاف على ولد": {"en": "A fight over a child"},
+"خسارة قمار": {"en": "Gambling losses"},
+"ديون متكررة": {"en": "Repeated debts"},
+"تهريب": {"en": "Smuggling"},
+"شحنة في الطريق": {"en": "A shipment on its way"},
+"تزوير": {"en": "Forgery"},
+"توقيع مش بتاعه": {"en": "A signature that is not his"},
+"خيانة شراكة": {"en": "Betraying a partnership"},
+"اتسرق منه شغله": {"en": "His work was taken from him"},
+"إهانة قديمة": {"en": "An old humiliation"},
+"موقف محصلش رد": {"en": "A scene that was never answered"},
+"منافسة": {"en": "Rivalry"},
+"نفس العميل": {"en": "The same client"},
+"خلاف إيجار": {"en": "A rent dispute"},
+"إنذار بالطرد": {"en": "An eviction notice"},
+"أجور متأخرة": {"en": "Unpaid wages"},
+"شهور مش مدفوعة": {"en": "Months left unpaid"},
+"فصل من الشغل": {"en": "Being sacked"},
+"ورقة إنهاء خدمة": {"en": "A termination letter"},
+"سر قديم": {"en": "An old secret"},
+"ملف مقفول": {"en": "A closed file"},
+"تجارة ممنوعة": {"en": "Illegal trade"},
+"شحنة مش قانونية": {"en": "An illegal shipment"},
+"بضاعة مغشوشة": {"en": "Counterfeit goods"},
+"خط إنتاج مقلد": {"en": "A fake production line"},
+"اختلاس": {"en": "Embezzlement"},
+"أرقام مش مظبوطة": {"en": "Numbers that do not add up"},
+"أوراق سفر": {"en": "Travel papers"},
+"جواز محجوز": {"en": "A held passport"},
+"تهديد": {"en": "Threats"},
+"رسالة مكتوبة": {"en": "A written message"},
+"ملكية محل": {"en": "Ownership of the shop"},
+"عقد باطل": {"en": "A void contract"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"لف الموبايل": {"en": "Rotate your phone"},
+"اللعبة بتتفتح بالعرض": {"en": "The game opens in landscape"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"نادي الحصاد": {"en": "Al-Hasad club"},
+"البصمة على": {"en": "the print on"},
+"print إبهام على": {"en": "thumb print on"},
+"إبهام على": {"en": "thumb print on"},
+"بتاعة": {"en": "belonging to"},
+"بالظبط": {"en": "exactly"},
+"كابل كهرباء": {"en": "an electric cable"},
+"سلك معدني رفيع": {"en": "a thin metal wire"},
+"على الأرض جنب": {"en": "on the floor next to"},
+"اتلقى": {"en": "was found"},
+"ومفيش أي أثر عنف": {"en": "with no sign of violence"},
+"أثر عنف": {"en": "sign of violence"},
+"أسود": {"en": "black"},
+"أخضر زيتي": {"en": "olive green"},
+"كحلي غامق": {"en": "dark navy"},
+"المساعد محتاج عربية تانية,": {"en": "The assistant needs another car,"},
+"الأولانية عطلت": {"en": "the first one broke down"},
+"بيسأل الجيران عن": {"en": "asking the neighbours about"},
+"المساعد في": {"en": "The assistant is at"},
+"في كيس أسود في سلة الزبالة قصاد العمارة": {"en": "in a black bag in the rubbish bin opposite the building"},
+"في حد اتصل بالمكتب وسأل عنك,": {"en": "Someone called the office asking for you,"},
+"رفض يسيب اسمه": {"en": "refused to leave a name"},
+"كل واحد بيتولّد": {"en": "each one generated"},
+"القضية دي": {"en": "this case"},
+"للمعادي": {"en": "to Maadi"},
+"للمهندسين": {"en": "to Mohandessin"},
+"للزمالك": {"en": "to Zamalek"},
+"لمدينة نصر": {"en": "to Nasr City"},
+"للمنشية": {"en": "to Manshiya"},
+"لسيدي جابر": {"en": "to Sidi Gaber"},
+"للمشاية": {"en": "to El-Mashaya"},
+"لحي البحر": {"en": "to Hay El-Bahr"},
+"للمحطة": {"en": "to El-Mahatta"},
+"للعجوزة": {"en": "to Agouza"},
+"للفيصل": {"en": "to Faisal"},
+"للهرم": {"en": "to Haram"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"بيج": {"en": "beige"}, "أزرق كحلي": {"en": "navy blue"}, "بني": {"en": "brown"}, "بني غامق": {"en": "dark brown"},
+"الكوباية": {"en": "the glass"}, "مقبض الباب": {"en": "the door handle"}, "حرف الطرابيزة": {"en": "the table edge"},
+"حلقة الباب": {"en": "the door ring"}, "كرسي المكتب": {"en": "the office chair"}, "مقبض الأداة": {"en": "the tool handle"},
+"الشباك": {"en": "the window"}, "المخزن الخلفي": {"en": "the back store"}, "الخلفي": {"en": "back"},
+"على الأرض جنب المكتب": {"en": "on the floor next to the office"}, "تحت كرسي المكتب": {"en": "under the office chair"},
+"جنب الباب": {"en": "next to the door"}, "في سلة المهملات": {"en": "in the waste bin"}, "على الطرابيزة": {"en": "on the table"},
+"في جيب الجاكيت اللي على الكرسي": {"en": "in the jacket pocket on the chair"}, "على السجادة": {"en": "on the rug"},
+"موبايل": {"en": "a mobile"}, "نظارة": {"en": "glasses"}, "ولاعة": {"en": "a lighter"}, "قفاز": {"en": "a glove"},
+"مفتاح": {"en": "a key"}, "منديل": {"en": "a tissue"}, "محفظة": {"en": "a wallet"}, "ساعة": {"en": "a watch"},
+"اتنسى": {"en": "was left"}, "اتنسيت": {"en": "was left"}, "وعليه اسم": {"en": "with the name"},
+"عليها اسم": {"en": "with the name"}, "وعليها اسم": {"en": "with the name"},
+"رخام": {"en": "marble"}, "مقص حديقة": {"en": "garden shears"}, "تمثال نحاسي": {"en": "a brass statue"},
+"مفتاح ربط كبير": {"en": "a large spanner"}, "قاعدة مصباح معدنية": {"en": "a metal lamp base"},
+"شمعدان تقيل": {"en": "a heavy candlestick"}, "مطرقة": {"en": "a hammer"}, "أنبوبة حديد": {"en": "a steel pipe"},
+"حجر طاحونة": {"en": "a millstone"}, "سكين مطبخ": {"en": "a kitchen knife"}, "ساطور": {"en": "a cleaver"},
+"موسى حلاقة": {"en": "a razor"}, "قطعة زجاج حادة": {"en": "a sharp piece of glass"}, "حبل قنب": {"en": "a hemp rope"},
+"رباط ستارة": {"en": "a curtain tie"}, "مسدس ٩ مم": {"en": "a 9 mm pistol"}, "فرد خرطوش قديم": {"en": "an old shotgun"},
+"مسدس صوت معدّل": {"en": "a converted blank pistol"}, "سم فئران في كوباية شاي": {"en": "rat poison in a cup of tea"},
+"جرعة زيادة من دوا القلب": {"en": "an overdose of heart medicine"}, "سم في إزازة عصير": {"en": "poison in a juice bottle"},
+"مبيد حشري في الأكل": {"en": "insecticide in the food"}, "مخدة السرير": {"en": "a bed pillow"},
+"كيس بلاستيك": {"en": "a plastic bag"}, "إيد على الوش": {"en": "a hand over the face"},
+"السقوط من أعلى السلم": {"en": "a fall from the top of the stairs"}, "الغرق في البانيو": {"en": "drowning in the bath"},
+"قريب من": {"en": "near"}, "جنب": {"en": "next to"}, "بفصيلة": {"en": "type"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"مكالمة جت": {"en": "a call came"},
+"من رقم": {"en": "from number"},
+"في نفس نافذة الوفاة": {"en": "in the same window as the death"},
+"الجار سمع الحركة": {"en": "The neighbour heard movement"},
+"في نفس النافذة الزمنية": {"en": "in the same time window"},
+"في التقرير": {"en": "in the report"},
+"كشك الفردوس": {"en": "Al-Firdaws kiosk"},
+"قصاد": {"en": "opposite"},
+"تدخل متاح": {"en": "interventions available"},
+"سمع باب بيتقفل جامد حوالي": {"en": "heard a door shut hard around"},
+"سمع باب": {"en": "heard a door"},
+"بيتقفل جامد": {"en": "shut hard"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"بيته": {"en": "his home"}, "بيتها": {"en": "her home"}, "برج شبكة": {"en": "a network tower"},
+"تقرير الشبكة": {"en": "The network report"}, "أم كلثوم": {"en": "Umm Kulthum"},
+"يدخل": {"en": "enters"}, "الكاميرا مش شغالة": {"en": "The camera is not working"},
+"مش شغالة": {"en": "is not working"}, "مشغولة": {"en": "busy"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"النور": {"en": "Al-Nour"}, "الرحمة": {"en": "Al-Rahma"}, "الهدى": {"en": "Al-Huda"}, "المروة": {"en": "Al-Marwa"},
+"السلام": {"en": "Al-Salam"}, "الوفاء": {"en": "Al-Wafa"}, "الأمانة": {"en": "Al-Amana"}, "البركة": {"en": "Al-Baraka"},
+"الزهور": {"en": "Al-Zohour"}, "الياسمين": {"en": "Al-Yasmin"}, "الروضة": {"en": "Al-Rawda"}, "النهضة": {"en": "Al-Nahda"},
+"التوفيق": {"en": "Al-Tawfiq"}, "السيدة": {"en": "Al-Sayeda"}, "الحسين": {"en": "Al-Hussein"}, "الملك": {"en": "Al-Malek"},
+"الصعيد": {"en": "Al-Saeed"}, "البحر": {"en": "Al-Bahr"}, "النيل": {"en": "Al-Nil"}, "الأهرام": {"en": "Al-Ahram"},
+"السلامة": {"en": "Al-Salama"}, "العدالة": {"en": "Al-Adala"}, "الكرم": {"en": "Al-Karam"}, "الشهداء": {"en": "Al-Shuhada"},
+"العباسية": {"en": "Al-Abbasiya"}, "أسوان": {"en": "Aswan"}, "إسكندرية": {"en": "Alexandria"}, "السويس": {"en": "Suez"},
+"المنيا": {"en": "Minya"}, "قنا": {"en": "Qena"}, "المعادي": {"en": "Maadi"}, "الجيزة": {"en": "Giza"}, "شبرا": {"en": "Shubra"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"صالون": {"en": "Salon"}, "الباب مقفول من جوه": {"en": "The door was locked from inside"},
+"ومفيش أثر دخول من بره": {"en": "with no sign of entry from outside"},
+"الباب مقفول": {"en": "The door was locked"}, "من جوه": {"en": "from inside"}
+});
+(window.L4_PAT.en = window.L4_PAT.en || []).push(
+  {re: /^الباب Locked from جوه, ومفيش أثر دخول from outside\.$/, to: 'The door was locked from inside, with no sign of entry from outside.'},
+  {re: /^الباب (Locked|Owned) from جوه, ومفيش أثر دخول from outside\.$/, to: 'The door was locked from inside, with no sign of entry from outside.'},
+  {re: /^الباب سليم, ومفيش أي أثر عنف\.$/, to: 'The door is intact, with no sign of violence.'}
+);
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"الحرية": {"en": "Al-Hurriya"}, "بدروم": {"en": "Basement"}, "الجديدة": {"en": "El-Gedida"},
+"صوت خالص": {"en": "any sound"}, "صوت": {"en": "a sound"}, "سمع": {"en": "heard"}
+});
+(window.L4_PAT.en = window.L4_PAT.en || []).push(
+  {re: /from جوه/g, to: 'from inside'},
+  {re: /from بره/g, to: 'from outside'},
+  {re: /from outside\.$/, to: 'from outside.'}
+);
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"قهوة المحطة": {"en": "Al-Mahatta coffee house"}, "قهوة الندى": {"en": "Al-Nada coffee house"},
+"مقهى الحرية": {"en": "Al-Hurriya café"}, "مقهى النور": {"en": "Al-Nour café"},
+"قهوة": {"en": "Coffee house"}, "عيادة": {"en": "Clinic"}, "إيصال المقهى": {"en": "The café receipt"},
+"مغسلة": {"en": "Laundry"}, "ورشة": {"en": "Workshop"}, "مطعم": {"en": "Restaurant"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"فرح ابن خالته": {"en": "his cousin's wedding"}, "فرح": {"en": "Wedding"}, "فرن": {"en": "Bakery"},
+"سطح": {"en": "Roof"}, "صالة": {"en": "Hall"}, "قاعة": {"en": "Hall"}, "حوش": {"en": "Yard"},
+"دكان": {"en": "Shop"}, "بقالة": {"en": "Grocery"}, "جزارة": {"en": "Butcher shop"},
+"كوافير": {"en": "Hair salon"}, "جيم": {"en": "Gym"}, "كافتيريا": {"en": "Cafeteria"}, "مكتبة": {"en": "Bookshop"},
+"ابن خالته": {"en": "his cousin"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"الأفراح": {"en": "Weddings"}, "الندى": {"en": "Al-Nada"},
+"مصورة ومؤرشفة": {"en": "Photographer and archivist"}, "ومؤرشفة": {"en": "and archivist"}, "مصورة": {"en": "Photographer"},
+"مصور": {"en": "Photographer"}, "أرشيفية": {"en": "Archivist"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"الشقة": {"en": "Flat"}, "صحفية مستقلة": {"en": "Freelance journalist"}, "صحفي مستقل": {"en": "Freelance journalist"},
+"مستقلة": {"en": "freelance"}, "مستقل": {"en": "freelance"}
+});
+window.L4_TAB = Object.assign(window.L4_TAB, {
+"البحر الأعظم": {"en": "El-Bahr El-Aazam"}, "الأعظم": {"en": "El-Aazam"}, "الزمالك": {"en": "Zamalek"}
+});
 
 </script>
 <script>
