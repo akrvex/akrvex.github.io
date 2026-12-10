@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="akrvex-build" content="2026-12-10.6">
+<meta name="akrvex-build" content="2026-12-10.7">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Akrvex Games Studio — independent browser games</title>
 <meta name="description" content="Akrvex Games Studio: browser games from a solo developer in Egypt. Play Outpost Zero, HUSH and The Final Trace in your browser, or download the single file.">
@@ -334,6 +334,17 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px;color:var(--muted);f
 
 /* ---------- game page ---------- */
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ---------- ratings ---------- */
+.rate{margin:40px 0 10px;padding:22px 20px;border:1px solid var(--hair,#26262c);border-radius:18px;background:rgba(255,255,255,.03)}
+.rate-h{margin-bottom:12px}
+.rate-t{margin:8px 0 0;font-size:20px;line-height:1.3}
+.rate-stars{display:flex;gap:4px;direction:ltr}
+.rate-s{font-size:30px;line-height:1;background:none;border:0;padding:2px 5px;color:#4a4a52;cursor:pointer;transition:transform .12s,color .12s}
+.rate-s:hover,.rate-s:focus-visible{transform:translateY(-1px);color:#d8d8e0}
+.rate-s.on{color:var(--gold,#e8c07a)}
+.rate-out{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--dim,#9a9aa4);min-height:20px}
+.rate-out b{color:var(--fg,#f2f2f5);font-weight:600}
 .ghero{position:relative;min-height:clamp(420px,62vh,620px);display:flex;align-items:flex-end;overflow:hidden;
   border-bottom:1px solid var(--line)}
 .ghero .bg{position:absolute;inset:0;z-index:0}
@@ -1040,6 +1051,22 @@ html[lang="ar"] .f2-col h2{letter-spacing:.02em;font-size:12.5px}
         <p class="note" data-i18n="foot.noteOz">12 ثانية من اللعب، 122 كيلو، من غير صوت. مش بيتحمّل غير لما تدوس تشغيل.</p>
       </div>
     </div>
+      <div class="wrap">
+        <div class="rate" data-rate="outpost">
+          <div class="rate-h">
+            <div class="eyebrow" data-i18n="rate.eyebrow">التقييم</div>
+            <h2 class="rate-t" data-i18n="rate.q.outpost">إيه رأيك في Outpost Zero؟</h2>
+          </div>
+          <div class="rate-stars" role="group" aria-label="التقييم">
+            <button type="button" class="rate-s" data-v="1">★</button>
+            <button type="button" class="rate-s" data-v="2">★</button>
+            <button type="button" class="rate-s" data-v="3">★</button>
+            <button type="button" class="rate-s" data-v="4">★</button>
+            <button type="button" class="rate-s" data-v="5">★</button>
+          </div>
+          <p class="rate-out" role="status" aria-live="polite">لسه مفيش تقييمات.</p>
+        </div>
+      </div>
   </div>
 
   <!-- ================= HUSH ================= -->
@@ -1162,6 +1189,22 @@ html[lang="ar"] .f2-col h2{letter-spacing:.02em;font-size:12.5px}
         <p class="note" data-i18n="foot.noteHush">15 ثانية من اللعب، 157 كيلو، من غير صوت. مش بيتحمّل غير لما تدوس تشغيل.</p>
       </div>
     </div>
+      <div class="wrap">
+        <div class="rate" data-rate="hush">
+          <div class="rate-h">
+            <div class="eyebrow" data-i18n="rate.eyebrow">التقييم</div>
+            <h2 class="rate-t" data-i18n="rate.q.hush">إيه رأيك في HUSH؟</h2>
+          </div>
+          <div class="rate-stars" role="group" aria-label="التقييم">
+            <button type="button" class="rate-s" data-v="1">★</button>
+            <button type="button" class="rate-s" data-v="2">★</button>
+            <button type="button" class="rate-s" data-v="3">★</button>
+            <button type="button" class="rate-s" data-v="4">★</button>
+            <button type="button" class="rate-s" data-v="5">★</button>
+          </div>
+          <p class="rate-out" role="status" aria-live="polite">لسه مفيش تقييمات.</p>
+        </div>
+      </div>
   </div>
 
   <!-- ================= THE FINAL TRACE ================= -->
@@ -1284,6 +1327,22 @@ html[lang="ar"] .f2-col h2{letter-spacing:.02em;font-size:12.5px}
         </div>
       </section>
     </div>
+      <div class="wrap">
+        <div class="rate" data-rate="tft">
+          <div class="rate-h">
+            <div class="eyebrow" data-i18n="rate.eyebrow">التقييم</div>
+            <h2 class="rate-t" data-i18n="rate.q.tft">إيه رأيك في The Final Trace؟</h2>
+          </div>
+          <div class="rate-stars" role="group" aria-label="التقييم">
+            <button type="button" class="rate-s" data-v="1">★</button>
+            <button type="button" class="rate-s" data-v="2">★</button>
+            <button type="button" class="rate-s" data-v="3">★</button>
+            <button type="button" class="rate-s" data-v="4">★</button>
+            <button type="button" class="rate-s" data-v="5">★</button>
+          </div>
+          <p class="rate-out" role="status" aria-live="polite">لسه مفيش تقييمات.</p>
+        </div>
+      </div>
   </div>
 
 
@@ -1330,6 +1389,7 @@ html[lang="ar"] .f2-col h2{letter-spacing:.02em;font-size:12.5px}
 <script>
 var I18N={};
 I18N.ar={
+"rate.eyebrow":"التقييم","rate.q.outpost":"إيه رأيك في Outpost Zero؟","rate.q.hush":"إيه رأيك في HUSH؟","rate.q.tft":"إيه رأيك في The Final Trace؟","rate.starAria":"قيّم %n من ٥","rate.none":"لسه مفيش تقييمات. اضغط على النجوم وابقى أول واحد.","rate.count":"المتوسط %a من ٥، من %c تقييم.","rate.one":"المتوسط %a من ٥، من تقييم واحد.","rate.yours":"تقييمك: %n من ٥.","rate.offline":"تقييمك محفوظ على الجهاز ده. المتوسط المشترك مش راضي يتحمّل دلوقتي.",
 "brand.sub":"جيمز ستوديو","brand.sub2":"جيمز ستوديو",
 "ui.lang":"اللغة","ui.menu":"القائمة",
 "nav.home":"الرئيسية","nav.games":"الألعاب","nav.updates":"التحديثات","nav.about":"عني","nav.feedback":"ملاحظات",
@@ -1463,6 +1523,7 @@ I18N.ar={
 "meta.desc":"Akrvex Games Studio: ألعاب بتشتغل في المتصفح، من مطوّر واحد في مصر وبأدوات ذكاء اصطناعي. العب Outpost Zero وHUSH مجانًا من غير أي تنزيل."
 };
 I18N.en={
+"rate.eyebrow":"Rating","rate.q.outpost":"How is Outpost Zero?","rate.q.hush":"How is HUSH?","rate.q.tft":"How is The Final Trace?","rate.starAria":"Rate %n out of 5","rate.none":"No ratings yet. Tap the stars and be the first.","rate.count":"Average %a out of 5, from %c ratings.","rate.one":"Average %a out of 5, from one rating.","rate.yours":"Your rating: %n out of 5.","rate.offline":"Your rating is saved on this device. The shared average is not loading right now.",
 "brand.sub":"GAMES STUDIO","brand.sub2":"Games Studio",
 "ui.lang":"Language","ui.menu":"Menu",
 "nav.home":"Home","nav.games":"Games","nav.updates":"Updates","nav.about":"About","nav.feedback":"Feedback",
@@ -1596,6 +1657,7 @@ I18N.en={
 "meta.desc":"Akrvex Games Studio: browser games from a solo developer in Egypt, built with AI tools. Play Outpost Zero and HUSH free, right in your browser."
 };
 I18N.fr={
+"rate.eyebrow":"Note","rate.q.outpost":"Que penses-tu d’Outpost Zero ?","rate.q.hush":"Que penses-tu de HUSH ?","rate.q.tft":"Que penses-tu de The Final Trace ?","rate.starAria":"Noter %n sur 5","rate.none":"Pas encore de note. Touche les étoiles et sois le premier.","rate.count":"Moyenne %a sur 5, sur %c notes.","rate.one":"Moyenne %a sur 5, sur une note.","rate.yours":"Ta note : %n sur 5.","rate.offline":"Ta note est enregistrée sur cet appareil. La moyenne partagée ne se charge pas pour l’instant.",
 "brand.sub":"STUDIO DE JEUX","brand.sub2":"Studio de jeux",
 "ui.lang":"Langue","ui.menu":"Menu",
 "nav.home":"Accueil","nav.games":"Jeux","nav.updates":"Mises à jour","nav.about":"À propos","nav.feedback":"Avis",
@@ -1729,6 +1791,7 @@ I18N.fr={
 "meta.desc":"Akrvex Games Studio : des jeux de navigateur par un développeur solo en Égypte, avec des outils d'IA. Jouez à Outpost Zero et HUSH gratuitement, directement dans le navigateur."
 };
 I18N.es={
+"rate.eyebrow":"Valoración","rate.q.outpost":"¿Qué te parece Outpost Zero?","rate.q.hush":"¿Qué te parece HUSH?","rate.q.tft":"¿Qué te parece The Final Trace?","rate.starAria":"Valora con %n de 5","rate.none":"Aún no hay valoraciones. Toca las estrellas y sé el primero.","rate.count":"Media %a de 5, con %c valoraciones.","rate.one":"Media %a de 5, con una valoración.","rate.yours":"Tu valoración: %n de 5.","rate.offline":"Tu valoración se guarda en este dispositivo. La media compartida no carga ahora mismo.",
 "brand.sub":"ESTUDIO DE JUEGOS","brand.sub2":"Estudio de juegos",
 "ui.lang":"Idioma","ui.menu":"Menú",
 "nav.home":"Inicio","nav.games":"Juegos","nav.updates":"Novedades","nav.about":"Sobre mí","nav.feedback":"Opiniones",
@@ -2057,6 +2120,7 @@ function applyLang(l){
   var md=$('meta[name="description"]');if(md)md.setAttribute("content",t("meta.desc"));
   renderLog();
   setMeta();
+  rateAria();
 }
 
 /* ---------- changelog ---------- */
@@ -2120,6 +2184,7 @@ function show(name,hash){
     }
   }else{
     window.scrollTo(0,0);
+    rateLoad(name);
   }
   spy();
 }
@@ -2135,6 +2200,83 @@ function route(){
   else show("home",h);
 }
 window.addEventListener("hashchange",route);
+
+/* ---------- ratings: five stars, shared average, per-device memory ---------- */
+var RATE_API="https://abacus.jasoncameron.dev"; /* the only line to change for another backend */
+var RATE_NS="akrvex.github.io";
+var RATE_LS="akrvex-rate-";
+var RATE={};
+function rateGet(g){try{return parseInt(localStorage.getItem(RATE_LS+g)||"0",10)||0}catch(e){return 0}}
+function rateSet(g,v){try{localStorage.setItem(RATE_LS+g,String(v))}catch(e){}}
+function rateTxt(key,a,c){var s=t(key);s=s.replace("%a",a==null?"":a);s=s.replace("%c",c==null?"":c);s=s.replace("%n",c==null?"":c);return s}
+function rateBox(g){return $('.rate[data-rate="'+g+'"]')}
+function rateAria(){
+  $$(".rate").forEach(function(box){
+    var g=box.getAttribute("data-rate");
+    $$(".rate-s",box).forEach(function(b){b.setAttribute("aria-label",rateTxt("rate.starAria",null,b.getAttribute("data-v")))});
+    rateRender(g);
+  });
+}
+function rateRender(g){
+  var box=rateBox(g);if(!box)return;
+  var mine=rateGet(g),st=RATE[g]||{},out=$(".rate-out",box);
+  $$(".rate-s",box).forEach(function(b){var on=+b.getAttribute("data-v")<=mine;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+  if(!out)return;
+  var line;
+  if(st.ok&&st.total>0){
+    var avg=(st.sum/st.total).toFixed(1).replace(/\.0$/,"");
+    line=rateTxt(st.total===1?"rate.one":"rate.count",avg,st.total);
+  }else if(st.ok){
+    line=rateTxt("rate.none");
+  }else{
+    line=rateTxt("rate.offline");
+  }
+  if(mine>0)line+=' <b>'+rateTxt("rate.yours",mine,mine)+'</b>';
+  out.innerHTML=line;
+}
+function rateLoad(g){
+  var box=rateBox(g);if(!box)return;
+  if(RATE[g]&&RATE[g].ok)return;
+  var st=RATE[g]={ok:false,sum:0,total:0,counts:[0,0,0,0,0]};
+  var ctl=typeof AbortController!=="undefined"?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort()},6000):null;
+  var jobs=[1,2,3,4,5].map(function(v){
+    return fetch(RATE_API+"/get/"+encodeURIComponent(RATE_NS)+"/r1-"+g+"-"+v,ctl?{signal:ctl.signal}:{})
+      .then(function(r){return r.ok?r.json():null})
+      .then(function(j){return j&&typeof j.value==="number"?j.value:0})
+      .catch(function(){return -1});
+  });
+  Promise.all(jobs).then(function(vals){
+    if(timer)clearTimeout(timer);
+    if(vals.some(function(x){return x<0})){st.ok=false;rateRender(g);return}
+    st.ok=true;st.counts=vals;st.total=0;st.sum=0;
+    vals.forEach(function(c,i){st.total+=c;st.sum+=c*(i+1)});
+    rateRender(g);
+  });
+}
+function rateVote(g,v){
+  var box=rateBox(g);if(!box)return;
+  var mine=rateGet(g),st=RATE[g]||(RATE[g]={ok:false,sum:0,total:0,counts:[0,0,0,0,0]});
+  rateSet(g,v);
+  if(mine>0){rateRender(g);return}
+  fetch(RATE_API+"/hit/"+encodeURIComponent(RATE_NS)+"/r1-"+g+"-"+v)
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(j){
+      if(j&&typeof j.value==="number"){
+        st.ok=true;st.counts[v-1]=j.value;st.total=0;st.sum=0;
+        st.counts.forEach(function(c,i){st.total+=c;st.sum+=c*(i+1)});
+      }else{st.ok=false}
+      rateRender(g);
+    })
+    .catch(function(){st.ok=false;rateRender(g)});
+}
+$$(".rate").forEach(function(box){
+  var g=box.getAttribute("data-rate");
+  $$(".rate-s",box).forEach(function(b){
+    b.addEventListener("click",function(){rateVote(g,+b.getAttribute("data-v"))});
+  });
+});
+rateAria();
 
 /* nav + scroll spy */
 function spy(){
