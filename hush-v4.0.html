@@ -24,6 +24,15 @@ html[lang="ar"] body{font-family:'HushBlack',"Segoe UI","Tahoma","Noto Naskh Ara
 canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;background:#000}
 #ui{position:fixed;inset:0;pointer-events:none;z-index:2}
 #ui .screen,#ui #hud{pointer-events:auto}
+/* settings: the exit is always on screen and the list scrolls under it */
+#settings .setHead{flex:0 0 auto;position:relative;display:flex;align-items:center;
+  padding:1.3vh 2.4vh;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(6,7,9,.72)}
+#settings .setHead .sc{position:absolute;inset-inline-start:0;width:100%;text-align:center;pointer-events:none;
+  margin:0;font-size:clamp(12px,2.4vh,19px);letter-spacing:.20em}
+#settings .setHead .btn{flex:0 0 auto}
+#settings .scroll{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+/* any panel whose content is taller than the phone must be scrollable, never clipped */
+.screen .scroll{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;max-height:100%}
 .hide{display:none !important}
 
 /* ---------- film grain + vignette ---------- */
@@ -317,8 +326,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 
   <!-- ============ SETTINGS ============ -->
   <div class="screen" id="settings">
-    <div class="scroll" style="justify-content:flex-start;padding-top:1vh">
+    <div class="setHead">
+      <button class="btn ghost" id="btnSetBack" data-back="menu" data-i18n="back">Back</button>
       <h2 class="sc" data-i18n="settings">Settings</h2>
+    </div>
+    <div class="scroll" style="justify-content:flex-start;padding-top:1vh">
       <div class="settings">
         <div class="srow"><div class="lbl" data-i18n="language">Language</div>
           <div class="val"><div class="seg" id="segLang"><button data-lang="ar">العربية</button><button data-lang="en">English</button></div></div></div>
@@ -344,9 +356,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
           <div class="val"><button class="btn ghost" id="btnReset" data-i18n="reset2">Erase</button></div></div>
         <div class="srow"><div class="k" data-i18n="layout">Controls</div>
           <div class="val"><button class="btn ghost" id="btnLayout" data-i18n="layoutEdit">Edit</button></div></div>
-      </div>
-      <div class="row" style="margin-top:2vh">
-        <button class="btn" id="btnSetBack" data-back="menu" data-i18n="back">Back</button>
       </div>
       <div class="small" id="verLine" style="margin-top:1.4vh">HUSH v5.0 · Akrvex Games Studio</div>
     </div>
@@ -6833,6 +6842,35 @@ function runTests(){
     ok('v5: keyboard and mouse drive the real handlers (W to walk, F for the torch, drag to look)',
        km&&fwd&&moved>0.25&&rel&&f0!==f1&&looked,
        'key='+km+' axis='+mv.y.toFixed(2)+' walked='+moved.toFixed(2)+'m release='+rel+' torch='+f0+'->'+f1+' look='+looked);
+    toMenu();
+  })();
+
+
+  /* ---- v5-22. every panel has an exit on screen, settings list scrolls (Adam's report) ---- */
+  (function(){
+    SET.story={}; SET.unlocked=3; startGame(0,2);
+    document.getElementById('btnPause').click();
+    document.getElementById('btnPauseSettings').click();
+    var bad=[];
+    function onScreen(id){ var e=document.getElementById(id); if(!e) return false;
+      var r=e.getBoundingClientRect(); return r.width>0 && r.top>=-1 && r.bottom<=innerHeight+1; }
+    var sc=document.querySelector('#settings .scroll');
+    if(!onScreen('btnSetBack')) bad.push('settings back off screen');
+    var scSh=sc.scrollHeight, scCh=sc.clientHeight, scrolls=(scSh>scCh);
+    sc.scrollTop=9999;
+    var reachBottom=(document.getElementById('btnLayout').getBoundingClientRect().bottom<=innerHeight+1);
+    document.getElementById('btnSetBack').click();
+    var backToPause=document.getElementById('pause').classList.contains('on');
+    document.getElementById('btnResume').click();
+    toMenu(); document.getElementById('btnSettings').click();
+    if(!onScreen('btnSetBack')) bad.push('settings back off screen from menu');
+    document.getElementById('btnSetBack').click();
+    var backToMenu=document.getElementById('menu').classList.contains('on');
+    showScreen('layout'); if(!onScreen('btnLayoutBack')) bad.push('layout back off screen');
+    showScreen('story'); if(!onScreen('btnStoryBack')) bad.push('story back off screen');
+    ok('v5: every panel has its exit on screen and the settings list scrolls to its last control',
+       bad.length===0 && scrolls && reachBottom && backToPause && backToMenu,
+       bad.length?bad.join('; '):('list '+scSh+'px in '+scCh+'px reachBottom='+reachBottom+' pause='+backToPause+' menu='+backToMenu));
     toMenu();
   })();
 
