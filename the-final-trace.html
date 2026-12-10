@@ -13665,6 +13665,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
         '<button class="m6-new" id="m6new">قضية جديدة<small>تبدأ من الأول بقضية متولدة</small></button>' +
       '</div>' +
       '<div class="m6-row">' +
+        '<button class="m6-tile" id="m6home"><b>' + T('رجوع للقايمة الرئيسية', 'Back to main menu') + '</b><span>' + T('تسيب القضية وترجع', 'Leave the case and go back') + '</span></button>' +
         '<button class="m6-tile" data-m6="emails"><b>إيميلات القضايا</b><span>' + (retired() ? T('المكتب قفل','The office is closed') : (C.offers.length ? N(C.offers.length) + ' عرض مستني' : T('مفيش عروض جديدة','No new offers'))) + '</span></button>' +
         '<button class="m6-tile" data-m6="office"><b>المكتب</b><span>' + lvl.name + '</span></button>' +
         '<button class="m6-tile" data-m6="settings"><b>الإعدادات</b><span>جودة · أصوات · موسيقى · مقاس الشاشة</span></button>' +
@@ -13700,6 +13701,26 @@ s100: 'خلاص، أنا هقول كل حاجة.'
     Array.prototype.forEach.call(s.querySelectorAll('[data-m6]'), function (b) {
       b.onclick = function () { tap(); go(b.getAttribute('data-m6')); };
     });
+    var hb = document.getElementById('m6home');
+    if (hb) hb.onclick = function () {
+      tap();
+      var _mid = !!(state.found.length || state.read.length || (state.accused && state.accused.suspect) || state.finished);
+      if (_mid && !confirm(T('ترجع للقايمة الرئيسية؟ التحقيق اللي مفتوح هيبدأ من الأول.', 'Back to the main menu? The open case starts over.'))) return;
+      try { if (window.Music && Music.stop) Music.stop(); } catch (e) {}
+      try { closeModal(); } catch (e) {}
+      try {
+        state.found = []; state.read = []; state.sel = null;
+        state.wrong = 0; state.hints = 0;
+        state.accused = { suspect: null, evidence: null, motive: null, text: '' };
+        state.result = null; state.finished = false; state.court = null;
+        state.missions = []; state.cctvSeen = [];
+        state.closed = 0; state.chalk = {}; state.tab = 'desk';
+        state.startedAt = Date.now();
+      } catch (e) {}
+      try { save(); } catch (e) {}
+      try { var _tt = document.getElementById('title'); if (_tt) _tt.classList.add('gone'); } catch (e) {}
+      try { go('start'); } catch (e) {}
+    };
   }
 
   function startCase() {
