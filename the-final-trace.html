@@ -6644,32 +6644,31 @@ boot();
   function say(who, name, text, audioId, cb) {
     const el = $c('#c2sub');
     if (!el) return;
+    /* المحكمة نص بس: مفيش مقطع صوت ولا كلام من جهاز */
+    window.__tftLastClip = null;
+    clearInterval(talkTimer);
+    talkTimer = null;
+    if (window.__tftCourtHold) { clearTimeout(window.__tftCourtHold); window.__tftCourtHold = null; }
     el.innerHTML = '<span class="nm">' + name + '</span><span id="c2txt"></span>';
     speaker(who);
-    /* كل سطر ليه ملف صوت جاهز جوّا اللعبة، والمعروض هو نص الملف بالحرف */
-    const B = (window.TFT_CLIPS && window.TFT_CLIPS[audioId]) || null;
-    const shown = B ? B.t : String(text || '');
-    const d = (function () {
-      if (B) {
-        try {
-          var a = new Audio(B.a);
-          a.volume = 0.98;
-          var pr = a.play(); if (pr && pr.catch) pr.catch(function () {});
-          window.__tftLastClip = { id: audioId, text: B.t };
-          return Math.max(1.6, (B.t || '').length / 12);
-        } catch (e) {}
-      }
-      return (typeof playLine === 'function' ? playLine(audioId) : 0) || 1.6;
-    })();
+    const shown = String(text || '').trim();
     const t = $c('#c2txt');
-    const dur = Math.max(900, d * 1000 * 0.94);
-    t.textContent = '';
-    clearInterval(talkTimer);
+    const typeMs = Math.max(650, shown.length * 38);
+    const holdMs = Math.max(1100, Math.min(2800, shown.length * 48));
+    const step = Math.max(18, typeMs / Math.max(1, shown.length));
     let i = 0;
-    const step = Math.max(16, dur / Math.max(1, shown.length));
     talkTimer = setInterval(() => {
-      i++; t.textContent = shown.slice(0, i);
-      if (i >= shown.length) { clearInterval(talkTimer); stopTalk(); if (cb) setTimeout(cb, 320); }
+      i++;
+      t.textContent = shown.slice(0, i);
+      if (i >= shown.length) {
+        clearInterval(talkTimer);
+        talkTimer = null;
+        stopTalk();
+        window.__tftCourtHold = setTimeout(function () {
+          window.__tftCourtHold = null;
+          if (cb) cb();
+        }, holdMs);
+      }
     }, step);
   }
 
@@ -6749,7 +6748,7 @@ boot();
       (function (r0) { setTimeout(function () { try { if (stt.round === r0) { $$c('.court2 .abtn').forEach(function (b) { b.disabled = false; }); } } catch (e1) {} }, 15000); })(stt.round);
       $$c('.court2 .abtn').forEach(b => b.disabled = true);
       const judgeLine = good ? p7pick('ok') : p7pick('no');
-      say('pros', 'المحقق', '', (window.TFT_INVNEXT ? (TFT_INVNEXT('court') || 'pros1') : 'pros1'), () => {
+      say('pros', 'المحقق', (window.TFT_SAY ? TFT_SAY.court(cur.a[i]) : (cur.a[i] || '')), null, () => {
       say('judge', L('القاضي', 'Judge', 'Juge', 'Juez'), judgeLine, good ? 'judge_ok' : 'judge_no', () => {
         say(good ? 'pros' : 'def', good ? 'المحقق' : 'المحامي', reply, good ? 'pros1' : 'def1', () => {
           stt.round++;
@@ -14729,6 +14728,7 @@ window.FILM_AUDIO_DATA = {"txt": {"باسم كلية الحقوق، أبارك �
     document.addEventListener(n, function () {
       var a = unlock();
       if (a && !a.src) {
+        if (typeof state !== 'undefined' && state.screen === 'court') { window.__tftUnlockPending = true; return; }
         try {
           a.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
           a.volume = 0;
@@ -18539,6 +18539,30 @@ window.TFT_INV = {court:["inv_c0", "inv_c1", "inv_c2", "inv_c3", "inv_c4", "inv_
     } catch (e) {}
   }
   setInterval(hookPhone, 500);
+})();
+
+/* ===================== PASS 9l: المحكمة من غير أي صوت ===================== */
+(function () {
+  'use strict';
+  function inCourt() {
+    try { return typeof state !== 'undefined' && state && state.screen === 'court'; } catch (e) { return false; }
+  }
+  function muteSfx() {
+    var S = window.SFX;
+    if (!S || S.__p9mute) return !!S;
+    var wrapped = {};
+    Object.keys(S).forEach(function (k) {
+      if (typeof S[k] !== 'function') { wrapped[k] = S[k]; return; }
+      wrapped[k] = function () {
+        if (inCourt()) return;
+        return S[k].apply(S, arguments);
+      };
+    });
+    wrapped.__p9mute = 1;
+    window.SFX = wrapped;
+    return true;
+  }
+  if (!muteSfx()) { var n = 0, iv = setInterval(function () { if (muteSfx() || ++n > 40) clearInterval(iv); }, 200); }
 })();
 
 </script>
