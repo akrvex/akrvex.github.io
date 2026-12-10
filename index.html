@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="akrvex-build" content="2026-12-10.10">
+<meta name="akrvex-build" content="2026-12-10.11">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Akrvex Games Studio — independent browser games</title>
 <meta name="description" content="Akrvex Games Studio: browser games from a solo developer in Egypt. Play Outpost Zero, HUSH and The Final Trace in your browser, or download the single file.">
@@ -877,6 +877,7 @@ html[lang="ar"] .f2-col h2{letter-spacing:.02em;font-size:12.5px}
           <button class="tab on" type="button" data-filter="all" data-i18n="updates.all">الكل</button>
           <button class="tab" type="button" data-filter="outpost">Outpost Zero</button>
           <button class="tab" type="button" data-filter="hush">HUSH</button>
+          <button class="tab" type="button" data-filter="tft">The Final Trace</button>
         </div>
         <div class="log" id="log-home"></div>
       </div>
@@ -1938,6 +1939,12 @@ LOG=[
  fr:"Dans cette version : Escouade contre escouade avec une phase d'achat en zone rouge (5000 pièces, tir allié désactivé), Battle Royale, le Terrain d'entraînement avec 13 armes, quatre difficultés et sept cartes, et le Coop en ligne avec hôte ou code, plus la boutique et les emotes.",
  es:"En esta versión: Escuadrón contra escuadrón con fase de compra en zona roja (5000 monedas, fuego amigo desactivado), Battle Royale, el Campo de entrenamiento con 13 armas, cuatro dificultades y siete mapas, y el Coop en línea con anfitrión o código, además de la tienda y los gestos."}},
 
+{g:"tft",v:"v13",d:"2026-12-10",latest:1,t:{
+ en:"In this version: the game opens on a menu with a new case, continue and settings; the case file gives the victim, the place, the time of death and the cause; 26 pieces of evidence and four suspects to work through; a timeline that puts every alibi on the same clock; and a case report at the end that scores what you found and what you missed.",
+ ar:"في النسخة دي: اللعبة بتفتح على منيو فيه لعبة جديدة وكمّل التقدم والإعدادات، وملف القضية فيه الضحية والمكان ووقت الوفاة والسبب، و٢٦ ورقة أدلة وأربع متهمين، وخط زمني بيحط حجة كل متهم على نفس الساعة، وتقرير قضية في الآخر بيقيّم اللي جبته واللي فاتك.",
+ fr:"Dans cette version : le jeu s'ouvre sur un menu avec nouvelle affaire, reprendre et réglages ; le dossier donne la victime, le lieu, l'heure du décès et la cause ; 26 pièces à conviction et quatre suspects à démêler ; une chronologie qui place chaque alibi sur la même horloge ; et un rapport final qui note ce que tu as trouvé et ce que tu as raté.",
+ es:"En esta versión: el juego abre en un menú con caso nuevo, continuar y ajustes; el expediente da la víctima, el lugar, la hora de la muerte y la causa; 26 piezas de prueba y cuatro sospechosos que desenredar; una línea de tiempo que pone cada coartada en el mismo reloj; y un informe final que puntúa lo que encontraste y lo que fallaste."}},
+
 {g:"hush",v:"v4.0",d:"2026-12-07",t:{
  en:"The legs are gone: look all the way down and there is floor and torch, nothing else. The first-person hands rebuilt with real movement: walk bob, idle breathing, hands that trail when you turn, a dip when you switch the torch, the key pickup and the door push. The placeholder sounds replaced with a horror score synthesised in code: slow minor pads, a sub bass, a noise air bed, a heartbeat that comes in as tension rises, a stab on a chase, and creaks, drips and whispers. Stamina, torch and noise are liquid glass pills with labels. All game text in Cloister Black, including the studio name in the settings. The dead-battery bug is fixed and the sound starts on the first tap.",
  ar:"الرجلين اتشالت خالص: بص لتحت لآخر درجة وهتشوف الأرض والكشاف وبس. الإيد اتبنت من الأول بحركة حقيقية: مشي، تنفس وانت واقف، إيد بتتأخر لما تلف، هزة لما تشغّل الكشاف، ولمّة المفتاح ودفع الباب. الأصوات القديمة اتشالت وحلّ محلها سكور رعب متعمول جوه اللعبة: أوتار بطيئة، بيس، هواء، دقات قلب بتزيد مع التوتر، وستاب وقت المطاردة، وصوت أبواب وقطرات وهمس. الستامينا والكشاف والصوت بقوا بيلز liquid glass وجنب كل واحد اسمه. كل نص اللعبة بخط Cloister Black، واسم الاستوديو في الإعدادات كمان. باج البطارية اللي كانت بتموت للأبد اتصلح، والصوت بيفتح من أول لمسة.",
@@ -2140,8 +2147,10 @@ var filter="all";
 function logItem(e){
   var d=document.createElement("div");
   d.className="ver"+(e.latest?" latest":"");
-  var gm=e.g==="hush"?"HUSH":"Outpost Zero";
-  var chip=e.g==="hush"?'<span class="chip blood">HUSH</span>':'<span class="chip amber">Outpost Zero</span>';
+  var GM={hush:["HUSH","blood"],outpost:["Outpost Zero","amber"],tft:["The Final Trace","amber"]};
+  var m=GM[e.g]||GM.outpost;
+  var gm=m[0];
+  var chip='<span class="chip '+m[1]+'">'+m[0]+'</span>';
   var latest=e.latest?' <span class="chip" style="font-size:10.5px">'+t("updates.latest")+'</span>':"";
   var dt=e.d?' <span class="chip date" style="font-size:10.5px">'+new Date(e.d+"T12:00:00").toLocaleDateString(lang==="ar"?"ar-EG":lang,{day:"numeric",month:"short",year:"numeric"})+'</span>':"";
   d.innerHTML='<div class="top"><b>'+e.v+'</b>'+chip+latest+dt+'</div><p>'+(e.t[lang]||e.t.en)+'</p>';
