@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="akrvex-build" content="2026-12-10.14">
+<meta name="akrvex-build" content="2026-12-10.15">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Akrvex Games Studio — independent browser games</title>
 <meta name="description" content="Akrvex Games Studio: browser games from a solo developer in Egypt. Play Outpost Zero, HUSH and The Final Trace in your browser, or download the single file.">
@@ -716,7 +716,7 @@ html[lang="ar"] .f2-col h2{letter-spacing:.02em;font-size:12.5px}
             <a class="btn" href="#about" data-nav data-i18n="hero.cta2">إزاي بصنع الألعاب</a>
           </div>
           <div class="stats rv" style="--d:240ms">
-            <div><b>2</b><span data-i18n="hero.s1">لعبتين منشورين</span></div>
+            <div><b id="stat-games">3</b><span data-i18n="hero.s1">ألعاب منشورة</span></div>
             <div><b id="stat-versions">31</b><span data-i18n="hero.s2">نسخة اتنزلت</span></div>
             <div><b>0</b><span data-i18n="hero.s3">تنزيل مطلوب</span></div>
           </div>
@@ -813,7 +813,7 @@ html[lang="ar"] .f2-col h2{letter-spacing:.02em;font-size:12.5px}
       <div class="wrap">
         <div class="eyebrow rv" data-i18n="games.eyebrow">الألعاب</div>
         <h2 class="sec-h rv" style="--d:60ms" data-i18n="games.title">ألعابي</h2>
-        <p class="lead rv" style="--d:100ms" data-i18n="games.lead">لعبتين لحد دلوقتي، والتالتة في الطريق. اضغط على البوستر تفتح صفحة اللعبة: القصة، المميزات، وكل نسخة اتنزلت.</p>
+        <p class="lead rv" style="--d:100ms" data-i18n="games.lead">تلات ألعاب لحد دلوقتي، وغيرهم في الطريق. اضغط على البوستر تفتح صفحة اللعبة: القصة، المميزات، وكل نسخة اتنزلت.</p>
 
         <div class="games-grid">
           <a class="gcard rv" href="#/games/hush" style="--d:60ms">
@@ -1398,9 +1398,9 @@ I18N.ar={
 "hero.eyebrow":"ألعاب مستقلة · بالذكاء الاصطناعي · تلعب في المتصفح",
 "hero.lead":"Akrvex استوديو ألعاب صغير من مصر. تلات ألعاب في المتصفح على الموبايل والكمبيوتر: Outpost Zero وHUSH وThe Final Trace. من غير تحميل ولا تسجيل، وكل لعبة ملف HTML واحد: تلعبها في المتصفح على طول، أو تنزّلها وتلعبها من غير نت.",
 "hero.cta1":"العب الآن","hero.cta2":"إزاي بصنع الألعاب",
-"hero.s1":"لعبتين منشورين","hero.s2":"نسخة اتنزلت","hero.s3":"تنزيل مطلوب",
+"hero.s1":"ألعاب منشورة","hero.s2":"نسخة اتنزلت","hero.s3":"تنزيل مطلوب",
 "games.eyebrow":"الألعاب","games.title":"ألعابي",
-"games.lead":"لعبتين لحد دلوقتي، والتالتة في الطريق. اضغط على البوستر تفتح صفحة اللعبة: القصة، المميزات، وكل نسخة اتنزلت.",
+"games.lead":"تلات ألعاب لحد دلوقتي، وغيرهم في الطريق. اضغط على البوستر تفتح صفحة اللعبة: القصة، المميزات، وكل نسخة اتنزلت.",
 "card.open":"افتح الصفحة",
 "card.hush.tag":"رعب · بقاء · تخفي",
 "card.hush.blurb":"مستشفى مهجور، وحش بيسمع جريك، وتلات مفاتيح بينك وبين الباب.",
@@ -1534,7 +1534,7 @@ I18N.en={
 "hero.cta1":"Play now","hero.cta2":"How I make them",
 "hero.s1":"games released","hero.s2":"versions shipped","hero.s3":"installs needed",
 "games.eyebrow":"Games","games.title":"My games",
-"games.lead":"Two games so far, a third on the way. Tap a poster to open its page: the story, the features and every version that shipped.",
+"games.lead":"Three games so far, and more on the way. Tap a poster to open its page: the story, the features and every version that shipped.",
 "card.open":"Open page",
 "card.hush.tag":"Horror · Survival · Stealth",
 "card.hush.blurb":"An abandoned hospital, a creature that hears you run, and three keys between you and the door.",
@@ -1668,7 +1668,7 @@ I18N.fr={
 "hero.cta1":"Jouer","hero.cta2":"Ma méthode",
 "hero.s1":"jeux sortis","hero.s2":"versions publiées","hero.s3":"installation requise",
 "games.eyebrow":"Jeux","games.title":"Mes jeux",
-"games.lead":"Deux jeux pour l'instant, un troisième en route. Touchez une affiche pour ouvrir sa page : l'histoire, les fonctions et toutes les versions sorties.",
+"games.lead":"Trois jeux pour l'instant, d'autres en route. Touchez une affiche pour ouvrir sa page : l'histoire, les fonctions et toutes les versions sorties.",
 "card.open":"Voir la page",
 "card.hush.tag":"Horreur · Survie · Infiltration",
 "card.hush.blurb":"Un hôpital abandonné, une créature qui entend vos pas, et trois clés entre vous et la porte.",
@@ -1802,7 +1802,7 @@ I18N.es={
 "hero.cta1":"Jugar ahora","hero.cta2":"Cómo los hago",
 "hero.s1":"juegos publicados","hero.s2":"versiones lanzadas","hero.s3":"instalaciones necesarias",
 "games.eyebrow":"Juegos","games.title":"Mis juegos",
-"games.lead":"Dos juegos por ahora, y un tercero en camino. Toca un póster para abrir su página: la historia, las funciones y todas las versiones publicadas.",
+"games.lead":"Tres juegos por ahora, y más en camino. Toca un póster para abrir su página: la historia, las funciones y todas las versiones publicadas.",
 "card.open":"Abrir página",
 "card.hush.tag":"Terror · Supervivencia · Sigilo",
 "card.hush.blurb":"Un hospital abandonado, una criatura que oye tus pasos y tres llaves entre tú y la puerta.",
@@ -2779,6 +2779,8 @@ for(var l2 in Y){if(!I18N[l2])I18N[l2]={};for(var k2 in Y[l2])I18N[l2][k2]=Y[l2]
   };
 
   /* --- 3. shipped-version count is the real length of the log --- */
+  var sg=document.getElementById("stat-games");
+  if(sg&&typeof GAME_FILES!=="undefined")sg.textContent=String(Object.keys(GAME_FILES).length);
   var sv=document.getElementById("stat-versions");
   if(sv)sv.textContent=String(LOG.length);
   renderLog();
