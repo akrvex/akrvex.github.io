@@ -1,0 +1,16 @@
+Square social key art for the same low-poly battle-royale shooter, in exactly the art style, palette and world of the reference poster image: flat-shaded low-poly 3D, chunky faceted geometry, boxy forms, no textures, no photorealism, no realistic humans, no film grain.
+
+Do not copy the reference layout. Keep the same character design, the same village, the same palette and the same low-poly language.
+
+Square composition, three depth layers, all important subject matter inside the central 80 percent of the frame:
+CENTRE-LEFT FOREGROUND: the same low-poly soldier character seen from behind at a three-quarter angle, standing on a faceted green ridge, helmet, backpack, olive and charcoal kit, blocky dark-grey assault rifle held diagonally across the body. Full figure, feet on the ridge.
+MIDDLE: a low-poly village of boxy houses with red and brown pitched roofs, faceted conifer trees, angular grey boulders, a dirt track, and one small boxy low-poly dune buggy with oversized wheels.
+BACKGROUND: layered faceted mountain ranges fading into pale blue haze, pale blue sky, one large soft white sun disc low over the mountains.
+
+Keep the TOP 30 PERCENT of the frame calm and uncluttered: open sky and hazy mountain tops only, no character, no vehicle, no trees, because a title will be placed there.
+
+Palette strictly from the game: grass 5f8f47 and 4f7d3b, trees 2f6b34 and 3f8a40, walls d9c9a5 with roofs 8a3a2a, rock blue-grey b5c0c9, sky 8fc4ee, fog a9cfe6. Warm low sunlight from the left, crisp flat-shaded facets.
+
+Soft dark vignette toward the edges so it sits on a pure black website, high contrast, cinematic scale while still unmistakably low-poly game art.
+
+ABSOLUTELY NO TEXT, no lettering, no numbers, no logos, no watermark, no UI, no HUD. No helicopters, no aircraft, no tanks, no drones, no APC. Only the low-poly meadow world, one soldier, one rifle, one dune buggy.

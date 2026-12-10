@@ -1,0 +1,58 @@
+{
+  "jobs": [
+    {
+      "art": "/home/sandbox/akrvex/poster/master.png",
+      "size": [720, 1080],
+      "scale": 2,
+      "out": "/home/sandbox/akrvex/poster/draft-card.png",
+      "zoom": 1.06,
+      "focus_x": 0.5,
+      "focus_y": 0.44,
+      "vignette": 0.42,
+      "sat": 1.06,
+      "con": 1.07,
+      "shades": [
+        [[0.0, 0.58], [0.10, 0.52], [0.20, 0.44], [0.28, 0.36], [0.36, 0.24], [0.44, 0.12], [0.52, 0.02], [0.60, 0.0], [0.88, 0.0], [1.0, 0.32]]
+      ],
+      "lockup": {
+        "align": "center",
+        "margin": 54,
+        "y": 186,
+        "mark": 30,
+        "brand": "AKRVEX",
+        "brand_size": 20,
+        "brand_tracking": 1.4,
+        "sub": "GAMES STUDIO",
+        "sub_size": 9,
+        "sub_tracking": 2.4,
+        "gap_brand_title": 18,
+        "title": "OUTPOST ZERO",
+        "title_size": 64,
+        "title_tracking": 0.5,
+        "gap_title_rule": 12,
+        "rule": 92,
+        "rule_h": 3,
+        "gap_rule_tag": 14,
+        "tag": "SQUAD \u00b7 BATTLE ROYALE \u00b7 ONLINE CO-OP",
+        "tag_size": 13.5,
+        "tag_tracking": 2.2,
+        "version": "V11.0",
+        "gap_tag_ar": 10,
+        "ar_items": [
+          [["\u0634\u0648\u062a\u0631", "ar"], ["3D", "lat"]],
+          [["\u0628\u0627\u062a\u0644 \u0631\u0648\u064a\u0627\u0644", "ar"]],
+          [["\u0645\u0648\u0628\u0627\u064a\u0644", "ar"]]
+        ],
+        "ar_size": 25,
+        "gap_ar_after": 0,
+        "shadow_blur": 5,
+        "shadow_alpha": 0.6,
+        "shadow_dy": 2,
+        "footer": "AKRVEX.GITHUB.IO",
+        "footer_size": 9,
+        "footer_tracking": 3.0,
+        "footer_y": 1032
+      }
+    }
+  ]
+}

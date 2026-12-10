@@ -1,0 +1,16 @@
+Create a brand-new premium video-game key-art poster for a low-poly mobile battle-royale shooter, rendered in EXACTLY the art style of the three reference screenshots: flat-shaded low-poly 3D, chunky faceted geometry, simple boxy forms, low polygon counts, no surface textures, no photorealism, no realistic human anatomy, no film grain, no painterly brushwork.
+
+Do NOT copy the layout or UI of the references. Use them only for the art style, the palette, and the design language of the world and the character.
+
+Composition, portrait poster with three depth layers:
+FOREGROUND (lower centre, roughly the bottom 55 percent of the frame): one low-poly soldier character seen from behind at a three-quarter angle, standing on a faceted green grassy ridge. The character is a blocky low-poly humanoid built from simple angular boxes and wedges: helmeted head, squared shoulders, backpack, olive-green and charcoal kit, no fabric texture. He holds a blocky dark-grey assault rifle diagonally across the body, muzzle pointing down to the right. Clear readable silhouette against the sky. Not photoreal, not a realistic soldier photo.
+MID-GROUND: a low-poly village of boxy houses with red and brown pitched roofs, a few faceted conifer trees, large angular grey boulders, a dirt track, and one small boxy low-poly dune buggy with oversized wheels parked on the grass. All geometry chunky and faceted, flat shaded.
+BACKGROUND: layered faceted mountain ranges fading into pale blue haze, and a pale blue sky with one large soft white sun disc low over the mountains, light fog in the valleys.
+
+Keep the TOP 40 PERCENT of the frame calm and uncluttered: only sky and distant hazy mountains there, no character, no vehicle, no trees, because a title will be placed there.
+
+Palette strictly from the game: grass greens 5f8f47 and 4f7d3b, tree greens 2f6b34 and 3f8a40, wall creams and reds d9c9a5 and 8a3a2a, rock blue-grey b5c0c9, sky 8fc4ee, fog a9cfe6. Warm low sunlight from the left with crisp flat-shaded facets and visible polygon planes.
+
+Poster treatment: slightly deepened shadows and a soft dark vignette toward the frame edges so the art sits on a pure black website, high contrast, cinematic sense of scale while still unmistakably low-poly game art.
+
+ABSOLUTELY NO TEXT, no lettering, no numbers, no logos, no watermark, no UI, no HUD, no crosshair, no buttons. No helicopters, no aircraft, no tanks, no drones, no APC, no modern military hardware other than the single small dune buggy. Nothing invented: only the low-poly meadow world, one soldier, one rifle, one buggy.
