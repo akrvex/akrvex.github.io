@@ -2028,10 +2028,8 @@ function renderLog(){
   if(all){
     all.innerHTML="";
     all.classList.remove("clip");
-    var seen={};
     LOG.forEach(function(e){
       if(filter!=="all"&&e.g!==filter)return;
-      if(filter==="all"){seen[e.g]=(seen[e.g]||0)+1;if(seen[e.g]>3)return}
       all.appendChild(logItem(e));
     });
     if(all.children.length>8){
