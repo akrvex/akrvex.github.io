@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="akrvex-build" content="2026-12-10.1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Akrvex Games Studio — independent browser games</title>
 <meta name="description" content="Akrvex Games Studio: browser games from a solo developer in Egypt. Play Outpost Zero, HUSH and The Final Trace in your browser, or download the single file.">
@@ -2602,6 +2603,21 @@ for(var l2 in Y){if(!I18N[l2])I18N[l2]={};for(var k2 in Y[l2])I18N[l2][k2]=Y[l2]
   if(window.console&&console.debug)console.debug("[akrvex] route:",current,"lang:",lang);
 })();
 
+/* stale-copy guard: one check per page load, at most one reload per tab session */
+(function(){
+  var m=document.querySelector('meta[name="akrvex-build"]');
+  if(!m||!/^https?:$/.test(location.protocol))return;
+  if(/[?&]v=/.test(location.search))return;
+  try{ if(sessionStorage.getItem("akrvex-build-reload"))return; }catch(e){}
+  fetch("build.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){
+    var live=String(t||"").trim().split(/\s+/)[0], here=m.getAttribute("content");
+    if(!live||!here||live===here)return;
+    try{ sessionStorage.setItem("akrvex-build-reload","1"); }catch(e){}
+    var u=new URL(location.href);
+    u.search=(u.search?u.search+"&":"?")+"v="+encodeURIComponent(live);
+    location.replace(u.toString());
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>
