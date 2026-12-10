@@ -9195,6 +9195,12 @@ function toMenu() {
   hudShow(false);
   $("ctl").classList.add("hide");
   $("menu").classList.remove("hide");
+  // v12.15 fix: opening a mode panel calls showPanel(id), which hides #mleft so the
+  // panel can take the left side. Nothing ever put it back, so leaving a match
+  // returned to the menu with the mode buttons still hidden and no way to start
+  // another game. showPanel(null) is the one call that un-hides #mleft and clears
+  // every panel, so return-to-menu goes through it.
+  showPanel(null);
   $("pPause").classList.add("hide");
   $("pEnd").classList.add("hide");
   vmFor = null;
