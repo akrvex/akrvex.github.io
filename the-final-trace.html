@@ -24333,3 +24333,66 @@ module.exports = { make, ARABIC };
 
 </script>
 <script>window.__TFTP&&window.__TFTP(95,"ui")</script>
+
+<script>
+/* v17 — retirement: no assistants list, the shop is reachable, and the computer,
+   the evidence library and the timeline no longer open. */
+(function () {
+  'use strict';
+  function L(ar, en, fr, es) {
+    var l = 'ar';
+    try { l = (state && state.lang) || 'ar'; } catch (e) {}
+    return l === 'en' ? en : l === 'fr' ? fr : l === 'es' ? es : ar;
+  }
+  function isRetired() {
+    try { if (window.END && END.retired) return true; } catch (e) {}
+    try { if (state && state.retired) return true; } catch (e) {}
+    return false;
+  }
+  function stripDesk() {
+    if (!isRetired()) return;
+    try {
+      var st = document.getElementById('stage');
+      if (!st) return;
+      Array.prototype.forEach.call(st.querySelectorAll('button.rm-mon, button.scene-tool, .scene-tool, .rm-mon'), function (b) {
+        if (b.parentNode) b.parentNode.removeChild(b);
+      });
+    } catch (e) {}
+  }
+  function fixMenu() {
+    if (!isRetired()) return;
+    try {
+      var m = document.querySelector('#stage .m6');
+      if (!m) return;
+      var mis = m.querySelector('.m6-tile[data-m6="missions"]');
+      if (mis && mis.parentNode) mis.parentNode.removeChild(mis);
+      if (!m.querySelector('.m6-tile[data-m6="shop"]')) {
+        var row = m.querySelector('.m6-row');
+        if (row) {
+          var b = document.createElement('button');
+          b.className = 'm6-tile';
+          b.setAttribute('data-m6', 'shop');
+          b.innerHTML = '<b>' + L('المتجر', 'Shop', 'Boutique', 'Tienda') + '</b><span>' +
+            L('اظبط مكتبك', 'Fix up your desk', 'Rangez votre bureau', 'Arregla tu escritorio') + '</span>';
+          b.onclick = function () {
+            try { if (window.SFX && SFX.tap) SFX.tap(); } catch (e) {}
+            try { go('shop'); } catch (e) {}
+          };
+          row.appendChild(b);
+        }
+      }
+    } catch (e) {}
+  }
+  function sweep() { stripDesk(); fixMenu(); }
+  function boot() {
+    sweep();
+    try {
+      var st = document.getElementById('stage');
+      if (st && window.MutationObserver) new MutationObserver(function () { sweep(); }).observe(st, { childList: true, subtree: true });
+    } catch (e) {}
+    setTimeout(sweep, 400); setTimeout(sweep, 1200); setTimeout(sweep, 2500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  window.TFT_RETIRED_SWEEP = sweep;
+})();
+</script>
