@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="akrvex-build" content="2026-12-10.1">
+<meta name="akrvex-build" content="2026-12-10.2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Akrvex Games Studio — independent browser games</title>
 <meta name="description" content="Akrvex Games Studio: browser games from a solo developer in Egypt. Play Outpost Zero, HUSH and The Final Trace in your browser, or download the single file.">
@@ -337,6 +337,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px;color:var(--muted);f
   border-bottom:1px solid var(--line)}
 .ghero .bg{position:absolute;inset:0;z-index:0}
 .ghero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.ghero .bg picture{display:block;width:100%;height:100%}
 .ghero .bg::after{content:"";position:absolute;inset:0;
   background:linear-gradient(to top,var(--bg) 1%,rgba(0,0,0,.72) 38%,rgba(0,0,0,.25) 72%,rgba(0,0,0,.55) 100%)}
 .ghero .in{position:relative;z-index:1;padding-block:clamp(30px,5vw,56px);margin-inline:auto}
@@ -883,7 +884,7 @@ html[lang="ar"] .f2-col h2{letter-spacing:.02em;font-size:12.5px}
   <!-- ================= OUTPOST ZERO ================= -->
   <div class="view" id="v-outpost" hidden>
     <section class="ghero">
-      <div class="bg"><img src="assets/outpost.webp" width="720" height="1080" alt="Outpost Zero key art" decoding="async"></div>
+      <div class="bg"><picture><source media="(min-width:820px)" srcset="assets/outpost-hero.webp"><img src="assets/outpost.webp" width="720" height="1080" alt="Outpost Zero key art" decoding="async"></picture></div>
       <div class="in wrap">
         <div class="row" style="gap:8px;margin-bottom:6px">
           <span class="chip">v11.0</span>
