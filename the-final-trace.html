@@ -763,7 +763,7 @@ textarea.hyp:focus{outline:none;border-color:#b8912f;box-shadow:0 0 0 3px rgba(1
 html,body{overflow:hidden!important;background:#070402;height:100%;width:100%}
 #frame{position:fixed;left:0;top:0;width:844px;height:390px;transform-origin:0 0;
   overflow:hidden;background:#0a0603;contain:strict}
-#frame>#app{position:absolute;inset:0;width:844px;height:390px;max-width:none;margin:0;box-shadow:none}
+#frame>#app{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;box-shadow:none}
 #frame .modal-box{max-height:340px}
 #frame .sheet-body{max-width:none;width:100%;height:100%;border-radius:0}
 #frame .sheet-art{height:104px;margin:4px -16px 8px}
@@ -5850,6 +5850,12 @@ function openHelp() {
 /* ---------- fixed design frame: 844x390 scaled to the real window ---------- */
 const FW = 844, FH = 390;
 let baseVW = 0, baseVH = 0;
+function safeIns() {
+  try {
+    const cs = getComputedStyle(document.documentElement);
+    return { t: parseFloat(cs.getPropertyValue("--safeT")) || 0, b: parseFloat(cs.getPropertyValue("--safeB")) || 0 };
+  } catch (e) { return { t: 0, b: 0 }; }
+}
 function fitFrame() {
   const fr = $('#frame'); if (!fr) return;
   const vv = window.visualViewport;
@@ -5859,23 +5865,33 @@ function fitFrame() {
   /* لو الكيبورد فتح: الارتفاع بيقل، فمنزوّدش التصغير ولا نقلب الشاشة */
   if (!baseVW || Math.abs(vw - baseVW) > 60) { baseVW = vw; baseVH = vh; }
   else if (vh > baseVH) baseVH = vh;
-  let k = Math.min(baseVW / FW, baseVH / FH);
-  if (!isFinite(k) || k <= 0) k = 1;
+  const si = safeIns();
+  /* شريط الحالة وشريط الإيماءات بياخدوا من الشاشة، فالتصميم بيكبر بيهم
+     بدل ما ياخدوا من ارتفاع المكتب */
+  const dh = FH + si.t + si.b;
   const kb = vh < baseVH * 0.82;
-  const tx = vx + (vw - FW * k) / 2;
-  let ty = vy + (kb ? 0 : (vh - FH * k) / 2);
+  let k = Math.min(baseVW / FW, (kb ? baseVH : vh) / dh);
+  if (!isFinite(k) || k <= 0) k = 1;
+  /* العرض بيملا الشاشة: من غير أعمدة سودة على الجنبين */
+  const lw = Math.max(FW, vw / k);
+  const tx = vx + (vw - lw * k) / 2;
+  let ty = vy + (kb ? 0 : (vh - dh * k) / 2);
   if (kb) {
     const nb = document.getElementById('nbLayer');
     if (nb) ty = Math.min(ty, vy + vh - 10 - 268 * k);
   }
+  fr.style.width = lw.toFixed(2) + 'px';
+  fr.style.height = dh.toFixed(2) + 'px';
   fr.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
   fr.dataset.k = String(k);
+  fr.dataset.lw = lw.toFixed(2);
   const rt = $('#rotate');
   if (rt) {
     rt.style.left = vx + 'px'; rt.style.top = vy + 'px';
     rt.style.width = vw + 'px'; rt.style.height = vh + 'px';
     rt.classList.toggle('on', vh > vw * 1.02);
   }
+  try { if (window.__TFT_DESK_SPREAD) window.__TFT_DESK_SPREAD(); } catch (e) {}
 }
 function checkOrient() { fitFrame(); }
 function goFullscreen() {
@@ -23268,6 +23284,13 @@ try {
   try { if (typeof FW_CONST === 'number') FW = FW_CONST; } catch (e) {}
   var baseVW = 0, baseVH = 0;
 
+  function dhH() {
+    try {
+      var cs = getComputedStyle(document.documentElement);
+      return FH + (parseFloat(cs.getPropertyValue("--safeT")) || 0) + (parseFloat(cs.getPropertyValue("--safeB")) || 0);
+    } catch (e) { return FH; }
+  }
+
   function typing() {
     try {
       var a = document.activeElement;
@@ -23284,7 +23307,7 @@ try {
     if (!baseVW || Math.abs(vw - baseVW) > 60) { baseVW = vw; baseVH = vh; }
     else if (typing()) baseVH = Math.max(baseVH, vh);
     else baseVH = vh;
-    var k = Math.min(baseVW / FW, baseVH / FH);
+    var k = Math.min(baseVW / FW, baseVH / dhH());
     if (!isFinite(k) || k <= 0) k = 1;
     var kb = typing() && vh < baseVH * 0.82;
     return { k: k, kb: kb, baseVW: baseVW, baseVH: baseVH };
@@ -23294,21 +23317,27 @@ try {
     var fr = document.getElementById('frame');
     if (!fr) return null;
     var c = compute(vw, vh);
-    var tx = vx + (vw - FW * c.k) / 2;
-    var ty = vy + (c.kb ? 0 : (vh - FH * c.k) / 2);
+    var dh = dhH();
+    var lw = Math.max(FW, vw / c.k);
+    fr.style.width = lw.toFixed(2) + "px";
+    fr.style.height = dh.toFixed(2) + "px";
+    var tx = vx + (vw - lw * c.k) / 2;
+    var ty = vy + (c.kb ? 0 : (vh - dh * c.k) / 2);
     if (c.kb) {
       var nb = document.getElementById('nbLayer');
       if (nb) ty = Math.min(ty, vy + vh - 10 - 268 * c.k);
     }
     fr.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + c.k.toFixed(4) + ')';
     fr.dataset.k = String(c.k);
+    fr.dataset.lw = lw.toFixed(2);
+    try { if (W.__TFT_DESK_SPREAD) W.__TFT_DESK_SPREAD(); } catch (e) {}
     var rt = document.getElementById('rotate');
     if (rt) {
       rt.style.left = vx + 'px'; rt.style.top = vy + 'px';
       rt.style.width = vw + 'px'; rt.style.height = vh + 'px';
       rt.classList.toggle('on', vh > vw * 1.02);
     }
-    return { k: c.k, tx: tx, ty: ty, box: { w: FW * c.k, h: FH * c.k }, vw: vw, vh: vh };
+    return { k: c.k, tx: tx, ty: ty, box: { w: lw * c.k, h: dh * c.k }, vw: vw, vh: vh };
   }
 
   function fitFrame() {
@@ -24402,3 +24431,61 @@ module.exports = { make, ARABIC };
   window.TFT_RETIRED_SWEEP = sweep;
 })();
 </script>
+<script>
+/* v19: the desk row was laid out for 844px; spread it to the frame we actually got */
+(function () {
+  'use strict';
+  var FW0 = 844;
+  window.__TFT_DESK_SPREAD = function () {
+    try {
+      var fr = document.getElementById('frame'); if (!fr) return;
+      var lw = parseFloat(fr.dataset.lw || '');
+      if (!isFinite(lw) || lw <= 0) lw = FW0;
+      var ratio = Math.max(1, Math.min(1.35, lw / FW0));
+      var row = document.getElementById('d3row');
+      if (row) {
+        for (var i = 0; i < row.children.length; i++) {
+          var el = row.children[i];
+          if (el.dataset.ol === undefined) el.dataset.ol = el.style.left || '';
+          var ol = parseFloat(el.dataset.ol);
+          if (!isFinite(ol)) continue;
+          el.style.left = (ol * ratio).toFixed(1) + 'px';
+        }
+      }
+      var plane = document.getElementById('d3plane');
+      if (plane) {
+        if (plane.dataset.ow === undefined) plane.dataset.ow = plane.style.width || '';
+        var ow = parseFloat(plane.dataset.ow);
+        if (isFinite(ow) && lw + 320 > ow) plane.style.width = (lw + 320).toFixed(0) + 'px';
+      }
+    } catch (e) {}
+  };
+  function hook() {
+    try {
+      if (typeof window.go === 'function' && !window.go.__spread) {
+        var g = window.go;
+        window.go = function () {
+          var r = g.apply(this, arguments);
+          try { window.__TFT_DESK_SPREAD(); setTimeout(window.__TFT_DESK_SPREAD, 120); setTimeout(window.__TFT_DESK_SPREAD, 500); } catch (e) {}
+          return r;
+        };
+        window.go.__spread = 1;
+      }
+      return typeof window.go === 'function' && !!window.go.__spread;
+    } catch (e) { return false; }
+  }
+  if (!hook()) { var n = 0, iv = setInterval(function () { if (hook() || ++n > 40) clearInterval(iv); }, 250); }
+  try { window.__TFT_DESK_SPREAD(); } catch (e) {}
+  try { setTimeout(window.__TFT_DESK_SPREAD, 600); setTimeout(window.__TFT_DESK_SPREAD, 1500); } catch (e) {}
+})();
+</script>
+<style id="v19-oneRow">
+/* v19: one nav row — rooms on the right, the desk's section tabs beside them */
+#tabs.glassbar{display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:6px!important;padding:3px 6px 5px!important}
+#tabs.glassbar::after{display:none!important}
+#tabs .roombar{flex:0 1 auto!important;width:auto!important;min-width:0!important;gap:4px!important}
+#tabs .subtabs{flex:0 1 auto!important;min-width:0!important;padding:0!important;gap:4px!important;align-items:stretch!important}
+#tabs .rbtn{flex:1 1 auto!important;min-width:0!important}
+#tabs .stab{flex:0 0 auto!important}
+</style>
+
