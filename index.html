@@ -2246,26 +2246,46 @@ route();
   function pick(e){
     return e.target&&e.target.closest?e.target.closest(SEL):null;
   }
+  /* A finger that lands on a card and then drags is scrolling, not tapping:
+     only a press that stays inside the threshold opens the game. */
+  var TH=10, press=null;
+  function reset(){press=null;}
   document.addEventListener('pointerdown',function(e){
     var card=cardOf(e);
     if(card){
-      e.preventDefault();
+      press={x:e.clientX,y:e.clientY,id:e.pointerId,type:e.pointerType||'mouse',href:card.getAttribute('href')};
       fire(card);
-      var h=card.getAttribute('href');
-      setTimeout(function(){location.hash=h.slice(1);},160);
       return;
     }
+    reset();
     var el=pick(e);
     if(el)fire(el);
-  },{passive:false});
+  },{passive:true});
+  document.addEventListener('pointermove',function(e){
+    if(!press||e.pointerId!==press.id)return;
+    if(Math.abs(e.clientX-press.x)>TH||Math.abs(e.clientY-press.y)>TH)press.moved=true;
+  },{passive:true});
+  var swallow=false;
+  document.addEventListener('pointerup',function(e){
+    if(!press||e.pointerId!==press.id)return;
+    var p=press;reset();
+    if(p.moved){swallow=true;setTimeout(function(){swallow=false;},400);return;}
+    if(Math.abs(e.clientX-p.x)>TH||Math.abs(e.clientY-p.y)>TH)return;
+    if(p.type==='mouse')return;
+    var h=p.href;
+    if(h&&h.charAt(0)==='#')location.hash=h.slice(1);
+  },{passive:true});
+  document.addEventListener('pointercancel',reset,{passive:true});
+  document.addEventListener('click',function(e){
+    if(!swallow)return;
+    swallow=false;
+    e.preventDefault();e.stopPropagation();
+  },true);
   document.addEventListener('touchstart',function(e){
     if(cardOf(e))return;
     var el=pick(e);
     if(el)fire(el);
   },{passive:true});
-  document.addEventListener('click',function(e){
-    if(cardOf(e)){e.preventDefault();e.stopPropagation();}
-  },true);
 })();
 
 /* ---------- gameplay footage: load only when tapped ---------- */
