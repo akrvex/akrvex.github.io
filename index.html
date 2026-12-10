@@ -2253,6 +2253,7 @@ route();
   document.addEventListener('pointerdown',function(e){
     var card=cardOf(e);
     if(card){
+      swallowClick=false;
       press={x:e.clientX,y:e.clientY,id:e.pointerId,type:e.pointerType||'mouse',href:card.getAttribute('href')};
       fire(card);
       return;
@@ -2265,20 +2266,37 @@ route();
     if(!press||e.pointerId!==press.id)return;
     if(Math.abs(e.clientX-press.x)>TH||Math.abs(e.clientY-press.y)>TH)press.moved=true;
   },{passive:true});
-  var swallow=false;
+  /* swallowClick holds until the click it must eat arrives: no timer, because a
+     phone can synthesize its click long after the finger lifts. */
+  var swallowClick=false, touchStart=null;
   document.addEventListener('pointerup',function(e){
     if(!press||e.pointerId!==press.id)return;
     var p=press;reset();
-    if(p.moved){swallow=true;setTimeout(function(){swallow=false;},400);return;}
-    if(Math.abs(e.clientX-p.x)>TH||Math.abs(e.clientY-p.y)>TH)return;
+    if(p.moved||Math.abs(e.clientX-p.x)>TH||Math.abs(e.clientY-p.y)>TH){swallowClick=true;return;}
     if(p.type==='mouse')return;
     var h=p.href;
     if(h&&h.charAt(0)==='#')location.hash=h.slice(1);
   },{passive:true});
-  document.addEventListener('pointercancel',reset,{passive:true});
+  document.addEventListener('pointercancel',function(){reset();swallowClick=true;},{passive:true});
+  /* touch path: a phone fires touch events first and then a click of its own,
+     so the drag has to cancel that click at touchend, not only at pointerup */
+  document.addEventListener('touchstart',function(e){
+    var t=e.touches&&e.touches[0];
+    if(t)touchStart={x:t.clientX,y:t.clientY,moved:false};
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    var t=e.touches&&e.touches[0];
+    if(!touchStart||!t)return;
+    if(Math.abs(t.clientX-touchStart.x)>TH||Math.abs(t.clientY-touchStart.y)>TH)touchStart.moved=true;
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    var moved=!!(touchStart&&touchStart.moved);
+    touchStart=null;
+    if(moved){swallowClick=true;e.preventDefault();}
+  },{passive:false});
   document.addEventListener('click',function(e){
-    if(!swallow)return;
-    swallow=false;
+    if(!swallowClick)return;
+    swallowClick=false;
     e.preventDefault();e.stopPropagation();
   },true);
   document.addEventListener('touchstart',function(e){
