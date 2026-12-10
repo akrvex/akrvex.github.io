@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Outpost Zero v11.0</title>
+<title>Outpost Zero v12.0</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
 :root{--am:#ffb02a;--am2:#ff7a1a;--am3:#ffd27a;--cy:#5ad0ff;--ink:#05080f;--glass:rgba(9,15,26,.74);--line:rgba(255,176,42,.28);--txt:#eaf1f8;--dim:#8ea3ba;--ok:#4ee08a;--bad:#ff4a3a}
@@ -159,9 +159,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 @keyframes fdin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 #msg{position:absolute;left:50%;top:23%;transform:translateX(-50%);font-size:clamp(13px,3.3vh,21px);font-weight:800;text-shadow:0 2px 10px #000,0 0 20px rgba(255,150,40,.4);text-align:center;white-space:nowrap;color:#ffe9c9;letter-spacing:.02em}
 #prompt{position:absolute;left:50%;top:61%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(10,16,26,.9),rgba(6,10,18,.8));padding:5px 14px;border-radius:11px;font-size:clamp(11px,2.7vh,16px);border:1px solid rgba(255,196,80,.55);font-weight:800;color:#ffe9c9;box-shadow:0 4px 16px rgba(0,0,0,.5)}
-#banner{position:absolute;left:0;right:0;top:28%;text-align:center;font-size:clamp(28px,9.5vh,70px);font-weight:900;letter-spacing:5px;text-shadow:0 0 26px rgba(255,140,30,.85),0 4px 0 #000,0 0 60px rgba(255,90,20,.6);opacity:0;transform:scale(2.1);transition:all .34s cubic-bezier(.2,.9,.3,1.3);color:#fff}
-#banner.show{opacity:1;transform:scale(1)}
-#banner small{display:block;font-size:.3em;letter-spacing:3px;color:#ffd27a}
+/* --- layer scale: one place owns paint order. Top-level layers are body children;
+   nothing inside #hud can bury them. */
+:root{--z-grade:8;--z-hud:10;--z-ctl:11;--z-menu:20;--z-panel:30;--z-banner:85;--z-cdown:70;--z-fade:80;--z-sub:81;--z-jump:82;--z-rot:100}
+#banner{position:fixed;left:0;right:0;top:26%;line-height:1.14;padding-bottom:4px;text-align:center;font-size:clamp(26px,8.5vh,62px);font-weight:900;letter-spacing:5px;text-shadow:0 0 26px rgba(255,140,30,.85),0 4px 0 #000,0 0 60px rgba(255,90,20,.6);color:#fff;pointer-events:none;z-index:var(--z-banner);opacity:0;visibility:hidden;transform:scale(1.6);transition:transform .28s cubic-bezier(.2,.9,.3,1.3),visibility 0s linear .28s}
+#banner.show{opacity:1;visibility:visible;transform:scale(1);transition:transform .28s cubic-bezier(.2,.9,.3,1.3),visibility 0s}
+#banner small{display:block;font-size:.3em;letter-spacing:3px;color:#ffd27a;line-height:1.5;margin-top:2px;text-shadow:0 2px 2px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
 #killpop{position:absolute;left:50%;top:40%;transform:translateX(-50%);text-align:center;pointer-events:none;opacity:0}
 #killpop .kp1{font-size:clamp(16px,4.2vh,26px);font-weight:900;letter-spacing:.18em;color:#fff;text-shadow:0 0 16px rgba(255,60,30,.9),0 2px 4px #000}
 #killpop .kp2{font-size:clamp(10px,2.3vh,14px);font-weight:800;letter-spacing:.2em;color:var(--am3);margin-top:2px}
@@ -306,6 +309,23 @@ html,body{touch-action:pan-y}
 #buyp{padding-right:env(safe-area-inset-right,0px)}
 #mleft{padding-left:max(3.2vw,env(safe-area-inset-left,0px))}
 @media (max-height:420px){#slots{top:104px;right:max(12px,env(safe-area-inset-right,0px))}#brand{font-size:clamp(22px,6.4vh,44px)}.mb{padding-top:.5vh;padding-bottom:.5vh}}
+/* v12.4: menu touch targets. Mode cards measured 29-33px tall, dance buttons
+   16-27px, fullscreen 40x40 - all under the 44px a thumb needs. */
+#menu .mb{height:auto!important;min-height:44px}
+#mdance button,#mdance .em{min-height:44px;min-width:44px}
+/* the dance strip is 54% wide from the right and the menu column is 49% wide from
+   the left, so they crossed in the middle and the strip sat on top of SETTINGS */
+#mdance{max-width:46%!important}
+#fsb,#dbtn{min-width:44px;min-height:44px}
+#mleft{overflow-y:auto;-webkit-overflow-scrolling:touch;max-height:calc(100% - 10px)}
+/* v12.3: pre-round freeze feedback */
+#cdown{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);font:800 46px/1 system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.65);letter-spacing:3px;z-index:70;pointer-events:none}
+#cdown.hide{display:none}
+#ctl.lock .tb{opacity:.35!important;filter:grayscale(.9)}
+/* v12.7: during the battle royale flight only JUMP does anything */
+#ctl.cine .tb{opacity:.18!important;filter:grayscale(1);pointer-events:none}
+#jumpb{min-height:48px}
+#fhint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(26% + 40px);z-index:var(--z-jump);pointer-events:none;font:800 clamp(12px,3.1vh,17px)/1.2 system-ui,sans-serif;letter-spacing:.04em;color:#ffd27a;text-shadow:0 2px 6px #000,0 0 12px rgba(0,0,0,.9);background:rgba(6,10,18,.55);border:1px solid rgba(255,200,120,.45);border-radius:9px;padding:5px 12px;white-space:nowrap}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud" class="hide">
@@ -316,22 +336,23 @@ html,body{touch-action:pan-y}
  <div id="compass"><div id="compassIn"></div></div>
  <div id="cross"><i></i></div><div id="hit"></div><div id="rring"><div></div></div><div id="scope" class="hide"></div>
  <canvas id="mm" width="192" height="192"></canvas>
- <div id="msg"></div><div id="prompt" class="hide"></div><div id="banner"></div>
+ <div id="msg"></div><div id="prompt" class="hide"></div>
  <div id="vig"></div><div id="dirs"></div><div id="killpop"></div>
  <div id="downov" class="hide"></div><div id="rvw" class="hide"><div></div></div>
 </div>
 <div id="grade"></div><div id="lowhp"></div>
-<div id="sub"></div><div id="fade"></div><button id="jumpb" class="hide">&#11015; JUMP</button>
+<div id="banner"></div>
+<div id="sub"></div><div id="fade"></div><div id="fhint" class="hide">Tap JUMP any time to leave the plane</div><button id="jumpb" class="hide">&#11015; JUMP</button>
 <button id="dbtn" title="Dance">💃</button><button id="fsb" title="Fullscreen">⛶</button><div id="ctl" class="hide"><div id="joyb" class="hide"><div id="joyk"></div></div></div>
 <div id="menu">
  <div id="mfx"></div>
- <div id="mtop"><span id="coins" class="pill"></span><span class="pill ver">V11.0</span></div>
+ <div id="mtop"><span id="coins" class="pill"></span><span class="pill ver">V12.15</span></div>
  <div id="mleft">
-  <h1 id="brand">OUTPOST ZERO<small>V11.0 &middot; WAR MACHINES</small></h1>
+  <h1 id="brand">OUTPOST ZERO<small>V12.15 &middot; WAR MACHINES</small></h1>
   <div id="tag">SQUAD &middot; BATTLE ROYALE &middot; ONLINE CO-OP</div>
   <button class="mb hero shine" style="--d:.15s" data-go="squad"><i class="ic">&#9876;&#65039;</i><span class="tx"><span class="n">01</span>SQUAD VS SQUAD<small>Red zone buy phase, 5000 coins, then fight. Friendly fire off.</small></span><span class="nw">NEW</span><span class="sh"></span></button>
-  <button class="mb shine" style="--d:.27s" data-go="br"><i class="ic">&#129666;</i><span class="tx"><span class="n">02</span>BATTLE ROYALE<small>100 fighters, vehicles, storm and air drops every 5 min.</small></span><span class="sh"></span></button>
-  <button class="mb" style="--d:.39s" data-go="train"><i class="ic">&#127919;</i><span class="tx"><span class="n">03</span>TRAINING GROUND<small>Pick weapons and moving targets.</small></span></button>
+  <button class="mb shine" style="--d:.27s" data-go="br"><i class="ic">&#129666;</i><span class="tx"><span class="n">02</span>BATTLE ROYALE<small>100 fighters, vehicles, storm and air drops every 2 min.</small></span><span class="sh"></span></button>
+  <button class="mb" style="--d:.39s" data-go="train"><i class="ic">&#8982;</i><span class="tx"><span class="n">03</span>TRAINING GROUND<small>Pick weapons and moving targets.</small></span></button>
   <div class="row"><button class="mb" style="--d:.5s" data-go="shop"><i class="ic" style="width:auto">&#128717;&#65039;</i>SHOP</button><button class="mb" style="--d:.58s" data-go="set"><i class="ic" style="width:auto">&#9881;&#65039;</i>SETTINGS</button></div>
  </div>
  <div id="mjoy"><div id="mjoyk"></div></div>
@@ -415,15 +436,19 @@ const DEV = (() => {
   d.aa = !d.mobile && d.tier >= 1;
   return d;
 })();
+// v12: four presets. res = resolution multiplier, maxPx = hard pixel budget,
+// far = fog / draw distance multiplier, fx = particle + decal density,
+// aa = multisample when the browser gave us a context with it.
 const QCFG = [
-  { name: "LOW", res: 0.6, maxPx: 560000, far: 0.6, fx: 0.4, sk: 2 },
-  { name: "MED", res: 0.8, maxPx: 1000000, far: 0.85, fx: 0.7, sk: 4 },
-  { name: "HIGH", res: 1, maxPx: 2300000, far: 1, fx: 1, sk: 0 },
+  { name: "LOW", res: 0.55, maxPx: 420000, far: 0.55, fx: 0.35, sk: 2, aa: false },
+  { name: "MED", res: 0.8, maxPx: 1000000, far: 0.85, fx: 0.7, sk: 4, aa: false },
+  { name: "HIGH", res: 1, maxPx: 2300000, far: 1, fx: 1, sk: 0, aa: true },
+  { name: "ULTRA", res: 1, maxPx: 4200000, far: 1.2, fx: 1.35, sk: 0, aa: true },
 ];
 function QLV() {
   const s = save.set;
-  if (s.qAuto === false) return Math.max(0, Math.min(2, s.q | 0));
-  return Math.max(0, Math.min(2, DEV.tier - DEV.drop));
+  if (s.qAuto === false) return Math.max(0, Math.min(3, s.q | 0));
+  return Math.max(0, Math.min(3, DEV.tier - DEV.drop));
 }
 function qPR() {
   const c = QCFG[QLV()];
@@ -476,10 +501,28 @@ if (!renderer) glFail("Your phone could not start the 3D engine (it may need a n
     el.textContent = "Graphics were reset by your device. Recovering...";
     document.body.appendChild(el);
     clearTimeout(lostT);
+    // v12: try to get the context back ourselves before asking the player for
+    // anything. One automatic reload is allowed per session; a second loss asks.
     lostT = setTimeout(() => {
-      el.textContent = "Tap to reload the game";
-      el.onclick = () => location.reload();
-    }, 5000);
+      const gl = renderer && renderer.getContext && renderer.getContext();
+      const ext = gl && gl.getExtension && gl.getExtension("WEBGL_lose_context");
+      if (ext) {
+        try { ext.restoreContext(); } catch (e) {}
+      }
+      setTimeout(() => {
+        if (!DEV.lost) return;
+        let tried = 0;
+        try { tried = +(sessionStorage.getItem("opzReload") || 0); } catch (e) {}
+        if (tried < 1) {
+          try { sessionStorage.setItem("opzReload", String(tried + 1)); } catch (e) {}
+          el.textContent = "Restoring graphics...";
+          setTimeout(() => location.reload(), 400);
+        } else {
+          el.textContent = "Graphics were reset by your device. Tap to reload the game";
+          el.onclick = () => location.reload();
+        }
+      }, 1200);
+    }, 1500);
   });
   canvas.addEventListener("webglcontextrestored", () => {
     DEV.lost = false;
@@ -513,6 +556,69 @@ const scene = new T.Scene(),
   };
 }
 scene.add(camera);
+/* ---- v12: world ownership root ----
+   Every per-map object is parented here at the moment it is created, instead of
+   being added straight to the scene. A map change then releases the whole world
+   in one traversal rather than trusting a hand-kept list, which is what leaked
+   before: anything a builder forgot to push into worldObjs stayed resident for
+   the life of the tab. SHAREDG geometries are exempt (disposeTree skips them). */
+let worldRoot = new T.Group();
+worldRoot.name = "worldRoot";
+scene.add(worldRoot);
+function worldAdd(o) {
+  if (o) worldRoot.add(o);
+  return o;
+}
+function worldDetach(o) {
+  if (o && o.parent) o.parent.remove(o);
+  return o;
+}
+function disposeWorldRoot() {
+  const n = disposeTree(worldRoot);
+  worldRoot.traverse((m) => {
+    const mat = m.material;
+    if (mat && mat.map && mat.map.userData && mat.map.userData.own && !mat.map.userData.__disposed) {
+      mat.map.userData.__disposed = true;
+      mat.map.dispose();
+    }
+  });
+  scene.remove(worldRoot);
+  worldRoot.clear();
+  worldRoot = new T.Group();
+  worldRoot.name = "worldRoot";
+  scene.add(worldRoot);
+  return n;
+}
+// v12: geometry ownership. Cached geometries (human parts, merged guns, wheels,
+// the box/sphere/cylinder primitives, the shadow disc) are shared by every instance
+// that uses them, so they must never be disposed when one instance goes away.
+// Anything not in this set is per-instance and is released with its owner.
+const SHAREDG = new WeakSet();
+try {
+  // every T.Sprite shares one internal plane geometry; never dispose it
+  const _spr = new T.Sprite();
+  if (_spr.geometry) SHAREDG.add(_spr.geometry);
+} catch (e) {}
+function markShared(g) {
+  if (g) SHAREDG.add(g);
+  return g;
+}
+function disposeTree(root) {
+  if (!root || !root.traverse) return 0;
+  let n = 0;
+  root.traverse((o) => {
+    const g = o.geometry;
+    // three.js removes its dispose listener after the first dispose(), so a second
+    // call is a no-op for the GPU counter. Do not short-circuit on a flag: a cached
+    // geometry that is disposed and then reused re-uploads, and the flag would stop
+    // it ever being released again.
+    if (g && !SHAREDG.has(g)) {
+      g.dispose();
+      n++;
+    }
+  });
+  return n;
+}
 const hemi = new T.HemisphereLight(0xcfe8ff, 0x556644, 0.95);
 scene.add(hemi);
 const sun = new T.DirectionalLight(0xfff2d6, 0.95);
@@ -533,6 +639,53 @@ const ml = new T.DirectionalLight(0xffeedd, 0.9);
 ml.position.set(3, 6, 5);
 mscene.add(ml);
 
+// v12.15 visuals 2.6: hit sparks on every player hit. Fixed pool of 16, one
+// material each so the fades are independent, nothing allocated after the first hit.
+const SPKG = markShared(new T.SphereGeometry(0.035, 4, 3));
+let _spk = null;
+function hitSparks(x, y, z, n) {
+  if (!_spk) {
+    _spk = [];
+    for (let i = 0; i < 16; i++) {
+      const m = new T.Mesh(
+        SPKG,
+        new T.MeshBasicMaterial({ color: 0xffd070, transparent: true, opacity: 1, depthWrite: false }),
+      );
+      m.visible = false;
+      m.frustumCulled = false;
+      scene.add(m);
+      _spk.push({ m: m, vx: 0, vy: 0, vz: 0, life: 0 });
+    }
+  }
+  let made = 0;
+  for (const sp of _spk) {
+    if (made >= (n || 4)) break;
+    if (sp.life > 0) continue;
+    sp.m.position.set(x, y, z);
+    sp.m.visible = true;
+    sp.life = 0.16 + Math.random() * 0.1;
+    sp.vx = (Math.random() - 0.5) * 3.2;
+    sp.vy = 0.6 + Math.random() * 2.4;
+    sp.vz = (Math.random() - 0.5) * 3.2;
+    made++;
+  }
+}
+function sparksTick(dt) {
+  if (!_spk) return;
+  for (const sp of _spk) {
+    if (sp.life <= 0) continue;
+    sp.life -= dt;
+    if (sp.life <= 0) {
+      sp.m.visible = false;
+      continue;
+    }
+    sp.vy -= 14 * dt;
+    sp.m.position.x += sp.vx * dt;
+    sp.m.position.y += sp.vy * dt;
+    sp.m.position.z += sp.vz * dt;
+    sp.m.material.opacity = Math.min(1, sp.life / 0.1);
+  }
+}
 function applyQuality() {
   try {
     const c = QCFG[QLV()];
@@ -559,6 +712,32 @@ function updQBadge() {
   if (show)
     b.textContent =
       (save.set.qAuto === false ? "" : "AUTO ") + QCFG[QLV()].name + "  " + (DEV.fps || "--") + " fps  " + qPR().toFixed(2) + "x";
+}
+// v12.3: the round-start freeze zeroed movement and fire with nothing on screen to
+// say why, which reads as broken controls. Show the real remaining time, dim the
+// touch layer while it runs, and keep the stick alive across it so a player who is
+// already holding it moves the instant the round starts.
+const cdownEl = document.createElement("div");
+cdownEl.id = "cdown";
+cdownEl.className = "hide";
+document.body.appendChild(cdownEl);
+function cdUI() {
+  try {
+    const on = (G.cd || 0) > 0 && G.state === "play" && !G.paused;
+    if (on) {
+      const t = Math.max(1, Math.ceil(G.cd));
+      if (cdownEl.textContent !== String(t)) cdownEl.textContent = String(t);
+      if (cdownEl.classList.contains("hide")) cdownEl.classList.remove("hide");
+    } else if (!cdownEl.classList.contains("hide")) {
+      cdownEl.classList.add("hide");
+    }
+    const ctl = $("ctl");
+    if (ctl) {
+      ctl.classList.toggle("lock", on);
+      // in the plane the combat buttons do nothing; say so by dimming them
+      ctl.classList.toggle("cine", !!G.cine && G.mode === "br");
+    }
+  } catch (e) {}
 }
 function resize() {
   renderer.setPixelRatio(qPR());
@@ -749,6 +928,260 @@ function moveU(u, dx, dz, r) {
   u.x = clamp(u.x, -h, h);
   u.z = clamp(u.z, -h, h);
 }
+
+// ---------- navigation (v12.12): coarse-grid A* over the existing collision boxes ----------
+// 4 m cells, binary heap, generation-stamped typed arrays. Built once per map at prepGame,
+// never per frame. Requests are budgeted per tick and bailed out on wall clock, so a bad
+// search can cost at most NAV.budget * NAV.bail ms and then the bot keeps its straight line.
+const NAV = {
+  ready: false,
+  cell: 4,
+  n: 0,
+  blocked: null,
+  gScore: null,
+  parent: null,
+  stamp: null,
+  stampN: 0,
+  budget: 2,
+  bail: 3,
+  usedT: -1,
+  used: 0,
+  stats: { queries: 0, capped: 0, budgetHits: 0, worstMs: 0, totalMs: 0, builtMs: 0 },
+};
+function navBuild() {
+  NAV.ready = false;
+  const CELL = NAV.cell,
+    N = Math.ceil((W.half * 2) / CELL),
+    blocked = new Uint8Array(N * N);
+  const t0 = performance.now();
+  for (let ix = 0; ix < N; ix++)
+    for (let iz = 0; iz < N; iz++) {
+      const wx = -W.half + ix * CELL + CELL / 2,
+        wz = -W.half + iz * CELL + CELL / 2;
+      const arr = grid.get(gk(Math.floor(wx / CS), Math.floor(wz / CS)));
+      if (!arr) continue;
+      for (const b of arr) {
+        if (b.h < 0.5) continue;
+        // inflate by the unit radius plus a margin so paths never hug a wall
+        if (wx > b.x0 - 0.9 && wx < b.x1 + 0.9 && wz > b.z0 - 0.9 && wz < b.z1 + 0.9) {
+          blocked[ix * N + iz] = 1;
+          break;
+        }
+      }
+    }
+  NAV.n = N;
+  NAV.blocked = blocked;
+  NAV.gScore = new Float32Array(N * N);
+  NAV.parent = new Int32Array(N * N);
+  NAV.stamp = new Int32Array(N * N);
+  NAV.stampN = 0;
+  NAV.stats.builtMs = +(performance.now() - t0).toFixed(2);
+  NAV.ready = true;
+}
+function navCell(w) {
+  return Math.max(0, Math.min(NAV.n - 1, Math.floor((w + W.half) / NAV.cell)));
+}
+function navWorld(i) {
+  return -W.half + i * NAV.cell + NAV.cell / 2;
+}
+function navFree(ix, iz) {
+  return ix >= 0 && iz >= 0 && ix < NAV.n && iz < NAV.n && !NAV.blocked[ix * NAV.n + iz];
+}
+function navNearestFree(ix, iz) {
+  if (navFree(ix, iz)) return [ix, iz];
+  for (let r = 1; r <= 6; r++)
+    for (let a = -r; a <= r; a++)
+      for (let b = -r; b <= r; b++) {
+        if (Math.abs(a) !== r && Math.abs(b) !== r) continue;
+        if (navFree(ix + a, iz + b)) return [ix + a, iz + b];
+      }
+  return null;
+}
+function navAStar(sx, sz, gx, gz, cap) {
+  const N = NAV.n,
+    blocked = NAV.blocked,
+    gS = NAV.gScore,
+    par = NAV.parent,
+    st = NAV.stamp;
+  NAV.stampN++;
+  const sn = NAV.stampN,
+    key = (x, z) => x * N + z,
+    t0 = performance.now();
+  // binary heap of [f, x, z]
+  const heap = [];
+  const hpush = (f, x, z) => {
+    heap.push([f, x, z]);
+    let i = heap.length - 1;
+    while (i > 0) {
+      const p = (i - 1) >> 1;
+      if (heap[p][0] <= heap[i][0]) break;
+      const t = heap[p];
+      heap[p] = heap[i];
+      heap[i] = t;
+      i = p;
+    }
+  };
+  const hpop = () => {
+    const top = heap[0],
+      last = heap.pop();
+    if (heap.length) {
+      heap[0] = last;
+      let i = 0;
+      for (;;) {
+        const l = 2 * i + 1,
+          r = l + 1;
+        let m = i;
+        if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
+        if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
+        if (m === i) break;
+        const t = heap[m];
+        heap[m] = heap[i];
+        heap[i] = t;
+        i = m;
+      }
+    }
+    return top;
+  };
+  const DX = [1, -1, 0, 0, 1, 1, -1, -1],
+    DZ = [0, 0, 1, -1, 1, -1, 1, -1];
+  st[key(sx, sz)] = sn;
+  gS[key(sx, sz)] = 0;
+  par[key(sx, sz)] = -1;
+  hpush(Math.hypot(sx - gx, sz - gz), sx, sz);
+  let expansions = 0;
+  while (heap.length) {
+    const [, x, z] = hpop();
+    if (x === gx && z === gz) return { ok: true, x, z, expansions };
+    if (++expansions > cap) return { ok: false, capped: true, expansions };
+    if ((expansions & 255) === 0 && performance.now() - t0 > NAV.bail) return { ok: false, capped: true, expansions };
+    const g0 = gS[key(x, z)];
+    for (let d = 0; d < 8; d++) {
+      const nx = x + DX[d],
+        nz = z + DZ[d];
+      if (!navFree(nx, nz)) continue;
+      const ng = g0 + (d > 3 ? 1.414 : 1),
+        k2 = key(nx, nz);
+      if (st[k2] === sn && gS[k2] <= ng) continue;
+      st[k2] = sn;
+      gS[k2] = ng;
+      par[k2] = key(x, z);
+      hpush(ng + Math.hypot(nx - gx, nz - gz), nx, nz);
+    }
+  }
+  return { ok: false, expansions };
+}
+function navBudget() {
+  if (NAV.usedT !== G.t) {
+    NAV.usedT = G.t;
+    NAV.used = 0;
+  }
+  if (NAV.used >= NAV.budget) {
+    NAV.stats.budgetHits++;
+    return false;
+  }
+  NAV.used++;
+  return true;
+}
+function navFind(u, tx, tz) {
+  const N = NAV.n;
+  let a = navNearestFree(navCell(u.x), navCell(u.z)),
+    b = navNearestFree(navCell(tx), navCell(tz));
+  if (!a || !b) return null;
+  const t0 = performance.now();
+  const r = navAStar(a[0], a[1], b[0], b[1], 1500);
+  const dt = performance.now() - t0;
+  NAV.stats.queries++;
+  NAV.stats.totalMs += dt;
+  if (dt > NAV.stats.worstMs) NAV.stats.worstMs = +dt.toFixed(2);
+  if (!r.ok) {
+    if (r.capped) NAV.stats.capped++;
+    return null;
+  }
+  // walk the parent chain back, then decimate to every 2nd cell
+  const path = [];
+  let k = b[0] * N + b[1];
+  const goal = k;
+  while (k !== -1) {
+    path.push([navWorld(k % N), navWorld((k - (k % N)) / N)]);
+    k = NAV.parent[k];
+    if (path.length > 600) break;
+  }
+  path.reverse();
+  return path;
+}
+function navSteer(u, dt) {
+  if (!NAV.ready) return null;
+  let gx = null,
+    gz = null,
+    hunt = false;
+  const t = u.tgt;
+  if (t && t.state !== 'dead') {
+    const dist = Math.hypot(t.x - u.x, t.z - u.z);
+    u.lkAge = 0;
+    u.lkx = t.x;
+    u.lkz = t.z;
+    if (dist < 3 || los(u.x, u.y + 1.6, u.z, t.x, t.y + 1.3, t.z)) {
+      u.nav = null;
+      return null;
+    }
+    gx = t.x;
+    gz = t.z;
+  } else {
+    // no target: an enemy keeps walking to where it last saw one, for a while
+    u.lkAge = (u.lkAge || 0) + dt;
+    if (u.kind !== 'enemy' || u.lkx === undefined || (u.huntT <= 0 && u.searchT <= 0)) {
+      u.nav = null;
+      return null;
+    }
+    if (Math.hypot(u.lkx - u.x, u.lkz - u.z) < 4) {
+      u.lkAge = 99;
+      u.nav = null;
+      u.searchT = 4.5; // sweep on the spot: the player may be standing in the open behind us
+      return null;
+    }
+    gx = u.lkx;
+    gz = u.lkz;
+    hunt = true;
+  }
+  u.navT = (u.navT || 0) - dt;
+  const moved = u.navGx === undefined ? 99 : Math.hypot(gx - u.navGx, gz - u.navGz);
+  if (!u.nav || u.navT <= 0 || moved > 8) {
+    if (navBudget()) {
+      const p = navFind(u, gx, gz);
+      u.nav = p && p.length > 1 ? p : null;
+      u.navI = 0;
+      u.navGx = gx;
+      u.navGz = gz;
+      // staggered per unit, never a shared clock: id-based offset plus jitter
+      u.navT = 1.7 + ((u.id * 0.37) % 0.9) + Math.random() * 0.3;
+    }
+  }
+  if (!u.nav) {
+    // no path: steer straight at the goal so the old behaviour is the floor
+    const dx = gx - u.x,
+      dz = gz - u.z,
+      l = Math.hypot(dx, dz) || 1;
+    if (hunt) {
+      u.yaw = Math.atan2(-dx / l, -dz / l);
+      return [dx / l, dz / l];
+    }
+    return null;
+  }
+  while (u.navI < u.nav.length - 1) {
+    const w = u.nav[u.navI];
+    if (Math.hypot(w[0] - u.x, w[1] - u.z) < 2.6) {
+      u.navI++;
+      continue;
+    }
+    break;
+  }
+  const w = u.nav[Math.min(u.navI, u.nav.length - 1)],
+    dx = w[0] - u.x,
+    dz = w[1] - u.z,
+    l = Math.hypot(dx, dz) || 1;
+  u.yaw = Math.atan2(-dx / l, -dz / l);
+  return [dx / l, dz / l];
+}
 let stampN = 0;
 function rayWorld(ox, oy, oz, dx, dy, dz, maxT) {
   let best = maxT;
@@ -905,7 +1338,21 @@ const THEMES = {
     sun: 0.95,
   },
 };
+// v12: the ground texture cache used to grow forever (one new 512x512 canvas
+// texture per map size), which is the biggest texture leak on a phone. It is now
+// a small LRU that disposes what it drops.
 const GTEX = {};
+const GTEX_MAX = 2;
+function gtexPut(key, tex) {
+  const keys = Object.keys(GTEX);
+  if (keys.length >= GTEX_MAX) {
+    const old = keys[0];
+    const t = GTEX[old];
+    delete GTEX[old];
+    try { t.dispose(); } catch (e) {}
+  }
+  GTEX[key] = tex;
+}
 function groundTex(th, size) {
   const key = th.name + "|" + Math.round(size);
   if (GTEX[key]) return GTEX[key];
@@ -1047,15 +1494,32 @@ function groundTex(th, size) {
   try {
     t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   } catch (e) {}
-  GTEX[key] = t;
+  gtexPut(key, t);
   return t;
 }
 function clearWorld() {
+  // v12: ownership by traversal. Everything per-map lives under worldRoot, so the
+  // whole subtree goes in one pass. __escaped records anything a builder still put
+  // straight on the scene, so a missed builder is named instead of silently kept.
+  window.__escaped = [];
+  for (const o of worldObjs) if (o && o.parent === scene) window.__escaped.push(o.name || o.type || "unnamed");
+  disposeWorldRoot();
   for (const o of worldObjs) {
-    scene.remove(o);
-    if (o.geometry) o.geometry.dispose();
+    if (o && o.parent === scene) {
+      scene.remove(o);
+      disposeTree(o);
+    }
   }
   worldObjs = [];
+  // handles into the disposed world: clear them so the next map rebuilds
+  try {
+    if (typeof CLOUDS !== "undefined") {
+      CLOUDS.grp = null;
+      CLOUDS.items.length = 0;
+    }
+  } catch (e) {}
+  lootMesh = null;
+  beamMesh = null;
   colls = [];
   grid.clear();
   W.loot = [];
@@ -1064,7 +1528,7 @@ function clearWorld() {
   W.houses = [];
 }
 function addObj(o) {
-  scene.add(o);
+  worldRoot.add(o);
   worldObjs.push(o);
   return o;
 }
@@ -1077,13 +1541,13 @@ function setTheme(th) {
   sun.intensity = th.sun;
   hemi.color.set(th.name === "Neon Night" ? 0x6070a0 : 0xcfe8ff);
   if (wSky) {
-    scene.remove(wSky);
+    worldRoot.remove(wSky);
     wSky.geometry.dispose();
     wSky = null;
   }
   wSky = makeSky(shade(th.sky, 1.3), th.fog);
   wSky.position.y = -50;
-  scene.add(wSky);
+  worldAdd(wSky);
 }
 
 // ---------- structures ----------
@@ -1647,25 +2111,25 @@ function lootGeo(k) {
   } else {
     g = new T.BoxGeometry(0.5, 0.35, 0.5);
   }
-  return (LOOTGEO[k] = { g, col, sc });
+  return (LOOTGEO[k] = { g: markShared(g), col, sc });
 }
 const ABIL = { s: 1, v: 1, f: 1 };
 function buildLootMeshes() {
   if (lootMesh) {
-    scene.remove(lootMesh);
+    worldDetach(lootMesh);
     lootMesh.traverse((o) => {
       if (o.isInstancedMesh) o.dispose && o.dispose();
     });
   }
   if (beamMesh) {
-    scene.remove(beamMesh);
+    worldDetach(beamMesh);
     beamMesh.dispose && beamMesh.dispose();
   }
   const n = Math.max(1, W.loot.length + 400);
   lootMesh = new T.Group();
   lootMesh.frustumCulled = false;
   lootMesh.userData.im = {};
-  scene.add(lootMesh);
+  worldAdd(lootMesh);
   beamMesh = new T.InstancedMesh(
     new T.BoxGeometry(0.12, 4, 0.12),
     new T.MeshBasicMaterial({
@@ -1679,7 +2143,7 @@ function buildLootMeshes() {
   );
   beamMesh.frustumCulled = false;
   beamMesh.count = 0;
-  scene.add(beamMesh);
+  worldAdd(beamMesh);
   lootMesh.userData.cap = n;
   refreshLoot();
 }
@@ -2913,6 +3377,10 @@ const flashTex = (() => {
   return new T.CanvasTexture(c);
 })();
 // gun built along -Z (muzzle forward). returns group with .muzzle (Object3D) and .flash
+// v12: the muzzle-flash quad used to be a fresh PlaneGeometry + material per gun
+// build, which leaked one geometry for every unit spawned. Share both.
+const FLASHGEO = markShared(new T.PlaneGeometry(0.5, 0.5));
+const FLASHMAT = new T.MeshBasicMaterial({ map: flashTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending });
 function _gunRaw(id, skinId) {
   const d = WD[id],
     sk = skinOf(skinId || "w0"),
@@ -3054,10 +3522,7 @@ function _gunRaw(id, skinId) {
   mz.position.set(0, 0, -(L + (id === "sniper" ? 0.55 : id === "rpg" ? 0.3 : 0.12)));
   g.add(mz);
   g.muzzle = mz;
-  const fl = new T.Mesh(
-    new T.PlaneGeometry(0.5, 0.5),
-    new T.MeshBasicMaterial({ map: flashTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending }),
-  );
+  const fl = new T.Mesh(FLASHGEO, FLASHMAT);
   fl.position.copy(mz.position);
   fl.visible = false;
   g.add(fl);
@@ -3965,6 +4430,7 @@ function humanGeos(ds, over) {
     parts[k].frustumCulled = true;
     parts[k].geometry.boundingSphere.radius *= 1.8;
   }
+  Object.values(parts).forEach((p) => p && p.isBufferGeometry && markShared(p));
   return (HGEO[key] = {
     torso: parts.torso,
     head: parts.head,
@@ -3980,7 +4446,7 @@ function humanGeos(ds, over) {
   });
 }
 // marker + shadow geometries (shared)
-const SHADG = new T.CircleGeometry(0.55, 14);
+const SHADG = markShared(new T.CircleGeometry(0.55, 14));
 const SHADM = new T.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.32, depthWrite: false });
 function makeHuman(designId, over, o) {
   o = o || {};
@@ -4124,7 +4590,7 @@ function makeGun(id, skinId) {
     geo.setAttribute("color", new T.Float32BufferAttribute(out.c, 3));
     geo.computeBoundingSphere();
     planarUV(geo, 22);
-    GGEO[key] = geo;
+    GGEO[key] = markShared(geo);
   }
   raw.remove(mz);
   raw.remove(fl);
@@ -4199,7 +4665,7 @@ function wheelGeo(r, wd, spokeCol) {
     const b = mb(t, wd + 0.07, r * 0.5, r * 0.075, 0, Math.cos(a) * r * 0.3, Math.sin(a) * r * 0.3, st);
     b.rotation.x = a;
   }
-  return (VGEO[key] = mergeGroup(t).geo);
+  return (VGEO[key] = markShared(mergeGroup(t).geo));
 }
 const VSPEC = {
   car: { max: 30, acc: 20, cam: 7.5, r: 1.5, n: "car", camY: 3.4 },
@@ -5334,6 +5800,10 @@ function ensureMesh(u) {
 function dropMesh(u) {
   if (u.mesh) {
     scene.remove(u.mesh);
+    // v12: the group came off the scene but its per-unit geometry (marker cone,
+    // team band) stayed in GPU memory for the life of the tab. Release it; the
+    // shared human/gun/wheel geometries are in SHAREDG and are skipped.
+    disposeTree(u.mesh);
     u.mesh = null;
   }
 }
@@ -5350,13 +5820,15 @@ function clearUnits() {
   G.cine = null;
   try {
     $("jumpb").classList.add("hide");
+    const _fh = $("fhint");
+    if (_fh) _fh.classList.add("hide");
     $("fade").style.opacity = 0;
     $("sub").textContent = "";
   } catch (e) {}
   G.units = [];
-  for (const v of G.veh) scene.remove(v.mesh);
+  for (const v of G.veh) { scene.remove(v.mesh); disposeTree(v.mesh); }
   G.veh = [];
-  for (const p of G.proj) scene.remove(p.mesh);
+  for (const p of G.proj) { scene.remove(p.mesh); disposeTree(p.mesh); }
   G.proj = [];
 }
 function hostile(a, b) {
@@ -5594,6 +6066,7 @@ function damage(t, amt, src, head) {
   if (src === P && t !== P) {
     G.hits++;
     hitMark(head);
+    hitSparks(t.x, (t.y || 0) + 1.1, t.z, 4);
     dmgNum(t, amt, head);
     sfx("hit", 1, head ? 1.4 : 1);
   }
@@ -5875,6 +6348,7 @@ function canPerceive(u, o, d) {
     return true;
   }
   if (d > r) return false;
+  if (u.huntT > 0) return true; // already hunting: line of sight is enough, the cone is for first contact
   if (d < 7 || alerted || (u.tgt === o && (u.lost || 0) < 2)) return true;
   const dx = o.x - u.x,
     dz = o.z - u.z,
@@ -5924,8 +6398,10 @@ function pickTarget(u) {
     u.lkx = best.x;
     u.lkz = best.z;
   } else if (u.tgt) {
+    // Losing sight is a fact about the eyes, not the goal. A hunting bot keeps its target
+    // until the hunt expires or the target dies, so re-acquisition is not frame-rate sensitive.
     u.lost = (u.lost || 0) + 0.35;
-    if (u.lost > 3 || u.tgt.state === "dead") u.tgt = null;
+    if (u.tgt.state === "dead" || (u.huntT || 0) <= 0) u.tgt = null;
   }
 }
 function idealRange(u) {
@@ -5975,6 +6451,7 @@ function aiUpdate(u, dt) {
   if (u.dummy) return dummyThink(u, dt);
   if (u.veh) return rideAI(u, dt);
   if (u.air) return;
+  u.huntT = Math.max(0, (u.huntT || 0) - dt);
   u.tT -= dt;
   if (u.tT <= 0) {
     u.tT = 0.3 + Math.random() * 0.2;
@@ -6050,8 +6527,13 @@ function aiUpdate(u, dt) {
       dist = Math.hypot(dx, dz);
     u.tdist = dist;
     const err = turnTo(u, Math.atan2(-dx, -dz), 3 + DIFF[u.diff || 1].spd, dt);
-    if (vis) u.seen += dt;
-    else u.seen = 0;
+    if (vis) {
+      u.seen += dt;
+      u.huntT = 0;
+    } else {
+      u.seen = 0;
+      u.huntT = 12; // keep hunting this target for 12 s of lost sight
+    }
     const id = idealRange(u);
     const fwdx = -Math.sin(u.yaw),
       fwdz = -Math.cos(u.yaw);
@@ -6222,6 +6704,22 @@ function aiUpdate(u, dt) {
       mz = Math.sin(u.id);
     }
     sp = Math.max(sp, u.speed);
+  }
+  if (u.searchT > 0) {
+    u.searchT -= dt;
+    if (u.tgt) u.searchT = 0;
+    else {
+      u.yaw += 1.35 * dt; // ~77 deg/s, a full circle in about 4.7 s
+      u.alertT = 1; // searching: perception ignores the facing cone while sweeping
+    }
+  }
+  if (u.kind !== "player" && u.state === "alive") {
+    const ns = navSteer(u, dt);
+    if (ns) {
+      mx = ns[0];
+      mz = ns[1];
+      if (sp < u.speed * 0.85) sp = u.speed * 0.85;
+    }
   }
   const mv = Math.hypot(mx, mz) > 0.01 && sp > 0;
   if (mv) {
@@ -7654,7 +8152,7 @@ function prepGame(mode, themeKey, builder) {
   clearUnits();
   clearWorld();
   if (stormMesh) {
-    scene.remove(stormMesh);
+    worldDetach(stormMesh);
     stormMesh = null;
   }
   G.mode = mode;
@@ -7670,6 +8168,7 @@ function prepGame(mode, themeKey, builder) {
   W.kind = mode === "br" ? "br" : mode;
   builder(th);
   W.kind = mode === "br" ? "br" : mode;
+  navBuild();
   setTheme(th);
   P = newPlayer();
   G.P = P;
@@ -7897,7 +8396,7 @@ function startBR() {
     orb: { a: oa, R: OR },
     mesh: makePlane(),
   };
-  scene.add(G.plane.mesh);
+  worldAdd(G.plane.mesh);
   P.x = G.plane.x;
   P.z = G.plane.z;
   P.y = 95;
@@ -7905,7 +8404,7 @@ function startBR() {
   P.noFire = true;
   P.pitch = -0.25;
   P.yaw = Math.atan2(-px, -pz);
-  const dur = 70;
+  const dur = 45;
   G.dropQ = [];
   for (let i = 1; i < n; i++) G.dropQ.push({ u: G.units[i], t: G.t + 3 + Math.floor((i - 1) / 3) * 5 + rnd(0, 1.2) });
   G.dropQ.sort((x, y) => x.t - y.t);
@@ -7943,11 +8442,11 @@ function startBR() {
   );
   stormMesh.scale.set(400, 1, 400);
   stormMesh.position.y = 70;
-  scene.add(stormMesh);
+  worldAdd(stormMesh);
   buildLootMeshes();
   buildVM();
   hudShow(true);
-  showBanner("BATTLE ROYALE", n + " fighters. Last one standing wins.", 2800);
+  showBanner("BATTLE ROYALE", n + " fighters. Tap JUMP any time to leave the plane.", 4200);
   const fd = $("fade");
   fd.style.transition = "none";
   fd.style.opacity = 1;
@@ -7955,6 +8454,7 @@ function startBR() {
   fd.style.transition = "opacity 1.4s";
   fd.style.opacity = 0;
   $("jumpb").classList.remove("hide");
+  $("fhint").classList.remove("hide");
   setTimeout(() => {
     if (G.cine && G.mode === "br") {
       speakLine();
@@ -8097,6 +8597,7 @@ function doJump() {
   if (!c || c.phase !== "fly") return;
   c.phase = "jump";
   $("jumpb").classList.add("hide");
+  $("fhint").classList.add("hide");
   const p = G.plane;
   if (p) {
     P.x = p.x;
@@ -8416,6 +8917,7 @@ function placeDummy(u, i) {
 // ---------- main update ----------
 function update(dt) {
   G.t += dt;
+  cdUI();
   const m = G.mode;
   if (m === "squad") {
     if (G.buyT > 0) {
@@ -8424,7 +8926,12 @@ function update(dt) {
       G.cd -= dt;
       inp.mx = inp.mz = 0;
       inp.fire = inp.fire2 = false;
-      if (G.cd <= 0) showBanner("FIGHT!", "", 900);
+      if (G.cd <= 0) {
+        // the finger is already on the stick: carry it into the round
+        inp.mx = inp.jx || 0;
+        inp.mz = inp.jz || 0;
+        showBanner("FIGHT!", "", 900);
+      }
     } else if (!G.roundOver) {
       G.rt -= dt;
       const a0 = teamAlive(0),
@@ -8672,13 +9179,17 @@ function toMenu() {
   clearUnits();
   clearWorld();
   if (stormMesh) {
-    scene.remove(stormMesh);
+    worldDetach(stormMesh);
     stormMesh = null;
   }
   for (const k of ["loot", "beam"]) 0;
   if (lootMesh) {
-    scene.remove(lootMesh);
-    scene.remove(beamMesh);
+    worldDetach(lootMesh);
+    lootMesh.traverse((o) => {
+      if (o.isInstancedMesh && o.dispose) o.dispose();
+    });
+    worldDetach(beamMesh);
+    if (beamMesh && beamMesh.dispose) beamMesh.dispose();
     lootMesh = beamMesh = null;
   }
   hudShow(false);
@@ -8842,12 +9353,16 @@ function buyZoneMk(z) {
   g.add(wall);
   g.userData.wall = wall;
   g.position.set(z.x, 0, z.z);
-  scene.add(g);
+  worldAdd(g);
   return g;
 }
 function clearBuyZone() {
   if (G.bzm) {
-    for (const g of G.bzm) scene.remove(g);
+    for (const g of G.bzm) {
+      worldRoot.remove(g);
+      scene.remove(g);
+      disposeTree(g);
+    }
     G.bzm = null;
   }
 }
@@ -8931,10 +9446,11 @@ function renderBuy() {
     `</div><div class="blist">`;
   for (const it of BUY_ITEMS) {
     if (it.c !== G.buyTab) continue;
+    const hasGun = !!(it.gun && P.wl.some((w) => w.id === it.gun));
     const own = buyOwned(P, it) && !it.gun,
       can = P.cn >= it.p && !own;
     h +=
-      `<div class="bi${own ? " own" : ""}"><div class="bn"><b>${it.n}</b><small>${it.d}</small></div><div class="bp">${it.p}</div><button class="bb${can ? "" : " dis"}" data-a="buy" data-v="${it.id}">${own ? "OWNED" : "BUY"}</button>` +
+      `<div class="bi${own ? " own" : ""}"><div class="bn"><b>${it.n}</b><small>${it.d}</small></div><div class="bp">${it.p}</div><button class="bb${can ? "" : " dis"}" data-a="buy" data-v="${it.id}">${own ? "OWNED" : hasGun ? "REFILL +" + WD[it.gun].res : "BUY"}</button>` +
       (al.length && !own ? `<button class="bk" data-a="ask" data-v="${it.id}">ASK</button>` : "") +
       `</div>`;
   }
@@ -8976,10 +9492,11 @@ function buyAction(a, v) {
       sfx("ui", 0.6, 0.4);
       return;
     }
+    const _refill = !!(it.gun && P.wl.some((w) => w.id === it.gun));
     P.cn -= it.p;
     applyItem(P, it);
     sfx("buy", 0.9, 1.2);
-    say("Bought " + it.n, 1400);
+    say(_refill ? "Refilled " + it.n + " (+" + WD[it.gun].res + " reserve)" : "Bought " + it.n, 1400);
   } else if (a === "ask") {
     const it = BUY_ITEMS.find((i) => i.id === v),
       ally = allyOf(G.buySel);
@@ -9116,8 +9633,14 @@ const dropMats = [0x2f6b3a, 0xffb020, 0xe8e8e8].map((c) => new T.MeshLambertMate
 function clearDrops() {
   if (G.drops)
     for (const d of G.drops) {
+      worldRoot.remove(d.mesh);
       scene.remove(d.mesh);
-      if (d.flare) scene.remove(d.flare);
+      disposeTree(d.mesh);
+      if (d.flare) {
+        worldRoot.remove(d.flare);
+        scene.remove(d.flare);
+        disposeTree(d.flare);
+      }
     }
   G.drops = [];
 }
@@ -9163,7 +9686,7 @@ function spawnAirDrops() {
     }
     g.userData.chute = [ch];
     g.position.set(x, 140, zz);
-    scene.add(g);
+    worldAdd(g);
     G.drops.push({ x, z: zz, y: 140, mesh: g, state: "fall", t: rnd(0, 6), ropes: g.children.slice(4) });
   }
   showBanner("AIR DROP", "5 supply crates are falling. Marked on your map.", 3400);
@@ -9201,14 +9724,14 @@ function openDrop(d, u) {
   }
 }
 function dropsTick(dt) {
-  if (G.dropT === undefined) G.dropT = 300;
+  if (G.dropT === undefined) G.dropT = 90;
   G.dropT -= dt;
   if (!G.dropWarn && G.dropT <= 10 && G.dropT > 0) {
     G.dropWarn = true;
     showBanner("AIR DROP INCOMING", "10 seconds", 2000);
   }
   if (G.dropT <= 0) {
-    G.dropT = 300;
+    G.dropT = 120;
     G.dropWarn = false;
     spawnAirDrops();
   }
@@ -9236,7 +9759,7 @@ function dropsTick(dt) {
           }),
         );
         fl.position.set(d.x, 35, d.z);
-        scene.add(fl);
+        worldAdd(fl);
         d.flare = fl;
         puff(d.x, 0.5, d.z, 3, 0xaaaaaa, 1.5, false, 0, 1, 0, 2);
         const near = G.units
@@ -10651,6 +11174,7 @@ function buildSet(fromPause) {
         [0, "Low"],
         [1, "Medium"],
         [2, "High"],
+        [3, "Ultra"],
       ],
       () => (s.qAuto === false ? s.q : "auto"),
       (v) => {
@@ -10842,6 +11366,98 @@ function spreadBtns() {
     }
   } catch (e) {}
 }
+
+// v12.1: rect-based touch layout. spreadBtns models every button as a circle from
+// its width, writes percentage positions and never re-runs on resize, so on a
+// landscape phone the wide buttons (FIRE, GRENADE, CROUCH) overlapped each other.
+// This pass uses the real measured rects, keeps a pad between them, keeps them off
+// the HUD and inside the viewport, and writes pixel positions so a rotation cannot
+// silently scale them back into each other.
+function relayoutTouch() {
+  try {
+    const ctl = $("ctl");
+    const items = [];
+    BTN.forEach(([id]) => {
+      const e = ctl.querySelector('[data-id="' + id + '"]');
+      if (!e || e.offsetWidth < 4) return;
+      const b = e.getBoundingClientRect();
+      items.push({ e, w: b.width, h: b.height, x: b.left + b.width / 2, y: b.top + b.height / 2 });
+    });
+    if (!items.length) return;
+    const W0 = innerWidth,
+      H0 = innerHeight,
+      pad = 8;
+    const obst = [];
+    ["ammo", "slots", "pause", "dbtn", "fsb"].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.width > 4 && r.height > 4) obst.push({ l: r.left, t: r.top, r: r.right, b: r.bottom });
+    });
+    obst.push({ l: 0, t: H0 - Math.min(170, H0 * 0.46), r: Math.min(160, W0 * 0.22), b: H0 });
+    obst.push({ l: 0, t: 0, r: Math.min(210, W0 * 0.3), b: 70 });
+    const sep = () => {
+      let moved = false;
+      for (let i = 0; i < items.length; i++)
+        for (let j = i + 1; j < items.length; j++) {
+          const A = items[i],
+            B = items[j];
+          const ox = (A.w + B.w) / 2 + pad - Math.abs(B.x - A.x);
+          const oy = (A.h + B.h) / 2 + pad - Math.abs(B.y - A.y);
+          if (ox > 0 && oy > 0) {
+            if (ox < oy) {
+              const d = (ox / 2) * (B.x >= A.x ? 1 : -1);
+              A.x -= d;
+              B.x += d;
+            } else {
+              const d = (oy / 2) * (B.y >= A.y ? 1 : -1);
+              A.y -= d;
+              B.y += d;
+            }
+            moved = true;
+          }
+        }
+      for (const A of items)
+        for (const o of obst) {
+          const ox = Math.min(A.x + A.w / 2, o.r) - Math.max(A.x - A.w / 2, o.l);
+          const oy = Math.min(A.y + A.h / 2, o.b) - Math.max(A.y - A.h / 2, o.t);
+          if (ox > -pad && oy > -pad) {
+            A.y += (A.y > (o.t + o.b) / 2 ? 1 : -1) * (oy + pad);
+            moved = true;
+          }
+        }
+      for (const A of items) {
+        A.x = Math.max(A.w / 2 + 6, Math.min(W0 - A.w / 2 - 6, A.x));
+        A.y = Math.max(A.h / 2 + 6, Math.min(H0 - A.h / 2 - 6, A.y));
+      }
+      return moved;
+    };
+    for (let it = 0; it < 140; it++) if (!sep()) break;
+    for (let g = 0; g < 4; g++) {
+      let bad = 0;
+      for (let i = 0; i < items.length; i++)
+        for (let j = i + 1; j < items.length; j++) {
+          const A = items[i],
+            B = items[j];
+          if ((A.w + B.w) / 2 - Math.abs(B.x - A.x) > 2 && (A.h + B.h) / 2 - Math.abs(B.y - A.y) > 2) bad++;
+        }
+      if (!bad) break;
+      for (const A of items) {
+        A.w *= 0.86;
+        A.h *= 0.86;
+        A.e.style.width = Math.round(A.w) + "px";
+        A.e.style.height = Math.round(A.h) + "px";
+        A.e.style.margin = -Math.round(A.h) / 2 + "px 0 0 " + -Math.round(A.w) / 2 + "px";
+      }
+      for (let it = 0; it < 140; it++) if (!sep()) break;
+    }
+    for (const A of items) {
+      A.e.style.left = Math.round(A.x) + "px";
+      A.e.style.top = Math.round(A.y) + "px";
+    }
+  } catch (e) {}
+}
+
 let __lsig = "";
 setInterval(() => {
   try {
@@ -10853,8 +11469,10 @@ setInterval(() => {
       applyLayout();
     }
   } catch (e) {}
-}, 600);
+}, 300);
 function applyLayout() {
+  // v12.1: expose the touch layout so a rotation or window resize can re-run it.
+  window.__relayout = applyLayout;
   const ctl = $("ctl");
   BTN.forEach(([id, lab, x, y, s]) => {
     let e = ctl.querySelector('[data-id="' + id + '"]');
@@ -10884,7 +11502,10 @@ function applyLayout() {
       e.style.display = inGunSeat ? "flex" : "none";
     }
   });
-  if (!editing) spreadBtns();
+  if (!editing) {
+    spreadBtns();
+    relayoutTouch();
+  }
   if (!$("pause")) {
     const pb = document.createElement("div");
     pb.id = "pause";
@@ -11021,6 +11642,8 @@ canvas.addEventListener("pointermove", (ev) => {
       k = n < 0.12 ? 0 : 1;
     inp.mx = (dx / R) * k;
     inp.mz = (dy / R) * k;
+    inp.jx = inp.mx;
+    inp.jz = inp.mz;
     if (n > 0.97 && dy < -40 && false) inp.sprint = true;
   } else if (ev.pointerId === lookId) {
     inp.lx += (ev.clientX - lookP[0]) * 1.25;
@@ -11032,6 +11655,7 @@ const upC = (ev) => {
   if (ev.pointerId === joyId) {
     joyId = null;
     inp.mx = inp.mz = 0;
+    inp.jx = inp.jz = 0;
     $("joyb").classList.add("hide");
     inp.sprint = false;
   }
@@ -11695,6 +12319,7 @@ $("dbtn").onclick = () => {
   /* ---------- per-frame polish tick ---------- */
   function polishTick(dt) {
     V.t += dt;
+    sparksTick(dt);
     if (V.streakT > 0) {
       V.streakT -= dt;
       if (V.streakT <= 0) V.streak = 0;
@@ -11924,7 +12549,10 @@ $("dbtn").onclick = () => {
   };
 
   /* ---------- clouds, ground variation, unit markers ---------- */
+  const CLOUDTEX = {};
   function cloudTex(seed) {
+    const hit = CLOUDTEX[seed];
+    if (hit) return hit;
     const c = document.createElement("canvas");
     c.width = c.height = 128;
     const g = c.getContext("2d");
@@ -11941,14 +12569,17 @@ $("dbtn").onclick = () => {
       g.arc(x, y, r, 0, 6.283);
       g.fill();
     }
-    return new T.CanvasTexture(c);
+    const t = new T.CanvasTexture(c);
+    t.userData.session = true; // kept for the session, reused by every rebuild
+    CLOUDTEX[seed] = t;
+    return t;
   }
   const CLOUDS = { grp: null, items: [] };
   function buildClouds() {
     if (CLOUDS.grp) return;
     const grp = new T.Group();
     grp.renderOrder = -1;
-    scene.add(grp);
+    worldAdd(grp);
     CLOUDS.grp = grp;
     for (let i = 0; i < 16; i++) {
       const m = new T.SpriteMaterial({
@@ -11973,7 +12604,20 @@ $("dbtn").onclick = () => {
     return mulberry((n * 2654435761) | 0)();
   }
 
+  // v12: one overlay texture per theme, reused. It used to build a fresh 256x256
+  // canvas texture on every map load and nothing ever disposed it, which is the
+  // +1 texture per load the audit caught.
+  const GOTEX = {};
   function groundOverlay(th) {
+    const size = (W.half || 100) * 2.4;
+    let tex = GOTEX[th.name];
+    if (tex) {
+      const m0 = new T.Mesh(new T.PlaneGeometry(size, size), new T.MeshBasicMaterial({
+        map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2,
+      }));
+      m0.rotation.x = -Math.PI / 2; m0.position.y = 0.02; m0.renderOrder = 1;
+      return m0;
+    }
     const c = document.createElement("canvas");
     c.width = c.height = 256;
     const g = c.getContext("2d");
@@ -11995,10 +12639,10 @@ $("dbtn").onclick = () => {
       g.arc(x, y, r, 0, 6.283);
       g.fill();
     }
-    const tex = new T.CanvasTexture(c);
+    tex = new T.CanvasTexture(c);
     tex.wrapS = tex.wrapT = T.RepeatWrapping;
     tex.repeat.set(6, 6);
-    const size = (W.half || 100) * 2.4;
+    GOTEX[th.name] = tex;
     const m = new T.Mesh(
       new T.PlaneGeometry(size, size),
       new T.MeshBasicMaterial({
@@ -12028,7 +12672,7 @@ $("dbtn").onclick = () => {
     try {
       const ov = groundOverlay(th);
       ov.name = "__groundOverlay";
-      scene.add(ov);
+      worldAdd(ov);
       worldObjs.push(ov);
     } catch (e) {}
   };
@@ -12303,23 +12947,27 @@ $("dbtn").onclick = () => {
       acc = 0;
       n = 0;
       DEV.fps = Math.round(1000 / avg);
+      DEV.frameMs = +avg.toFixed(1);
       const auto = save.set.qAuto !== false;
-      if (avg > 24 && DEV.mul > 0.6) {
-        DEV.mul = Math.max(0.6, DEV.mul - 0.12);
+      // v12: frame-time budget with hysteresis. Over 22 ms we drop resolution in
+      // 0.08 steps (no single big jump), under 14.5 ms we give it back slowly, and
+      // we only change tier when resolution is already at its floor / ceiling.
+      if (avg > 22 && DEV.mul > 0.55) {
+        DEV.mul = Math.max(0.55, DEV.mul - 0.08);
         calm = 0;
         applyQuality();
-      } else if (avg > 30 && DEV.mul <= 0.62 && auto && DEV.drop < DEV.tier) {
+      } else if (avg > 30 && DEV.mul <= 0.58 && auto && DEV.drop < DEV.tier) {
         DEV.drop++;
         DEV.mul = 0.85;
         calm = 0;
         applyQuality();
-      } else if (avg < 15) {
+      } else if (avg < 14.5) {
         calm++;
-        if (calm > 4 && DEV.mul < 1) {
-          DEV.mul = Math.min(1, DEV.mul + 0.08);
+        if (calm > 3 && DEV.mul < 1) {
+          DEV.mul = Math.min(1, DEV.mul + 0.05);
           calm = 0;
           applyQuality();
-        } else if (calm > 16 && DEV.drop > 0 && DEV.mul >= 1 && auto) {
+        } else if (calm > 14 && DEV.drop > 0 && DEV.mul >= 1 && auto) {
           DEV.drop--;
           calm = 0;
           applyQuality();
@@ -12446,7 +13094,7 @@ function ev(e){if(G.net&&netOn())NET.out.push(e)}
 const css=document.createElement('style');css.textContent='#pNet input{font:bold clamp(18px,4.5vh,30px) monospace;letter-spacing:.3em;text-transform:uppercase;width:7.2em;text-align:center;padding:.8vh 1vw;border-radius:10px;border:2px solid #7cf;background:#0b1422;color:#fff}#netCode{font:900 clamp(34px,11vh,80px) monospace;letter-spacing:.25em;color:#fd4;text-shadow:0 0 18px #f80}#netMsg{color:#9fd;font-size:clamp(12px,2.8vh,17px);min-height:1.4em}#netMsg.bad{color:#f87}#menu .mb.net{border-color:#4fd}';
 document.head.appendChild(css);
 const pN=document.createElement('div');pN.id='pNet';pN.className='panel hide';document.body.appendChild(pN);
-{const row=document.querySelector('#mleft .row'),b=document.createElement('button');b.className='mb net';b.dataset.net='1';b.innerHTML='<span class="n">04</span>ONLINE CO-OP<small>Play with a friend over the internet. Host or join with a code.</small>';row.parentNode.insertBefore(b,row);
+{const row=document.querySelector('#mleft .row'),b=document.createElement('button');b.className='mb net';b.dataset.net='1';b.innerHTML='<span class="n">04</span>CO-OP<small>Play with a friend online. Host or join with a code.</small>';row.parentNode.insertBefore(b,row);
  b.onclick=()=>{initAudio();sfx('ui');NET.state='home';NET.msg='';buildNet();showPanel('pNet')}}
 const _showPanel=showPanel;showPanel=function(id){pN.classList.add('hide');_showPanel(id);if(id==='pNet')pN.classList.remove('hide')};
 function setMsg(t,bad){NET.msg=t;const e=$('netMsg');if(e){e.textContent=t;e.className=bad?'bad':''}}
@@ -12893,7 +13541,7 @@ function remoteStep(u,dt){u.flashT-=dt;u.recoilT=Math.max(0,u.recoilT-dt*8);u.fl
 const _killUnit=killUnit;
 function guestUpdate(dt){
  G.t+=dt;
- if(G.cd>0){inp.mx=inp.mz=0;inp.fire=inp.fire2=false;G.cd-=dt}
+ if(G.cd>0){inp.mx=inp.mz=0;inp.fire=inp.fire2=false;G.cd-=dt;if(G.cd<=0){inp.mx=inp.jx||0;inp.mz=inp.jz||0}cdUI()}
  if(!G.roundOver&&G.cd<=0)G.rt-=dt;
  if(P.state==='down')P.downT=0;
  updatePlayer(dt);
