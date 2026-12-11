@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="akrvex-build" content="2026-12-10.34">
+<meta name="akrvex-build" content="2026-12-10.35">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Akrvex Games Studio — independent browser games</title>
 <meta name="description" content="Akrvex Games Studio: browser games from a solo developer in Egypt. Play Outpost Zero, HUSH and The Final Trace in your browser, or download the single file.">
@@ -1945,7 +1945,13 @@ LOG=[
  fr:"Dans cette version : Escouade contre escouade avec une phase d'achat en zone rouge (5000 pièces, tir allié désactivé), Battle Royale, le Terrain d'entraînement avec 13 armes, quatre difficultés et sept cartes, et le Coop en ligne avec hôte ou code, plus la boutique et les emotes.",
  es:"En esta versión: Escuadrón contra escuadrón con fase de compra en zona roja (5000 monedas, fuego amigo desactivado), Battle Royale, el Campo de entrenamiento con 13 armas, cuatro dificultades y siete mapas, y el Coop en línea con anfitrión o código, además de la tienda y los gestos."}},
 
-{g:"tft",v:"v13",d:"2026-12-10",latest:1,t:{
+{g:"tft",v:"v24",d:"2026-12-11",latest:1,t:{
+ en:"Since v13: the empty tab bar is gone from the main menu; the layout uses the phone's real screen height and width, so the gesture bar no longer covers the desk and there are no black side columns; the room strip and the desk tabs share one row; a tile at the top of the play menu takes you back to the main menu and clears the open case; and a performance pass stops the board repainting itself while you play.",
+ ar:"من النسخة 13: شريط التابات الفاضي اتشال من القايمة الرئيسية، والتصميم بقى بيستخدم طول وعرض الشاشة الحقيقيين فشريط الجستشر مش بيغطي المكتب ومفيش أعمدة سودة على الجناب، وشريط الأوض وتابات المكتب بقوا في صف واحد، وتايل فوق قايمة اللعب بيرجعك للقايمة الرئيسية ويمسح القضية المفتوحة، ومرور أداء وقّف السبورة إنها ترسم نفسها وانت بتلعب.",
+ fr:"Depuis la v13 : la barre d'onglets vide a disparu du menu principal ; la mise en page utilise la vraie hauteur et largeur de l'écran, donc la barre de gestes ne couvre plus le bureau et il n'y a plus de colonnes noires sur les côtés ; la bande des pièces et les onglets du bureau partagent une seule rangée ; une tuile en haut du menu de jeu ramène au menu principal et efface l'affaire en cours ; et une passe de performance empêche le tableau de se redessiner pendant la partie.",
+ es:"Desde la v13: la barra de pestañas vacía ya no está en el menú principal; el diseño usa el alto y ancho reales de la pantalla, así que la barra de gestos ya no tapa el escritorio y no hay columnas negras a los lados; la tira de habitaciones y las pestañas del escritorio comparten una fila; una tarjeta arriba del menú de juego vuelve al menú principal y borra el caso abierto; y un repaso de rendimiento evita que el tablero se redibuje mientras juegas."}},
+
+{g:"tft",v:"v13",d:"2026-12-10",t:{
  en:"In this version: the game opens on a menu with a new case, continue and settings; the case file gives the victim, the place, the time of death and the cause; 26 pieces of evidence and four suspects to work through; a timeline that puts every alibi on the same clock; and a case report at the end that scores what you found and what you missed; and an office that starts small and grows as you buy.",
  ar:"في النسخة دي: اللعبة بتفتح على منيو فيه لعبة جديدة وكمّل التقدم والإعدادات، وملف القضية فيه الضحية والمكان ووقت الوفاة والسبب، و٢٦ ورقة أدلة وأربع متهمين، وخط زمني بيحط حجة كل متهم على نفس الساعة، وتقرير قضية في الآخر بيقيّم اللي جبته واللي فاتك، ومكتب بيبدأ صغير ويكبر كل ما تشتري.",
  fr:"Dans cette version : le jeu s'ouvre sur un menu avec nouvelle affaire, reprendre et réglages ; le dossier donne la victime, le lieu, l'heure du décès et la cause ; 26 pièces à conviction et quatre suspects à démêler ; une chronologie qui place chaque alibi sur la même horloge ; et un rapport final qui note ce que tu as trouvé et ce que tu as raté ; et un bureau qui commence petit et s'agrandit au fil des achats.",
@@ -2791,7 +2797,7 @@ for(var l2 in Y){if(!I18N[l2])I18N[l2]={};for(var k2 in Y[l2])I18N[l2][k2]=Y[l2]
   renderLog();
 
   /* --- 4. file sizes: baked value first, live Content-Length when it answers --- */
-  var SIZES={outpost:1204674,hush:359470,tft:32860646};
+  var SIZES={outpost:1204674,hush:359470,tft:32865943};
   var APKSIZES={outpost:485289,hush:264105,tft:19867561};
   function fmtSize(b){
     if(!b)return "";

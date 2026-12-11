@@ -8648,6 +8648,7 @@ CSS += `
   }
 
   function applyPlane() {
+    try { S.__scanDirty = true; } catch (e) {}
     const p = plane(); if (!p) return;
     p.style.transformOrigin = `${RX}px ${RY}px`;
     p.style.transform = `translate3d(${(-S.yaw).toFixed(1)}px,0,0) perspective(1100px) rotateX(6deg)`;
@@ -8723,8 +8724,8 @@ CSS += `
     if (S.drag) return;                       /* مفيش قياس أثناء تحريك الكاميرا */
     if (S.free) { if (S.obj) hideGaze(); return; }
     const now = ts || performance.now();
-    if (now - lastScan < 110) return;          /* مسح النقطة ~9 مرات في الثانية */
-    lastScan = now;
+    if (!S.__scanDirty && now - lastScan < 350) return;   /* v21: rescan only when the room moved */
+    lastScan = now; S.__scanDirty = false;
     const objs = $$('.d3-obj', wrap);
     let best = null, bestD = 1e9;
     const wr = wrap.getBoundingClientRect();
@@ -8992,7 +8993,22 @@ CSS += `
       }, true);
     }
     if (stage.__bgRaf) cancelAnimationFrame(stage.__bgRaf);
-    const loop = () => { if (!document.body.contains(stage) || state.screen !== 'board') return; label(); stage.__bgRaf = requestAnimationFrame(loop); };
+    if (stage.__lbBound !== true) {
+          stage.__lbBound = true;
+          const mark = () => { stage.__lbDirty = true; };
+          stage.addEventListener('pointermove', mark, { passive: true });
+          stage.addEventListener('pointerdown', mark, { passive: true });
+          stage.addEventListener('scroll', mark, { passive: true });
+          window.addEventListener('pointermove', mark, { passive: true });
+          window.addEventListener('resize', mark);
+        }
+        stage.__lbDirty = true;
+        const loop = () => {
+          if (!document.body.contains(stage) || state.screen !== 'board') return;
+          const nowL = Date.now();
+          if (stage.__lbDirty || nowL - (stage.__lbT || 0) > 400) { stage.__lbDirty = false; stage.__lbT = nowL; label(); }
+          stage.__bgRaf = requestAnimationFrame(loop);
+        };
     loop();
   }
   const _renderBoard = renderBoard;
@@ -13854,7 +13870,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
 
   /* ---------------- الإعدادات ---------------- */
   function prefs() {
-    var p = { quality: 'high', voices: 'on', music: 'on', fit: 1 };
+    var p = { quality: 'mid', voices: 'on', music: 'on', fit: 1 };
     try { var r = localStorage.getItem('tft_prefs6-g'); if (r) { var o = JSON.parse(r); for (var k in o) if (k in p) p[k] = o[k]; } } catch (e) {}
     return p;
   }
@@ -18340,22 +18356,37 @@ window.TFT_INV = {court:["inv_c0", "inv_c1", "inv_c2", "inv_c3", "inv_c4", "inv_
     } catch (e) {}
   }, 320);
 
-  var weak = false;
+  /* v22: ترحيل مرة واحدة بس — أي 'low' اتخزن قبل البيلد ده كان حل مؤقت للتهنيج، مش اختيار */
+  try {
+    if (!localStorage.getItem('tft_mig6-q1')) {
+      localStorage.setItem('tft_mig6-q1', '1');
+      var mp = localStorage.getItem('tft_prefs6-g');
+      if (mp) {
+        var mo = JSON.parse(mp);
+        if (mo && typeof mo === 'object' && mo.quality === 'low') {
+          delete mo.quality;
+          localStorage.setItem('tft_prefs6-g', JSON.stringify(mo));
+        }
+      }
+    }
+  } catch (e) {}
+  var weak = false, tier = 'mid';
   try {
     var cores = navigator.hardwareConcurrency || 8;
     var mem = navigator.deviceMemory || 8;
-    weak = cores <= 6 || mem <= 4;
+    weak = cores <= 4 || mem <= 2;
+    tier = weak ? 'low' : ((cores >= 8 && mem >= 6) ? 'high' : 'mid');
   } catch (e) {}
-  if (weak) {
-    try {
-      var raw = localStorage.getItem('tft_prefs6-g');
-      var p = raw ? JSON.parse(raw) : {};
-      if (!p || typeof p !== 'object') p = {};
-      if (!p.quality) {
-        p.quality = 'low';
-        localStorage.setItem('tft_prefs6-g', JSON.stringify(p));
-      }
-    } catch (e) {}
+  try {
+    var raw = localStorage.getItem('tft_prefs6-g');
+    var p = raw ? JSON.parse(raw) : {};
+    if (!p || typeof p !== 'object') p = {};
+    if (!p.quality) {
+      p.quality = tier;
+      localStorage.setItem('tft_prefs6-g', JSON.stringify(p));
+    }
+  } catch (e) {}
+  {
     setInterval(function () {
       try {
         var raw2 = localStorage.getItem('tft_prefs6-g');
@@ -24509,4 +24540,84 @@ module.exports = { make, ARABIC };
 #tabs .rbtn{flex:1 1 auto!important;min-width:0!important}
 #tabs .stab{flex:0 0 auto!important}
 </style>
+
+<style id="v21-quality">
+/* ===== v21: مستويات الجودة بقت بتعمل حاجة فعلاً ===== */
+/* عالية: الحبيبات بقت ثابتة (مفيش لاير متحرك بحجم الشاشة يعيد رسم الإطار كله) */
+body.tft-q-high #frame:before{animation:none!important;will-change:auto!important}
+/* متوسطة: بتشيل الحبيبات وتراب المكتب وعمق الميدان والخطوط */
+body.tft-q-mid #frame:before,
+body.tft-q-mid .d3-dust,
+body.tft-q-mid .d3-dof,
+body.tft-q-mid .grain,
+body.tft-q-mid .scan{display:none!important}
+body.tft-q-mid .desk .paper,body.tft-q-mid .desk .print,body.tft-q-mid .desk .folder{box-shadow:0 6px 14px rgba(0,0,0,.42)!important}
+body.tft-q-mid #stage{transition-duration:.16s!important}
+/* منخفضة: نفس المتوسطة + من غير ظلال ولا بلور ولا فينييت ولا انتقالات */
+body.tft-lite #frame:before,body.tft-lite #frame:after,
+body.tft-lite .d3-dust,body.tft-lite .d3-dof,body.tft-lite .d3-chair,
+body.tft-lite .grain,body.tft-lite .scan,body.tft-lite .rm-vig{display:none!important}
+body.tft-lite .desk .paper,body.tft-lite .desk .print,body.tft-lite .desk .folder,
+body.tft-lite .m6-tile,body.tft-lite .m6-big,body.tft-lite .m6-up,body.tft-lite .m6-set,
+body.tft-lite .d3-obj{box-shadow:none!important;filter:none!important}
+body.tft-lite #stage{transition:none!important}
+</style>
+
+<script id="v21-autoq">
+/* ===== v21: تنزيل الجودة لوحده لو الجهاز مش قادر، من غير ما يعلّق ===== */
+(function () {
+  'use strict';
+  var K = 'tft_prefs6-g';
+  var ORDER = ['high', 'mid', 'low'];
+  var frames = [], lastT = 0, badStreak = 0, demotions = 0, done = false, t0 = performance.now();
+  var manualAt = 0, lastQ = '';
+  function read() { try { var r = localStorage.getItem(K); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+  function storedQ() { var p = read(); return (p && p.quality) || 'mid'; }
+  function applyQ(q) {
+    var b = document.body;
+    if (!b) return;
+    b.classList.remove('tft-q-high', 'tft-q-mid', 'tft-q-low', 'tft-lite');
+    b.classList.add('tft-q-' + q);
+    if (q === 'low') b.classList.add('tft-lite');
+    window.TFT_Q = q;
+    try { var p = read() || {}; p.quality = q; localStorage.setItem(K, JSON.stringify(p)); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.id === 'm6q') { manualAt = Date.now(); badStreak = 0; demotions = 0; done = false; frames = []; lastQ = ''; }
+  }, true);
+
+  function loop(t) {
+    if (done) return;
+    try {
+      if (document.visibilityState === 'hidden') { lastT = 0; requestAnimationFrame(loop); return; }
+      if (!lastT) { lastT = t; requestAnimationFrame(loop); return; }
+      var dt = t - lastT; lastT = t;
+      var q = storedQ();
+      if (q !== lastQ) { lastQ = q; frames = []; badStreak = 0; }
+      if (dt > 0 && dt < 250 && t - t0 > 6000) frames.push(dt);
+      if (frames.length >= 90) {
+        var a = frames.slice().sort(function (x, y) { return x - y; });
+        var p90 = a[Math.floor(a.length * 0.9)] || 0;
+        var bad = a.filter(function (x) { return x > 34; }).length / a.length;
+        frames = [];
+        var hot = (p90 > 26 || bad > 0.2);
+        if (Date.now() - manualAt > 25000) {
+          if (hot) {
+            badStreak++;
+            var i = ORDER.indexOf(storedQ());
+            if (badStreak >= 2 && i >= 0 && i < ORDER.length - 1 && demotions < 2) {
+              applyQ(ORDER[i + 1]);
+              demotions++; badStreak = 0;
+              if (demotions >= 2) done = true;
+            }
+          } else { badStreak = 0; }
+        }
+      }
+    } catch (e) {}
+    try { requestAnimationFrame(loop); } catch (e) { setTimeout(function () { requestAnimationFrame(loop); }, 400); }
+  }
+  try { requestAnimationFrame(loop); } catch (e) {}
+})();
+</script>
 
