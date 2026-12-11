@@ -1,0 +1,183 @@
+{
+ "schema": 1,
+ "generated": "2026-12-11T02:28:40+02:00",
+ "studio": {
+  "name": "Akrvex Games Studio",
+  "site": "https://akrvex.github.io/"
+ },
+ "store": {
+  "minStoreVersion": 1,
+  "notice": null
+ },
+ "games": [
+  {
+   "id": "the-final-trace",
+   "order": 1,
+   "title": "The Final Trace",
+   "tagAr": "تحقيق · أدلة · خيوط",
+   "taglineAr": "قضية واحدة، مكتب واحد، وسبورة كل الخيوط بتربط فيها.",
+   "aboutAr": "أنت محقق في وحدة التحقيق الجنائي. كل قضية جديدة بتوصلك على مكتبك: ملف القضية، تقرير الطب الشرعي، وكيس الأدلة. فيه ألف قضية، كل واحدة بتاريخها ومكانها ومتهمها، وتتحل من الوثائق لوحدها. تلف المكتب بإيدك، تطلع بصرك للسبورة اللي فوقه، تسحب الأدلة من الدرج، تعلقها وتشد خيط أحمر بينها، وتتصل بالمتهمين من تليفونك. وفي الآخر محكمة بتسمعك.",
+   "package": "com.akrvex.thefinaltrace",
+   "versionName": "25.0",
+   "versionCode": 25,
+   "releasedAt": "2026-12-11",
+   "icon": "https://akrvex.github.io/assets/store/icons/the-final-trace.png",
+   "cover": "https://akrvex.github.io/assets/tft-social.webp",
+   "hero": "https://akrvex.github.io/assets/tft.webp",
+   "screenshots": [
+    "https://akrvex.github.io/assets/tft13b-g2.webp",
+    "https://akrvex.github.io/assets/tft.webp",
+    "https://akrvex.github.io/assets/tft-social.webp"
+   ],
+   "play": {
+    "url": "https://akrvex.github.io/the-final-trace.html",
+    "sizeBytes": 32865943,
+    "sha256": "4c99b687cac196ab9e952b62b6adb1ea20d1fa0d4049a3d1d5c165c236f71a86",
+    "format": "html"
+   },
+   "apk": {
+    "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v25/TheFinalTrace-v25.apk",
+    "sizeBytes": 19867561,
+    "sha256": "d669a180694cc353ada7c992d335a8ad2a6b75b6f9f1c9508b11af865c1cb4d8",
+    "md5": "bf521286ab74a8b718fcdea17ff700d9"
+   },
+   "changelog": [
+    {
+     "version": "25.0",
+     "date": "2026-12-11",
+     "noteAr": "في النسخة دي: جولة تحسينات على الأداء.",
+     "noteEn": "This build is a performance pass."
+    },
+    {
+     "version": "v13",
+     "date": "2026-12-10",
+     "noteAr": "في النسخة دي: اللعبة بتفتح على منيو فيه لعبة جديدة وكمّل التقدم والإعدادات، وملف القضية فيه الضحية والمكان ووقت الوفاة والسبب، و٢٦ ورقة أدلة وأربع متهمين، وخط زمني بيحط حجة كل متهم على نفس الساعة، وتقرير قضية في الآخر بيقيّم اللي جبته واللي فاتك، ومكتب بيبدأ صغير ويكبر كل ما تشتري."
+    },
+    {
+     "version": "v0.8",
+     "date": "2026-12-08",
+     "noteAr": "تحديث كبير. اللعبة بقت بتفتح على منيو زجاجي واسم اللعبة مكتوب بخط عربي، وفيه لعبة جديدة، وكمّل، والإعدادات، وكبّر الشاشة. وتلات أوض: المكتب اللي بتلفه بإيدك، والسبورة اللي فوقه وبتطلع لها بصرك (تسحب الأدلة من درج المكتب، تعلّقها بدبابيس، تشد خيط أحمر بين دليلين، وتكتب بالطباشير والكتابة بتتحفظ مع كل قضية)، وتليفونك اللي بتتصل منه بالمتهمين من غير ما تعرّف نفسك. ومحكمة فيها قاضي متحرك كلامه بيظهر وهو بيتكلم، وتلات جولات وحكم. ٢٢ مقطع صوت بالمصري متسجل بصوت حقيقي مش صوت المتصفح. وكمبيوتر على المكتب فيه خلفية وأيقونات وأربع كاميرات شغالة ولعبة تعبان. ومتجر بتصرف فيه كسب القضايا على سبورة أكبر وطباشير ملوّن وزرع ورفوف كؤوس وتطويرات للكمبيوتر. و١٠٠٠ قضية، كل واحدة بتاريخها ومكانها، وتتحل من الوثائق لوحدها."
+    },
+    {
+     "version": "v0.7",
+     "date": "2026-12-08",
+     "noteAr": "الصور بقت بتترسم من اسم الشخص نفسه: كل راجل وست، الضحية والمتهمين والشهود، ليهم وش بيطابقهم، ومفيش اتنين في نفس القضية ليهم نفس الوش، وكبار السن شعرهم بيبيض وبتبان في وشهم خطوط. والوشوش نفسها بقت أحلى: خط الشعر حقيقي، وتظليل ونور، وحواجب وعيون وشِفايف مختلفة بين الراجل والست."
+    }
+   ],
+   "whatsNewAr": "في النسخة دي: جولة تحسينات على الأداء.",
+   "tagEn": "Investigation · Evidence · Threads",
+   "taglineEn": "One case, one office, and a board where every thread connects.",
+   "aboutEn": "You are a detective in the criminal investigation unit. Each new case lands on your desk: the case file, the forensic report, the evidence bag. A thousand cases, each with its own date, place and suspect, every one solved from the documents alone. Turn the office over by hand, look up at the board above your desk, pull evidence from the drawer, pin it up and run red thread between it, and call the suspects from your phone. At the end, a court hears you out.",
+   "whatsNewEn": "This build is a performance pass."
+  },
+  {
+   "id": "outpost-zero",
+   "order": 2,
+   "title": "Outpost Zero",
+   "tagAr": "شوتر 3D · باتل رويال · موبايل",
+   "taglineAr": "باتل رويال كامل في ملف HTML واحد، على موبايلك أو الكمبيوتر.",
+   "aboutAr": "Outpost Zero لعبة شوتر من منظور الشخص الأول، بتشتغل في ملف HTML واحد على موبايل أو كمبيوتر. تنزل من الطيارة، تجمع أسلحة، تحارب البوتات في عاصفة بتصغر، تسوق عربيات، وتطلب إنزال جوي. كل حاجة، الجرافيك والصوت، متصنعة بالكود. مفيش أي ملفات زيادة تتنزّل.",
+   "package": "com.akrvex.outpostzero",
+   "versionName": "12.15",
+   "versionCode": 15,
+   "releasedAt": "2026-12-10",
+   "icon": "https://akrvex.github.io/assets/store/icons/outpost-zero.png",
+   "cover": "https://akrvex.github.io/assets/o12-s4-walk.webp",
+   "hero": "https://akrvex.github.io/assets/outpost-v1215b.webp",
+   "screenshots": [
+    "https://akrvex.github.io/assets/o12-s2-training.webp",
+    "https://akrvex.github.io/assets/o12-s3-range.webp",
+    "https://akrvex.github.io/assets/o12-s4-walk.webp"
+   ],
+   "play": {
+    "url": "https://akrvex.github.io/OutpostZero-v11.0.html",
+    "sizeBytes": 1204674,
+    "sha256": "82cd7974d917d4e8363a271dd5241ba73458c0ca6e27e5f29318693b5c872749",
+    "format": "html"
+   },
+   "apk": {
+    "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v20/OutpostZero-v15.apk",
+    "sizeBytes": 485289,
+    "sha256": "0e1c68302f0ecda19834a3d5e0d761ed783e706190e854a3deeb8db005892e7c",
+    "md5": "f2b97315843ff6474ee60d04f23ae90e"
+   },
+   "changelog": [
+    {
+     "version": "v12.15",
+     "date": "2026-12-10",
+     "noteAr": "في النسخة دي: سكواد ضد سكواد بمرحلة شراء في المنطقة الحمرا (٥٠٠٠ كوين، والفريندلي فاير مقفول)، وباتل رويال، والتدريب بـ١٣ سلاح وأربع صعوبات وسبع خرائط، وكو-أوب أونلاين بهوست أو كود. ومعاهم المتجر والإيموتات."
+    },
+    {
+     "version": "v11.0",
+     "date": "2026-12-07",
+     "noteAr": "الكاميرا اتبنت من الأول: الإسقاط بيتحسب لكل نسبة أبعاد، فالرؤية مظبوطة على أي موبايل. السلاح مش بيقطع الـnear plane، واهتزاز الكاميرا مش مرتبط بالفريمات، وكاميرا مطاردة العربية والرقص بقت بتخبط في الحيطة. زرار الـFIRE المكرر وانت ماشي على رجلك اتشال، وبانل الشراء في المنطقة الحمرا بقى معتم والـHUD مختفي، والـHP والدرع بيظهروا أرقام، وزرار الـCROUCH اتشال من على السلاح."
+    },
+    {
+     "version": "v10.5.1",
+     "date": "",
+     "noteAr": "تصليح الـHUD: كارت الذخيرة وشرايط الأسلحة مش بيركبوا على بعض على أي حجم شاشة."
+    }
+   ],
+   "whatsNewAr": "سكواد ضد سكواد بمرحلة شراء، وباتل رويال، وتدريب بـ١٣ سلاح وسبع خرائط، وكو-أوب أونلاين.",
+   "tagEn": "3D shooter · Battle royale · Mobile",
+   "taglineEn": "A full battle royale in one HTML file, on your phone or your computer.",
+   "aboutEn": "Outpost Zero is a first-person shooter that runs from a single HTML file on a phone or a computer. Drop from the plane, collect weapons, fight bots in a shrinking storm, drive cars, and call in a supply drop. Everything, graphics and sound, is made in code. Nothing extra to download.",
+   "whatsNewEn": "Squad versus squad with a buy phase, battle royale, training with 13 weapons and seven maps, and online co-op."
+  },
+  {
+   "id": "hush",
+   "order": 3,
+   "title": "HUSH",
+   "tagAr": "رعب · بقاء · تخفي",
+   "taglineAr": "اسمها مش صدفة. لازم تسمع قبل ما تتحرك.",
+   "aboutAr": "Project HUSH بدأ كبرنامج أبحاث في مستشفى بلاكوود ميموريال. على الورق كان دراسة عن النوم. في الحقيقة كان بيدرس حاجة تانية: إنت تقدر تفضل صاحي قد إيه، وفيه حاجة تانية في نفس الأوضة.",
+   "package": "com.akrvex.hush",
+   "versionName": "5.0",
+   "versionCode": 7,
+   "releasedAt": "2026-12-10",
+   "icon": "https://akrvex.github.io/assets/store/icons/hush.png",
+   "cover": "https://akrvex.github.io/assets/h5-s4-ingame.webp",
+   "hero": "https://akrvex.github.io/assets/hush.webp",
+   "screenshots": [
+    "https://akrvex.github.io/assets/h5-s1-menu.webp",
+    "https://akrvex.github.io/assets/h5-s4-ingame.webp",
+    "https://akrvex.github.io/assets/h5-s6-settings.webp"
+   ],
+   "play": {
+    "url": "https://akrvex.github.io/hush-v4.0.html",
+    "sizeBytes": 359470,
+    "sha256": "34186590dec29385444aa4c6fe8914c9c33f4b747ac016783ecb3628a663d1b2",
+    "format": "html"
+   },
+   "apk": {
+    "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v20/HUSH-v7.apk",
+    "sizeBytes": 264105,
+    "sha256": "053d51dcc5a845fc69c2c8789cba2507d6250aca3ae5dd08afd530692887d74e",
+    "md5": "143b12276dd7658594ab9b3b79e89174"
+   },
+   "changelog": [
+    {
+     "version": "v5.0",
+     "date": "2026-12-10",
+     "noteAr": "في النسخة دي: منيو فيه ابدأ اللعب والقصة والإعدادات، واختيار مكان (العنبر المهجور مفتوح، والمدرسة والمستشفى مقفولين لحد ما تخلص العنبر)، وأربع مستويات صعوبة، وشاشة إعدادات كاملة: اللغة وحساسية الكاميرا والجرافيك والصوت والاهتزاز."
+    },
+    {
+     "version": "v4.0",
+     "date": "2026-12-07",
+     "noteAr": "الرجلين اتشالت خالص: بص لتحت لآخر درجة وهتشوف الأرض والكشاف وبس. الإيد اتبنت من الأول بحركة حقيقية: مشي، تنفس وانت واقف، إيد بتتأخر لما تلف، هزة لما تشغّل الكشاف، ولمّة المفتاح ودفع الباب. الأصوات القديمة اتشالت وحلّ محلها سكور رعب متعمول جوه اللعبة: أوتار بطيئة، بيس، هواء، دقات قلب بتزيد مع التوتر، وستاب وقت المطاردة، وصوت أبواب وقطرات وهمس. الستامينا والكشاف والصوت بقوا بيلز liquid glass وجنب كل واحد اسمه. كل نص اللعبة بخط Cloister Black، واسم الاستوديو في الإعدادات كمان. باج البطارية اللي كانت بتموت للأبد اتصلح، والصوت بيفتح من أول لمسة."
+    },
+    {
+     "version": "v3.0",
+     "date": "2026-12-07",
+     "noteAr": "تحديث كبير. مقياس رندر بيتكيّف مع حاكم فريمات، ومحرر لترتيب أزرار التحكم، وزرار شاشة كاملة، ومرور كامل على التكسچرز، ومابات أكبر: المستشفى بقى 30 أوضة، والمدرسة 28، والمصنع 62 في 46 وفيه 14 أوضة جانبية. خمس فزعات هلوسة جديدة. الوحش اتبنى من جديد: بيسمعك، وبيستقصى، وبيطوف، وشايف أبعد، وبيعمل هجمة قريبة، وشكله جديد. إيدين من منظور الشخص الأول ماسكة الكشاف والمفتاح، ورجلين باينين. أنيميشن إيد للأبواب والمفاتيح، وباب على كل أوضة. ستامينا ومؤشر صوت، وقائمة رئيسية جديدة."
+    }
+   ],
+   "whatsNewAr": "منيو جديد، والعنبر المهجور مفتوح، وأربع مستويات صعوبة، وإعدادات كاملة للصوت والجرافيك.",
+   "tagEn": "Horror · Survival · Stealth",
+   "taglineEn": "The name is not a coincidence. You have to listen before you move.",
+   "aboutEn": "Project HUSH started as a research programme at Blackwood Memorial Hospital. On paper it was a study of sleep. In fact it was studying something else: how long you can stay awake, and the other thing in the room with you.",
+   "whatsNewEn": "New menu, the abandoned ward is open, four difficulty levels, and full settings for sound and graphics."
+  }
+ ],
+ "note": "Prose fields come in pairs: <field>Ar and <field>En. The app shows Ar when the UI language is Arabic and En for every other language; it never falls back to Arabic in a non-Arabic UI."
+}
