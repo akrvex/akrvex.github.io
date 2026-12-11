@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-11T02:28:40+02:00",
+ "generated": "2026-12-11T02:30:36+02:00",
  "studio": {
   "name": "Akrvex Games Studio",
   "site": "https://akrvex.github.io/"
@@ -45,8 +45,10 @@
     {
      "version": "25.0",
      "date": "2026-12-11",
-     "noteAr": "في النسخة دي: جولة تحسينات على الأداء.",
-     "noteEn": "This build is a performance pass."
+     "noteAr": "من النسخة 13: شريط التابات الفاضي اتشال من القايمة الرئيسية، والتصميم بقى بيستخدم طول وعرض الشاشة الحقيقيين فشريط الجستشر مش بيغطي المكتب ومفيش أعمدة سودة على الجناب، وشريط الأوض وتابات المكتب بقوا في صف واحد، وتايل فوق قايمة اللعب بيرجعك للقايمة الرئيسية ويمسح القضية المفتوحة، ومرور أداء وقّف السبورة إنها ترسم نفسها وانت بتلعب.",
+     "noteEn": "Since v13: the empty tab bar is gone from the main menu; the layout uses the phone's real screen height and width, so the gesture bar no longer covers the desk and there are no black side columns; the room strip and the desk tabs share one row; a tile at the top of the play menu takes you back to the main menu and clears the open case; and a performance pass stops the board repainting itself while you play.",
+     "noteFr": "Depuis la v13 : la barre d'onglets vide a disparu du menu principal ; la mise en page utilise la vraie hauteur et largeur de l'écran, donc la barre de gestes ne couvre plus le bureau et il n'y a plus de colonnes noires sur les côtés ; la bande des pièces et les onglets du bureau partagent une seule rangée ; une tuile en haut du menu de jeu ramène au menu principal et efface l'affaire en cours ; et une passe de performance empêche le tableau de se redessiner pendant la partie.",
+     "noteEs": "Desde la v13: la barra de pestañas vacía ya no está en el menú principal; el diseño usa el alto y ancho reales de la pantalla, así que la barra de gestos ya no tapa el escritorio y no hay columnas negras a los lados; la tira de habitaciones y las pestañas del escritorio comparten una fila; una tarjeta arriba del menú de juego vuelve al menú principal y borra el caso abierto; y un repaso de rendimiento evita que el tablero se redibuje mientras juegas."
     },
     {
      "version": "v13",
@@ -64,11 +66,13 @@
      "noteAr": "الصور بقت بتترسم من اسم الشخص نفسه: كل راجل وست، الضحية والمتهمين والشهود، ليهم وش بيطابقهم، ومفيش اتنين في نفس القضية ليهم نفس الوش، وكبار السن شعرهم بيبيض وبتبان في وشهم خطوط. والوشوش نفسها بقت أحلى: خط الشعر حقيقي، وتظليل ونور، وحواجب وعيون وشِفايف مختلفة بين الراجل والست."
     }
    ],
-   "whatsNewAr": "في النسخة دي: جولة تحسينات على الأداء.",
+   "whatsNewAr": "من النسخة 13: شريط التابات الفاضي اتشال من القايمة الرئيسية، والتصميم بقى بيستخدم طول وعرض الشاشة الحقيقيين فشريط الجستشر مش بيغطي المكتب ومفيش أعمدة سودة على الجناب، وشريط الأوض وتابات المكتب بقوا في صف واحد، وتايل فوق قايمة اللعب بيرجعك للقايمة الرئيسية ويمسح القضية المفتوحة، ومرور أداء وقّف السبورة إنها ترسم نفسها وانت بتلعب.",
    "tagEn": "Investigation · Evidence · Threads",
    "taglineEn": "One case, one office, and a board where every thread connects.",
    "aboutEn": "You are a detective in the criminal investigation unit. Each new case lands on your desk: the case file, the forensic report, the evidence bag. A thousand cases, each with its own date, place and suspect, every one solved from the documents alone. Turn the office over by hand, look up at the board above your desk, pull evidence from the drawer, pin it up and run red thread between it, and call the suspects from your phone. At the end, a court hears you out.",
-   "whatsNewEn": "This build is a performance pass."
+   "whatsNewEn": "Since v13: the empty tab bar is gone from the main menu; the layout uses the phone's real screen height and width, so the gesture bar no longer covers the desk and there are no black side columns; the room strip and the desk tabs share one row; a tile at the top of the play menu takes you back to the main menu and clears the open case; and a performance pass stops the board repainting itself while you play.",
+   "whatsNewFr": "Depuis la v13 : la barre d'onglets vide a disparu du menu principal ; la mise en page utilise la vraie hauteur et largeur de l'écran, donc la barre de gestes ne couvre plus le bureau et il n'y a plus de colonnes noires sur les côtés ; la bande des pièces et les onglets du bureau partagent une seule rangée ; une tuile en haut du menu de jeu ramène au menu principal et efface l'affaire en cours ; et une passe de performance empêche le tableau de se redessiner pendant la partie.",
+   "whatsNewEs": "Desde la v13: la barra de pestañas vacía ya no está en el menú principal; el diseño usa el alto y ancho reales de la pantalla, así que la barra de gestos ya no tapa el escritorio y no hay columnas negras a los lados; la tira de habitaciones y las pestañas del escritorio comparten una fila; una tarjeta arriba del menú de juego vuelve al menú principal y borra el caso abierto; y un repaso de rendimiento evita que el tablero se redibuje mientras juegas."
   },
   {
    "id": "outpost-zero",
@@ -103,9 +107,12 @@
    },
    "changelog": [
     {
-     "version": "v12.15",
+     "version": "12.15",
      "date": "2026-12-10",
-     "noteAr": "في النسخة دي: سكواد ضد سكواد بمرحلة شراء في المنطقة الحمرا (٥٠٠٠ كوين، والفريندلي فاير مقفول)، وباتل رويال، والتدريب بـ١٣ سلاح وأربع صعوبات وسبع خرائط، وكو-أوب أونلاين بهوست أو كود. ومعاهم المتجر والإيموتات."
+     "noteAr": "في النسخة دي: سكواد ضد سكواد بمرحلة شراء في المنطقة الحمرا (٥٠٠٠ كوين، والفريندلي فاير مقفول)، وباتل رويال، والتدريب بـ١٣ سلاح وأربع صعوبات وسبع خرائط، وكو-أوب أونلاين بهوست أو كود. ومعاهم المتجر والإيموتات.",
+     "noteEn": "In this version: Squad vs Squad with a red-zone buy phase (5000 coins, friendly fire off), Battle Royale, the Training Ground with 13 weapons, four difficulties and seven maps, and online Co-op with a host or a code, plus the shop and the emotes.",
+     "noteFr": "Dans cette version : Escouade contre escouade avec une phase d'achat en zone rouge (5000 pièces, tir allié désactivé), Battle Royale, le Terrain d'entraînement avec 13 armes, quatre difficultés et sept cartes, et le Coop en ligne avec hôte ou code, plus la boutique et les emotes.",
+     "noteEs": "En esta versión: Escuadrón contra escuadrón con fase de compra en zona roja (5000 monedas, fuego amigo desactivado), Battle Royale, el Campo de entrenamiento con 13 armas, cuatro dificultades y siete mapas, y el Coop en línea con anfitrión o código, además de la tienda y los gestos."
     },
     {
      "version": "v11.0",
@@ -118,11 +125,13 @@
      "noteAr": "تصليح الـHUD: كارت الذخيرة وشرايط الأسلحة مش بيركبوا على بعض على أي حجم شاشة."
     }
    ],
-   "whatsNewAr": "سكواد ضد سكواد بمرحلة شراء، وباتل رويال، وتدريب بـ١٣ سلاح وسبع خرائط، وكو-أوب أونلاين.",
+   "whatsNewAr": "في النسخة دي: سكواد ضد سكواد بمرحلة شراء في المنطقة الحمرا (٥٠٠٠ كوين، والفريندلي فاير مقفول)، وباتل رويال، والتدريب بـ١٣ سلاح وأربع صعوبات وسبع خرائط، وكو-أوب أونلاين بهوست أو كود. ومعاهم المتجر والإيموتات.",
    "tagEn": "3D shooter · Battle royale · Mobile",
    "taglineEn": "A full battle royale in one HTML file, on your phone or your computer.",
    "aboutEn": "Outpost Zero is a first-person shooter that runs from a single HTML file on a phone or a computer. Drop from the plane, collect weapons, fight bots in a shrinking storm, drive cars, and call in a supply drop. Everything, graphics and sound, is made in code. Nothing extra to download.",
-   "whatsNewEn": "Squad versus squad with a buy phase, battle royale, training with 13 weapons and seven maps, and online co-op."
+   "whatsNewEn": "In this version: Squad vs Squad with a red-zone buy phase (5000 coins, friendly fire off), Battle Royale, the Training Ground with 13 weapons, four difficulties and seven maps, and online Co-op with a host or a code, plus the shop and the emotes.",
+   "whatsNewFr": "Dans cette version : Escouade contre escouade avec une phase d'achat en zone rouge (5000 pièces, tir allié désactivé), Battle Royale, le Terrain d'entraînement avec 13 armes, quatre difficultés et sept cartes, et le Coop en ligne avec hôte ou code, plus la boutique et les emotes.",
+   "whatsNewEs": "En esta versión: Escuadrón contra escuadrón con fase de compra en zona roja (5000 monedas, fuego amigo desactivado), Battle Royale, el Campo de entrenamiento con 13 armas, cuatro dificultades y siete mapas, y el Coop en línea con anfitrión o código, además de la tienda y los gestos."
   },
   {
    "id": "hush",
@@ -157,9 +166,12 @@
    },
    "changelog": [
     {
-     "version": "v5.0",
+     "version": "5.0",
      "date": "2026-12-10",
-     "noteAr": "في النسخة دي: منيو فيه ابدأ اللعب والقصة والإعدادات، واختيار مكان (العنبر المهجور مفتوح، والمدرسة والمستشفى مقفولين لحد ما تخلص العنبر)، وأربع مستويات صعوبة، وشاشة إعدادات كاملة: اللغة وحساسية الكاميرا والجرافيك والصوت والاهتزاز."
+     "noteAr": "في النسخة دي: منيو فيه ابدأ اللعب والقصة والإعدادات، واختيار مكان (العنبر المهجور مفتوح، والمدرسة والمستشفى مقفولين لحد ما تخلص العنبر)، وأربع مستويات صعوبة، وشاشة إعدادات كاملة: اللغة وحساسية الكاميرا والجرافيك والصوت والاهتزاز.",
+     "noteEn": "In this version: the menu with Play, Story and Settings; a place select where the abandoned ward is open and the school and the hospital are locked until you finish the ward; four difficulty levels; and a full settings screen (language, camera sensitivity, graphics, sound, vibration).",
+     "noteFr": "Dans cette version : le menu avec Jouer, Histoire et Réglages ; un choix de lieu où le pavillon abandonné est ouvert et l'école et l'hôpital verrouillés jusqu'à la fin du pavillon ; quatre niveaux de difficulté ; et un écran de réglages complet (langue, sensibilité de la caméra, graphismes, son, vibration).",
+     "noteEs": "En esta versión: el menú con Jugar, Historia y Ajustes; una selección de lugar donde el pabellón abandonado está abierto y la escuela y el hospital cerrados hasta terminar el pabellón; cuatro niveles de dificultad; y una pantalla de ajustes completa (idioma, sensibilidad de la cámara, gráficos, sonido, vibración)."
     },
     {
      "version": "v4.0",
@@ -172,12 +184,14 @@
      "noteAr": "تحديث كبير. مقياس رندر بيتكيّف مع حاكم فريمات، ومحرر لترتيب أزرار التحكم، وزرار شاشة كاملة، ومرور كامل على التكسچرز، ومابات أكبر: المستشفى بقى 30 أوضة، والمدرسة 28، والمصنع 62 في 46 وفيه 14 أوضة جانبية. خمس فزعات هلوسة جديدة. الوحش اتبنى من جديد: بيسمعك، وبيستقصى، وبيطوف، وشايف أبعد، وبيعمل هجمة قريبة، وشكله جديد. إيدين من منظور الشخص الأول ماسكة الكشاف والمفتاح، ورجلين باينين. أنيميشن إيد للأبواب والمفاتيح، وباب على كل أوضة. ستامينا ومؤشر صوت، وقائمة رئيسية جديدة."
     }
    ],
-   "whatsNewAr": "منيو جديد، والعنبر المهجور مفتوح، وأربع مستويات صعوبة، وإعدادات كاملة للصوت والجرافيك.",
+   "whatsNewAr": "في النسخة دي: منيو فيه ابدأ اللعب والقصة والإعدادات، واختيار مكان (العنبر المهجور مفتوح، والمدرسة والمستشفى مقفولين لحد ما تخلص العنبر)، وأربع مستويات صعوبة، وشاشة إعدادات كاملة: اللغة وحساسية الكاميرا والجرافيك والصوت والاهتزاز.",
    "tagEn": "Horror · Survival · Stealth",
    "taglineEn": "The name is not a coincidence. You have to listen before you move.",
    "aboutEn": "Project HUSH started as a research programme at Blackwood Memorial Hospital. On paper it was a study of sleep. In fact it was studying something else: how long you can stay awake, and the other thing in the room with you.",
-   "whatsNewEn": "New menu, the abandoned ward is open, four difficulty levels, and full settings for sound and graphics."
+   "whatsNewEn": "In this version: the menu with Play, Story and Settings; a place select where the abandoned ward is open and the school and the hospital are locked until you finish the ward; four difficulty levels; and a full settings screen (language, camera sensitivity, graphics, sound, vibration).",
+   "whatsNewFr": "Dans cette version : le menu avec Jouer, Histoire et Réglages ; un choix de lieu où le pavillon abandonné est ouvert et l'école et l'hôpital verrouillés jusqu'à la fin du pavillon ; quatre niveaux de difficulté ; et un écran de réglages complet (langue, sensibilité de la caméra, graphismes, son, vibration).",
+   "whatsNewEs": "En esta versión: el menú con Jugar, Historia y Ajustes; una selección de lugar donde el pabellón abandonado está abierto y la escuela y el hospital cerrados hasta terminar el pabellón; cuatro niveles de dificultad; y una pantalla de ajustes completa (idioma, sensibilidad de la cámara, gráficos, sonido, vibración)."
   }
  ],
- "note": "Prose fields come in pairs: <field>Ar and <field>En. The app shows Ar when the UI language is Arabic and En for every other language; it never falls back to Arabic in a non-Arabic UI."
+ "note": "Prose fields come in four languages: <field>Ar, <field>En, <field>Fr, <field>Es. The app shows the field for the chosen UI language; Russian and any language without its own field fall back to English, never to Arabic. Changelog wording mirrors the site exactly."
 }

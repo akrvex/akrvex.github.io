@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="akrvex-build" content="2026-12-10.37">
+<meta name="akrvex-build" content="2026-12-10.38">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Akrvex Games Studio — independent browser games</title>
 <meta name="description" content="Akrvex Games Studio: browser games from a solo developer in Egypt. Play Outpost Zero, HUSH and The Final Trace in your browser, or download the single file.">
@@ -583,6 +583,18 @@ html.tft-pre #v-tft{display:none!important}
 .f2 a:focus-visible,.back:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:8px}
 main:focus{outline:none}
 
+/* store app band */
+.store-sec{padding-top:clamp(30px,4.5vw,54px);padding-bottom:clamp(30px,4.5vw,54px)}
+.store-band{position:relative;border:1px solid var(--hair);border-radius:var(--r);overflow:hidden;
+  background:linear-gradient(150deg,rgba(255,255,255,.065),rgba(255,255,255,.015) 55%,rgba(255,255,255,.035));
+  padding:clamp(22px,3.6vw,38px);display:grid;grid-template-columns:1fr auto;gap:clamp(18px,3vw,34px);align-items:center}
+.store-band::after{content:"";position:absolute;top:-45%;inset-inline-end:-8%;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.15),transparent 70%);filter:blur(18px);pointer-events:none}
+.store-band h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,4.2vw,44px);margin:8px 0 10px;letter-spacing:-.03em}
+.store-band .lead{max-width:56ch}
+.store-meta{margin-top:14px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.store-band .btn.pri{padding:15px 26px;font-size:15px;white-space:nowrap}
+@media(max-width:760px){.store-band{grid-template-columns:1fr}.store-band .btn.pri{width:100%}}
 /* featured game */
 .feat-sec{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);background:rgba(255,255,255,.012)}
 .feat-g{display:grid;grid-template-columns:.72fr 1fr;gap:clamp(22px,4vw,52px);align-items:center;margin-top:26px}
@@ -731,6 +743,22 @@ html[lang="ar"] .f2-col h2{letter-spacing:.02em;font-size:12.5px}
             <img src="assets/outpost-sm-v1215b.webp" srcset="assets/outpost-sm-v1215b.webp 520w, assets/outpost-v1215b.webp 720w"
                  sizes="(max-width:860px) 46vw, 290px" width="720" height="1080" alt="Outpost Zero poster" loading="lazy">
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec store-sec" id="store" aria-labelledby="store-h">
+      <div class="wrap">
+        <div class="store-band rv">
+          <div>
+            <div class="eyebrow" data-i18n="store.eyebrow">تطبيق المتجر</div>
+            <h2 id="store-h">Akrvex Store</h2>
+            <p class="lead" data-i18n="store.lead">كل الألعاب في مكان واحد: نزّل التطبيق، وبعدها ثبّت الألعاب أو العبها جوه التطبيق نفسه.</p>
+            <div class="store-meta"><span dir="ltr">Android · v1.0 · <span data-size="store">181 KB</span></span></div>
+          </div>
+          <div>
+            <a class="btn pri" href="https://github.com/akrvex/akrvex.github.io/releases/download/store-v1/AkrvexStore-1.0.apk" rel="noopener"><span data-i18n="store.cta">نزّل التطبيق (APK)</span><span class="ar">↓</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -1404,7 +1432,7 @@ I18N.ar={
 "hero.lead":"Akrvex استوديو ألعاب صغير من مصر. تلات ألعاب في المتصفح على الموبايل والكمبيوتر: Outpost Zero وHUSH وThe Final Trace. من غير تحميل ولا تسجيل، وكل لعبة ملف HTML واحد: تلعبها في المتصفح على طول، أو تنزّلها وتلعبها من غير نت.",
 "hero.cta1":"العب الآن","hero.cta2":"إزاي بصنع الألعاب",
 "hero.s1":"ألعاب منشورة","hero.s2":"نسخة اتنزلت","hero.s3":"تنزيل مطلوب",
-"games.eyebrow":"الألعاب","games.title":"ألعابي",
+"store.eyebrow":"تطبيق المتجر","store.lead":"كل الألعاب في مكان واحد: نزّل التطبيق، وبعدها ثبّت الألعاب أو العبها جوه التطبيق نفسه.","store.cta":"نزّل التطبيق (APK)","games.eyebrow":"الألعاب","games.title":"ألعابي",
 "games.lead":"تلات ألعاب لحد دلوقتي، وغيرهم في الطريق. اضغط على البوستر تفتح صفحة اللعبة: القصة، المميزات، وكل نسخة اتنزلت.",
 "card.open":"افتح الصفحة",
 "card.hush.tag":"رعب · بقاء · تخفي",
@@ -1538,7 +1566,7 @@ I18N.en={
 "hero.lead":"Akrvex is a small games studio in Egypt. Three games in the browser on a phone or a computer: Outpost Zero, HUSH and The Final Trace. No install and no sign-up, and each game is one HTML file: play it in the browser right away, or download it and play offline.",
 "hero.cta1":"Play now","hero.cta2":"How I make them",
 "hero.s1":"games released","hero.s2":"versions shipped","hero.s3":"installs needed",
-"games.eyebrow":"Games","games.title":"My games",
+"store.eyebrow":"The app","store.lead":"Every game in one place: install the app, then install the games or play them right inside it.","store.cta":"Download the app (APK)","games.eyebrow":"Games","games.title":"My games",
 "games.lead":"Three games so far, and more on the way. Tap a poster to open its page: the story, the features and every version that shipped.",
 "card.open":"Open page",
 "card.hush.tag":"Horror · Survival · Stealth",
@@ -1672,7 +1700,7 @@ I18N.fr={
 "hero.lead":"Akrvex est un petit studio de jeux en Égypte. Trois jeux dans le navigateur, sur téléphone ou ordinateur : Outpost Zero, HUSH et The Final Trace. Sans installation ni inscription, et chaque jeu tient dans un seul fichier HTML : jouez-le directement dans le navigateur, ou téléchargez-le pour jouer hors ligne.",
 "hero.cta1":"Jouer","hero.cta2":"Ma méthode",
 "hero.s1":"jeux sortis","hero.s2":"versions publiées","hero.s3":"installation requise",
-"games.eyebrow":"Jeux","games.title":"Mes jeux",
+"store.eyebrow":"L’application","store.lead":"Tous les jeux au même endroit : installez l’app, puis installez les jeux ou jouez-y directement dedans.","store.cta":"Télécharger l’app (APK)","games.eyebrow":"Jeux","games.title":"Mes jeux",
 "games.lead":"Trois jeux pour l'instant, d'autres en route. Touchez une affiche pour ouvrir sa page : l'histoire, les fonctions et toutes les versions sorties.",
 "card.open":"Voir la page",
 "card.hush.tag":"Horreur · Survie · Infiltration",
@@ -1806,7 +1834,7 @@ I18N.es={
 "hero.lead":"Akrvex es un pequeño estudio de juegos en Egipto. Tres juegos en el navegador, en móvil u ordenador: Outpost Zero, HUSH y The Final Trace. Sin instalar y sin registro, y cada juego es un solo archivo HTML: juégalo en el navegador ahora mismo o descárgalo y juega sin conexión.",
 "hero.cta1":"Jugar ahora","hero.cta2":"Cómo los hago",
 "hero.s1":"juegos publicados","hero.s2":"versiones lanzadas","hero.s3":"instalaciones necesarias",
-"games.eyebrow":"Juegos","games.title":"Mis juegos",
+"store.eyebrow":"La app","store.lead":"Todos los juegos en un solo lugar: instala la app y luego instala los juegos o juégalos dentro de ella.","store.cta":"Descargar la app (APK)","games.eyebrow":"Juegos","games.title":"Mis juegos",
 "games.lead":"Tres juegos por ahora, y más en camino. Toca un póster para abrir su página: la historia, las funciones y todas las versiones publicadas.",
 "card.open":"Abrir página",
 "card.hush.tag":"Terror · Supervivencia · Sigilo",
@@ -2797,7 +2825,7 @@ for(var l2 in Y){if(!I18N[l2])I18N[l2]={};for(var k2 in Y[l2])I18N[l2][k2]=Y[l2]
   renderLog();
 
   /* --- 4. file sizes: baked value first, live Content-Length when it answers --- */
-  var SIZES={outpost:1204674,hush:359470,tft:32865943};
+  var SIZES={outpost:1204674,hush:359470,tft:32865943,store:185175};
   var APKSIZES={outpost:485289,hush:264105,tft:19867561};
   function fmtSize(b){
     if(!b)return "";
