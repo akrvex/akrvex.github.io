@@ -8134,7 +8134,8 @@ const NAMES = [
   "Echo",
 ];
 const ENEMY_GUNS = ["m4", "ak", "smg", "shotgun", "m4", "ak", "dmr", "lmg", "pistol", "sniper", "scar", "vec", "deagle"];
-let stormMesh = null;
+let stormMesh = null,
+  STORM_ALPHA = null;
 function showBanner(t, sub, ms = 1600) {
   const b = $("banner");
   b.innerHTML = t + (sub ? "<small>" + sub + "</small>" : "");
@@ -8429,6 +8430,26 @@ function startBR() {
   G.stormT = 0;
   G.fightT = 2.5;
   G.actT = 0;
+  // v12.16 sky fix: the storm wall is a 400 m open-ended cylinder seen from the
+  // inside. Its top rim cut a hard straight edge across the sky, which read as two
+  // panels butted together. A vertical alpha ramp fades the wall out as it climbs,
+  // so there is no rim to see. Additive blending means fading to black is fading to
+  // nothing, so the wall simply thins out with height.
+  if (!STORM_ALPHA) {
+    const sc = document.createElement("canvas");
+    sc.width = 4;
+    sc.height = 64;
+    const sg = sc.getContext("2d");
+    const grd = sg.createLinearGradient(0, 0, 0, 64);
+    grd.addColorStop(0, "#000000");
+    grd.addColorStop(0.45, "#3a3a3a");
+    grd.addColorStop(0.78, "#c8c8c8");
+    grd.addColorStop(1, "#ffffff");
+    sg.fillStyle = grd;
+    sg.fillRect(0, 0, 4, 64);
+    STORM_ALPHA = new T.CanvasTexture(sc);
+    STORM_ALPHA.wrapS = STORM_ALPHA.wrapT = T.ClampToEdgeWrapping;
+  }
   stormMesh = new T.Mesh(
     new T.CylinderGeometry(1, 1, 160, 48, 1, true),
     new T.MeshBasicMaterial({
@@ -8438,6 +8459,7 @@ function startBR() {
       side: T.DoubleSide,
       depthWrite: false,
       blending: T.AdditiveBlending,
+      alphaMap: STORM_ALPHA,
     }),
   );
   stormMesh.scale.set(400, 1, 400);
@@ -10250,9 +10272,13 @@ function makeSky(topHex, botHex) {
     col.push(lerp(cb[0], ct[0], t), lerp(cb[1], ct[1], t), lerp(cb[2], ct[2], t));
   }
   g.setAttribute("color", new T.Float32BufferAttribute(col, 3));
+  // v12.16 sky fix: the renderer tone maps with ACES, and the dome was being tone
+  // mapped along with the world. ACES crushes a bright blue sky to a flat grey
+  // (authored 0.73/1.00/1.00 came out as 186,200,202), so the dome read as a grey
+  // panel instead of sky. The dome is a backdrop, not lit geometry, so it opts out.
   const m = new T.Mesh(
     g,
-    new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide, fog: false, depthWrite: false }),
+    new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide, fog: false, depthWrite: false, toneMapped: false }),
   );
   m.frustumCulled = false;
   m.renderOrder = -1;
@@ -12342,6 +12368,12 @@ $("dbtn").onclick = () => {
       d.copy(sun.position).normalize().multiplyScalar(255);
       V.sunS.position.copy(camera.position).add(d);
     }
+    // v12.16 sky fix: the sky dome is a 320 m sphere pinned to the world origin while
+    // the camera far plane is 430 m, so past about 110 m from the origin the far side
+    // of the dome fell outside the frustum and the raw clear colour showed through in
+    // hard-edged wedges. Keep the dome centred on the camera instead: same gradient,
+    // same 50 m drop of the equator, but never clipped.
+    if (wSky) wSky.position.set(camera.position.x, camera.position.y - 50, camera.position.z);
     if (G.state === "play") markers();
     if (V.dust) {
       V.dust.position.set(camera.position.x, 0, camera.position.z);
