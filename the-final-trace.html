@@ -8478,38 +8478,73 @@ CSS += `
   function plane() { return $('#d3plane'); }
 
   /* ---- خبز الأوضة في صورة واحدة: الرسمة تتعمل مرة، وبعد كده تتحرك بالترانسفورم ---- */
-  let ROOMIMG = null, ROOMIMG_W = FW, ROOMIMG_M = 0;
+  /* v23 · 2.5D: نفس الخبزة بس على طبقتين عمق + الأغراض القريبة حيّة */
+  const D25_BACK = ['rm-wall', 'rm-cb', 'rm-chalk', 'rm-cork', 'rm-map'];
+  const D25_NEAR = ['rm-kb', 'rm-phone', 'rm-pen', 'rm-mug', 'rm-mon'];
+  const D25 = { back: null, mid: null, near: [], built: false };
+  const IMGCACHE = {};
+  function bakeSet(elems, M) {
+    const RW = FW + M * 2;
+    const html = elems.map(e => e.outerHTML).join('');
+    const css = (window.DESKROOM.css || '') + '\n.rki>*{position:absolute;pointer-events:none}';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + (RW * 2) + '" height="780" viewBox="0 0 ' + RW + ' 390">' +
+      '<foreignObject x="0" y="0" width="' + RW + '" height="390">' +
+      '<div xmlns="http://www.w3.org/1999/xhtml" class="rk" style="width:' + RW + 'px;height:390px;position:relative;overflow:hidden">' +
+      '<style>' + css + '</style>' +
+      '<div class="rki" style="position:absolute;left:' + M + 'px;top:0;width:' + FW + 'px;height:390px">' + html + '</div>' +
+      '</div></foreignObject></svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  function layerImg(src, M, cls) {
+    const img = new Image();
+    img.decoding = 'async';
+    img.className = 'd25 ' + cls;
+    img.style.cssText = 'position:absolute;left:' + (-M) + 'px;top:0;width:' + (FW + M * 2) +
+      'px;height:' + FH + 'px;display:block;pointer-events:none;will-change:transform';
+    img.src = src;
+    return img;
+  }
+
+  /* v23 · 2.5D: كل ورقة على المكتب بتاخد عمق حسب بعدها عن حرف المكتب */
+  function markDeskDepth() {
+    try {
+      const pl = plane(); if (!pl) return;
+      document.body.classList.add('d25');
+      const objs = Array.from(pl.querySelectorAll('.d3-obj'));
+      for (let i = 0; i < objs.length; i++) {
+        const o = objs[i];
+        const t = parseFloat(o.style.top) || 0;
+        const h = o.offsetHeight || 90;
+        const z = Math.max(0, Math.min(40, Math.round(((t + h - 96) / 300) * 34)));
+        o.style.setProperty('--d25z', z + 'px');
+      }
+    } catch (e) {}
+  }
   function bakeRoom() {
     const room = $('#d3room');
     if (!room || !window.DESKROOM) return;
-    const mug = room.querySelector('.rm-mug'), mon = room.querySelector('.rm-mon');
-    const kids = Array.from(room.children);
-    const rest = kids.filter(e => e !== mug && e !== mon);
-    if (!rest.length) return;
-    if (!ROOMIMG) {
-      const html = rest.map(e => e.outerHTML).join('');
-      const M = 260, RW = FW + M * 2;          /* هامش جنبين عشان البان ما يكشفش فراغ */
-      const css = (window.DESKROOM.css || '') + '\n.rki>*{position:absolute;pointer-events:none}';
-      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + (RW * 2) + '" height="780" viewBox="0 0 ' + RW + ' 390">' +
-        '<foreignObject x="0" y="0" width="' + RW + '" height="390">' +
-        '<div xmlns="http://www.w3.org/1999/xhtml" class="rk" style="width:' + RW + 'px;height:390px;position:relative;overflow:hidden">' +
-        '<style>' + css + '</style>' +
-        '<div class="rki" style="position:absolute;left:' + M + 'px;top:0;width:' + FW + 'px;height:390px">' + html + '</div>' +
-        '</div></foreignObject></svg>';
-      ROOMIMG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-      ROOMIMG_W = RW; ROOMIMG_M = M;
+    const kids = Array.from(room.children).filter(e => !e.classList.contains('d25'));
+    if (!kids.length) return;
+    const isNear = e => D25_NEAR.some(k => e.classList.contains(k));
+    const isBack = e => D25_BACK.some(k => e.classList.contains(k));
+    const backSet = kids.filter(isBack);
+    const midSet = kids.filter(e => !isBack(e) && !isNear(e));
+    const nearSet = kids.filter(isNear);
+    if (!backSet.length || !midSet.length) return;
+    if (D25.built && (!D25.back || D25.back.parentNode !== room)) { D25.built = false; D25.back = null; D25.mid = null; }
+    const mB = Math.round(S.maxYaw * 0.10) + 48, mM = Math.round(S.maxYaw * 0.34) + 48;
+    if (!D25.built) {
+      const b = layerImg(bakeSet(backSet, mB), mB, 'd25-back');
+      const m = layerImg(bakeSet(midSet, mM), mM, 'd25-mid');
+      b.onload = () => { backSet.forEach(e => { e.style.display = 'none'; }); };
+      m.onload = () => { midSet.forEach(e => { e.style.display = 'none'; }); };
+      room.insertBefore(m, room.firstChild);
+      room.insertBefore(b, room.firstChild);
+      D25.back = b; D25.mid = m; D25.built = true;
     }
-    const img = new Image();
-    img.decoding = 'async';
-    img.style.cssText = 'position:absolute;left:' + (-ROOMIMG_M) + 'px;top:0;width:' + ROOMIMG_W +
-      'px;height:' + FH + 'px;display:block;pointer-events:none';
-    img.onload = () => {
-      rest.forEach(e => { e.style.display = 'none'; });
-      if (img.parentNode === room) return;
-      room.insertBefore(img, room.firstChild);
-    };
-    img.onerror = () => { rest.forEach(e => { e.style.display = ''; }); };
-    img.src = ROOMIMG;
+    nearSet.forEach(e => { e.style.willChange = 'transform'; });
+    D25.near = nearSet;
+    try { applyPlane(); } catch (e) {}
   }
 
   function render() {
@@ -8604,6 +8639,7 @@ CSS += `
     applyPlane();
     const appEl = $('#app'); if (appEl) appEl.style.setProperty('--panx', '0');
     bakeRoom();
+    markDeskDepth();
     if (window.__TFT_PLACE_FURNITURE) window.__TFT_PLACE_FURNITURE();
     bind();
     const killPC = () => { const pc = $('#pcCard'); if (pc) pc.onclick = null; };
@@ -8653,7 +8689,13 @@ CSS += `
     p.style.transformOrigin = `${RX}px ${RY}px`;
     p.style.transform = `translate3d(${(-S.yaw).toFixed(1)}px,0,0) perspective(1100px) rotateX(6deg)`;
     const rm = $('#d3room');
-    if (rm) rm.style.transform = `translate3d(${(-S.yaw * 0.34).toFixed(1)}px,0,0)`;
+    if (rm) rm.style.transform = '';
+    /* v23 · 2.5D: الحيط أبطأ من الأوضة، والأغراض القريبة أسرع، والورق على المكتب أسرعهم */
+    try {
+      if (D25.back) D25.back.style.transform = `translate3d(${(-S.yaw * 0.10).toFixed(2)}px,${(S.yaw * 0.020).toFixed(2)}px,0)`;
+      if (D25.mid) D25.mid.style.transform = `translate3d(${(-S.yaw * 0.34).toFixed(2)}px,0,0)`;
+      for (let i = 0; i < D25.near.length; i++) D25.near[i].style.transform = `translate3d(${(-Math.min(S.yaw * 0.58, 140)).toFixed(2)}px,${(S.yaw * 0.055).toFixed(2)}px,0)`;
+    } catch (e) {}
     const lg = $('#d3light');
     if (lg) lg.style.transform = `translate3d(${(-S.yaw * 0.34).toFixed(1)}px,0,0)`;
     const props = $('.scene-tools'); if (props && rm) props.style.transform = rm.style.transform;
@@ -24620,4 +24662,12 @@ body.tft-lite #stage{transition:none!important}
   try { requestAnimationFrame(loop); } catch (e) {}
 })();
 </script>
+
+<style id="v23-d25">
+/* v23 · 2.5D — طبقات عمق للمكتب */
+#d3room>.d25{position:absolute;left:0;top:0;pointer-events:none}
+.d25 #d3wrap .d3-obj{transform:translate3d(0,0,var(--d25z,0px))}
+.d25 #d3wrap .d3-obj.gaze{transform:translate3d(0,-7px,var(--d25z,0px)) scale(1.035) rotate(var(--r,0deg))}
+.d25 #d3wrap .d3-obj:active{transform:translate3d(0,-2px,var(--d25z,0px)) scale(.995)}
+</style>
 
