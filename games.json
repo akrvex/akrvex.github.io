@@ -9,13 +9,13 @@
     "minStoreVersion": 1,
     "notice": null,
     "latest": {
-      "versionCode": 8,
+      "versionCode": 9,
       "versionName": "2.0",
-      "url": "https://github.com/akrvex/akrvex.github.io/releases/download/store-v2.0.1/AkrvexStore-2.0.apk",
-      "sizeBytes": 267161,
-      "sha256": "4d61a8bde7840eeaeeec17616214be8c5ff230ed73fda7227e2ef9672c077430",
-      "md5": "2f2127be76f29b970d2f05b30dba2ac8",
-      "releasedAt": "2026-12-13"
+      "url": "https://github.com/akrvex/akrvex.github.io/releases/download/store-v2.0.2/AkrvexStore-2.0.apk",
+      "sizeBytes": 267204,
+      "sha256": "30d69342429966f383c464387155287fe8cb6f6f5e52be3968ae1629de26fdba",
+      "md5": "0a343360c4f8563df8ed480d7fd7581a",
+      "releasedAt": "2026-12-22"
     }
   },
   "games": [
