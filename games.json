@@ -30,33 +30,41 @@
       "aboutAr": "AKRVEX RACING لعبة سباق 3D في ملف واحد: بتشتغل في المتصفح على موبايلك أو كمبيوترك، أو من الـAPK، ومن غير نت. عربيات ثلاثية الأبعاد، كاميرا من ورا العربية أو من جواها، وست عوالم: حلبة Akrvex، وطريق الصحرا، ومدينة الليل، والمدينة الحديثة، والطريق الساحلي، وطرق الجبل. فيه كارير من خمس بطولات من Rookie Championship لحد AKRVEX Masters، وسباق حر تختار فيه العالم ونوع السباق وعدد اللفات والصعوبة. خمس أنواع سباق: Circuit وSprint وTime Trial وElimination وDrift. والجراج والمتجر: تشتري عربية، تطور الموتور والإطارات والنترو، وتغيّر اللون واللمعة والزجاج والأنوار والاستيكر والجنوط والإسبويلر والبادي كيت.",
       "aboutEn": "AKRVEX RACING is a 3D racing game in one file: it runs in the browser on your phone or computer, or from the APK, offline. Real 3D cars, a chase camera or a camera inside the car, and six worlds: the Akrvex circuit, the desert highway, night city, the modern city, the coastal road and the mountain roads. There is a career of five championships, from the Rookie Championship to the AKRVEX Masters, and a free race where you pick the world, the race type and the laps. Five race types: Circuit, Sprint, Time Trial, Elimination and Drift. And the garage: buy a car, upgrade the engine, the tyres and the nitro, and change the paint, the finish, the windows, the lights, the decals, the wheels, the spoiler and the body kit.",
       "package": "com.akrvex.racing",
-      "versionName": "1.8",
-      "versionCode": 10,
-      "releasedAt": "2026-12-21",
+      "versionName": "1.9",
+      "versionCode": 11,
+      "releasedAt": "2026-12-22",
       "icon": "https://akrvex.github.io/assets/store/icons/racing.png",
-      "cover": "https://akrvex.github.io/assets/r18-s1-circuit.webp",
+      "cover": "https://akrvex.github.io/assets/r19-s1-snow.webp",
       "hero": "https://akrvex.github.io/assets/racing.webp",
       "screenshots": [
-        "https://akrvex.github.io/assets/r18-s1-circuit.webp",
-        "https://akrvex.github.io/assets/r18-s2-desert.webp",
-        "https://akrvex.github.io/assets/r18-s3-night.webp",
-        "https://akrvex.github.io/assets/r18-s4-city.webp",
-        "https://akrvex.github.io/assets/r18-s5-coast.webp",
-        "https://akrvex.github.io/assets/r18-s6-mountain.webp"
+        "https://akrvex.github.io/assets/r19-s1-snow.webp",
+        "https://akrvex.github.io/assets/r19-s2-storm.webp",
+        "https://akrvex.github.io/assets/r19-s3-night.webp",
+        "https://akrvex.github.io/assets/r19-s4-hot.webp",
+        "https://akrvex.github.io/assets/r19-s5-sunny.webp",
+        "https://akrvex.github.io/assets/r19-s6-podium.webp"
       ],
       "play": {
         "url": "https://akrvex.github.io/akrvex-racing.html",
-        "sizeBytes": 3625117,
-        "sha256": "54abdfdb09c68ec858dc2bb07c2b551fc2e095f5cc07f9094e1bf6cfc68d03b8",
+        "sizeBytes": 3641867,
+        "sha256": "4bf21f9e1bdfe3ab2d4a396a29c3e4071d4578f90a612cca3aeeb59b905f9c7b",
         "format": "html"
       },
       "apk": {
-        "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v32/AKRVEXRacing-1.8.apk",
-        "sizeBytes": 1544828,
-        "sha256": "e61a54e0a198f1f09f739fe33121007ccb9293ba38a737c25b49b997b344b5b4",
-        "md5": "e01a2e0b3f5ac4242ae39d090e945c0d"
+        "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v33/AKRVEXRacing-1.9.apk",
+        "sizeBytes": 1553020,
+        "sha256": "23bddfc45b8a80284d9e56407fa31cec912bef1be8178ced4c7ec7d0acb4dade",
+        "md5": "7e88a4c193594a5c0020f60743c23d5e"
       },
       "changelog": [
+        {
+          "version": "1.9",
+          "date": "2026-12-22",
+          "noteAr": "النسخة ١.٩ بقت بتخليك تختار الجو: شمس، وغيوم، ومطر، وعاصفة رعدية، وتلج، وجو حر، وضباب — والوقت برضه: شروق، وصباح، ونهار، وغروب، وليل. المطر والتلج بينزلوا ويتجمعوا على الأرض، والأرض المبلولة بتعكس. والبرق بييجي معاه رعد ليه صوت حقيقي. وفي موسيقى في اللعبة ومعاها إعداد للصوت، وصوت السباق بيقف لما تخرج من نص السباق. والعربية بتثبت في الجو الجاف وبتزحلق في المطر وشوية في التلج. وبعد النهاية فيه احتفال على المنصة: تلات لوحات، والعربيات التلاتة واقفة عليها، والكأس والقصاصات والموسيقى.",
+          "noteEn": "1.9 adds weather you pick — sunny, cloudy, rain, thunderstorm, snow, hot and fog — and the time of day: sunrise, morning, day, sunset, night. Rain and snow fall and settle on the ground, and wet ground reflects. Lightning comes with thunder that has real sound. There is music in the game with its own volume setting, and race sounds now stop when you quit in the middle of a race. The car grips in the dry and slides in the rain, a little in the snow. After the finish there is a podium ceremony: three boards, the three cars on them, the cup, confetti and music.",
+          "noteFr": "La 1.9 ajoute le temps que vous choisissez — ensoleillé, nuageux, pluie, orage, neige, chaleur et brouillard — et le moment de la journée : lever du soleil, matin, jour, coucher, nuit. La pluie et la neige tombent et s'accumulent au sol, et le sol mouillé reflète. L'éclair arrive avec un tonnerre au vrai son. Il y a de la musique dans le jeu avec son propre réglage de volume, et les sons de course s'arrêtent quand vous quittez en pleine course. La voiture accroche sur le sec et glisse sous la pluie, un peu sur la neige. Après l'arrivée, une cérémonie sur le podium : trois panneaux, les trois voitures dessus, la coupe, les confettis et la musique.",
+          "noteEs": "La 1.9 añade el tiempo que tú eliges — soleado, nublado, lluvia, tormenta, nieve, calor y niebla — y el momento del día: amanecer, mañana, día, atardecer, noche. La lluvia y la nieve caen y se acumulan en el suelo, y el suelo mojado refleja. El rayo llega con un trueno de sonido real. Hay música en el juego con su propio ajuste de volumen, y los sonidos de carrera se paran cuando sales a mitad de carrera. El coche agarra en seco y desliza con lluvia, un poco con nieve. Después de la meta hay una ceremonia en el podio: tres paneles, los tres coches encima, la copa, el confeti y la música."
+        },
         {
           "version": "1.8",
           "date": "2026-12-21",
@@ -66,11 +74,26 @@
           "noteEs": "El muro de boxes que estaba oculto en el circuito vuelve a verse, los paneles de frenada y sus pórticos están otra vez en la línea de la barrera, los edificios se colocan respecto a la barrera y no al borde de la carretera, y la bandera que estaba en medio de cada mapa ya no está. El número de versión en la información de la app ahora es 1.8, no 1.6."
         }
       ],
-      "whatsNewAr": "الحيطة اللي كانت مخفية على الحلبة رجعت تبان، ولوحات الفرامل والأعمدة بتاعتها رجعت على خط الحاجز، والمباني بقت بتتحط بالنسبة للحاجز مش بالنسبة لحرف الطريق، والعلم اللي كان واقف في نص الماب على كل ماب اتشال. وكمان رقم النسخة في معلومات التطبيق بقى ١.٨ بدل ١.٦.",
-      "whatsNewEn": "The pit wall that was hidden on the circuit is visible again, the brake boards and their gantry legs are back on the barrier line, buildings are placed against the barrier instead of the road edge, and the flag that stood at the middle of every map is gone. The version number in the app info now reads 1.8, not 1.6.",
-      "whatsNewFr": "Le mur des stands caché sur le circuit est de nouveau visible, les panneaux de freinage et leurs portiques sont revenus sur la ligne de barrière, les bâtiments se placent par rapport à la barrière et non au bord de la route, et le drapeau planté au milieu de chaque carte a disparu. Le numéro de version dans les infos de l'appli affiche 1.8 et non 1.6.",
-      "whatsNewEs": "El muro de boxes que estaba oculto en el circuito vuelve a verse, los paneles de frenada y sus pórticos están otra vez en la línea de la barrera, los edificios se colocan respecto a la barrera y no al borde de la carretera, y la bandera que estaba en medio de cada mapa ya no está. El número de versión en la información de la app ahora es 1.8, no 1.6.",
+      "whatsNewAr": "النسخة ١.٩ بقت بتخليك تختار الجو: شمس، وغيوم، ومطر، وعاصفة رعدية، وتلج، وجو حر، وضباب — والوقت برضه: شروق، وصباح، ونهار، وغروب، وليل. المطر والتلج بينزلوا ويتجمعوا على الأرض، والأرض المبلولة بتعكس. والبرق بييجي معاه رعد ليه صوت حقيقي. وفي موسيقى في اللعبة ومعاها إعداد للصوت، وصوت السباق بيقف لما تخرج من نص السباق. والعربية بتثبت في الجو الجاف وبتزحلق في المطر وشوية في التلج. وبعد النهاية فيه احتفال على المنصة: تلات لوحات، والعربيات التلاتة واقفة عليها، والكأس والقصاصات والموسيقى.",
+      "whatsNewEn": "1.9 adds weather you pick — sunny, cloudy, rain, thunderstorm, snow, hot and fog — and the time of day: sunrise, morning, day, sunset, night. Rain and snow fall and settle on the ground, and wet ground reflects. Lightning comes with thunder that has real sound. There is music in the game with its own volume setting, and race sounds now stop when you quit in the middle of a race. The car grips in the dry and slides in the rain, a little in the snow. After the finish there is a podium ceremony: three boards, the three cars on them, the cup, confetti and music.",
+      "whatsNewFr": "La 1.9 ajoute le temps que vous choisissez — ensoleillé, nuageux, pluie, orage, neige, chaleur et brouillard — et le moment de la journée : lever du soleil, matin, jour, coucher, nuit. La pluie et la neige tombent et s'accumulent au sol, et le sol mouillé reflète. L'éclair arrive avec un tonnerre au vrai son. Il y a de la musique dans le jeu avec son propre réglage de volume, et les sons de course s'arrêtent quand vous quittez en pleine course. La voiture accroche sur le sec et glisse sous la pluie, un peu sur la neige. Après l'arrivée, une cérémonie sur le podium : trois panneaux, les trois voitures dessus, la coupe, les confettis et la musique.",
+      "whatsNewEs": "La 1.9 añade el tiempo que tú eliges — soleado, nublado, lluvia, tormenta, nieve, calor y niebla — y el momento del día: amanecer, mañana, día, atardecer, noche. La lluvia y la nieve caen y se acumulan en el suelo, y el suelo mojado refleja. El rayo llega con un trueno de sonido real. Hay música en el juego con su propio ajuste de volumen, y los sonidos de carrera se paran cuando sales a mitad de carrera. El coche agarra en seco y desliza con lluvia, un poco con nieve. Después de la meta hay una ceremonia en el podio: tres paneles, los tres coches encima, la copa, el confeti y la música.",
       "versions": [
+        {
+          "versionName": "1.9",
+          "versionCode": 11,
+          "releasedAt": "2026-12-22",
+          "apk": {
+            "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v33/AKRVEXRacing-1.9.apk",
+            "sizeBytes": 1553020,
+            "sha256": "23bddfc45b8a80284d9e56407fa31cec912bef1be8178ced4c7ec7d0acb4dade",
+            "md5": "7e88a4c193594a5c0020f60743c23d5e"
+          },
+          "noteAr": "النسخة ١.٩ بقت بتخليك تختار الجو: شمس، وغيوم، ومطر، وعاصفة رعدية، وتلج، وجو حر، وضباب — والوقت برضه: شروق، وصباح، ونهار، وغروب، وليل. المطر والتلج بينزلوا ويتجمعوا على الأرض، والأرض المبلولة بتعكس. والبرق بييجي معاه رعد ليه صوت حقيقي. وفي موسيقى في اللعبة ومعاها إعداد للصوت، وصوت السباق بيقف لما تخرج من نص السباق. والعربية بتثبت في الجو الجاف وبتزحلق في المطر وشوية في التلج. وبعد النهاية فيه احتفال على المنصة: تلات لوحات، والعربيات التلاتة واقفة عليها، والكأس والقصاصات والموسيقى.",
+          "noteEn": "1.9 adds weather you pick — sunny, cloudy, rain, thunderstorm, snow, hot and fog — and the time of day: sunrise, morning, day, sunset, night. Rain and snow fall and settle on the ground, and wet ground reflects. Lightning comes with thunder that has real sound. There is music in the game with its own volume setting, and race sounds now stop when you quit in the middle of a race. The car grips in the dry and slides in the rain, a little in the snow. After the finish there is a podium ceremony: three boards, the three cars on them, the cup, confetti and music.",
+          "noteFr": "La 1.9 ajoute le temps que vous choisissez — ensoleillé, nuageux, pluie, orage, neige, chaleur et brouillard — et le moment de la journée : lever du soleil, matin, jour, coucher, nuit. La pluie et la neige tombent et s'accumulent au sol, et le sol mouillé reflète. L'éclair arrive avec un tonnerre au vrai son. Il y a de la musique dans le jeu avec son propre réglage de volume, et les sons de course s'arrêtent quand vous quittez en pleine course. La voiture accroche sur le sec et glisse sous la pluie, un peu sur la neige. Après l'arrivée, une cérémonie sur le podium : trois panneaux, les trois voitures dessus, la coupe, les confettis et la musique.",
+          "noteEs": "La 1.9 añade el tiempo que tú eliges — soleado, nublado, lluvia, tormenta, nieve, calor y niebla — y el momento del día: amanecer, mañana, día, atardecer, noche. La lluvia y la nieve caen y se acumulan en el suelo, y el suelo mojado refleja. El rayo llega con un trueno de sonido real. Hay música en el juego con su propio ajuste de volumen, y los sonidos de carrera se paran cuando sales a mitad de carrera. El coche agarra en seco y desliza con lluvia, un poco con nieve. Después de la meta hay una ceremonia en el podio: tres paneles, los tres coches encima, la copa, el confeti y la música."
+        },
         {
           "versionName": "1.8",
           "versionCode": 10,
