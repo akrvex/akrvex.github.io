@@ -60,10 +60,10 @@
         {
           "version": "1.9.8",
           "date": "2026-12-24",
-          "noteAr": "في النسخة دي: شريط الخرسانة في ماب الليل مبقاش يبقى زيتوني تحت نور الشارع، والمستوى الرمادي الفاتح المسطح اللي كان ماسك حرف الشاشة الشمال في ماب الجبل مشي.",
-          "noteEn": "In this build: the concrete band on the night map no longer turns olive under the streetlights, and the flat pale grey plane that owned the left edge of the mountain map is gone.",
-          "noteFr": "Dans cette version : la bande de béton de la carte de nuit ne vire plus à l'olive sous les lampadaires, et la grande surface grise et plate qui occupait le bord gauche de la carte de montagne a disparu.",
-          "noteEs": "En esta versión: la franja de hormigón del mapa de noche ya no se vuelve oliva bajo las farolas, y el plano gris claro y liso que ocupaba el borde izquierdo del mapa de montaña ya no está."
+          "noteAr": "شكل العربيات اتصلح: السقف بقى مسطح صح، والعجلات بقت ملاصقة للجسم والرفرف بيلف حواليها.\nزجاج الـFALCON-GT الخلفي بقى زجاج فعلاً - كان جزء من الهيكل بيبان من وراه.\nالكتالوج اتفحص كله: 10,000 تصميم، وكل الاختبارات الخمسة عدت.",
+          "noteEn": "The cars look right now: the roof is properly flat, and the wheels sit flush with the body with the flare wrapping around them.\nThe FALCON-GT's rear window is a window again - part of the bodywork was showing through it.\nThe whole catalogue was swept: 10,000 designs, and all five suites pass.",
+          "noteFr": "Les voitures ont enfin la bonne allure : le toit est bien plat, et les roues affleurent la carrosserie avec l'élargissement qui les enveloppe.\nLa vitre arrière de la FALCON-GT est de nouveau une vitre : une partie de la carrosserie se voyait à travers.\nTout le catalogue a été passé en revue : 10 000 designs, et les cinq séries de tests passent.",
+          "noteEs": "Los coches ya se ven bien: el techo es plano de verdad, y las ruedas quedan a ras de la carrocería con el ensanche envolviéndolas.\nLa luna trasera del FALCON-GT vuelve a ser un cristal: parte de la carrocería se veía a través de ella.\nSe revisó todo el catálogo: 10.000 diseños, y las cinco baterías de pruebas pasan."
         },
         {
           "version": "1.9.6",
@@ -130,10 +130,10 @@
           "noteEs": "El muro de boxes que estaba oculto en el circuito vuelve a verse, los paneles de frenada y sus pórticos están otra vez en la línea de la barrera, los edificios se colocan respecto a la barrera y no al borde de la carretera, y la bandera que estaba en medio de cada mapa ya no está. El número de versión en la información de la app ahora es 1.8, no 1.6."
         }
       ],
-      "whatsNewAr": "في النسخة دي: شريط الخرسانة في ماب الليل مبقاش يبقى زيتوني تحت نور الشارع، والمستوى الرمادي الفاتح المسطح اللي كان ماسك حرف الشاشة الشمال في ماب الجبل مشي.",
-      "whatsNewEn": "In this build: the concrete band on the night map no longer turns olive under the streetlights, and the flat pale grey plane that owned the left edge of the mountain map is gone.",
-      "whatsNewFr": "Dans cette version : la bande de béton de la carte de nuit ne vire plus à l'olive sous les lampadaires, et la grande surface grise et plate qui occupait le bord gauche de la carte de montagne a disparu.",
-      "whatsNewEs": "En esta versión: la franja de hormigón del mapa de noche ya no se vuelve oliva bajo las farolas, y el plano gris claro y liso que ocupaba el borde izquierdo del mapa de montaña ya no está.",
+      "whatsNewAr": "شكل العربيات اتصلح: السقف بقى مسطح صح، والعجلات بقت ملاصقة للجسم والرفرف بيلف حواليها.\nزجاج الـFALCON-GT الخلفي بقى زجاج فعلاً - كان جزء من الهيكل بيبان من وراه.\nالكتالوج اتفحص كله: 10,000 تصميم، وكل الاختبارات الخمسة عدت.",
+      "whatsNewEn": "The cars look right now: the roof is properly flat, and the wheels sit flush with the body with the flare wrapping around them.\nThe FALCON-GT's rear window is a window again - part of the bodywork was showing through it.\nThe whole catalogue was swept: 10,000 designs, and all five suites pass.",
+      "whatsNewFr": "Les voitures ont enfin la bonne allure : le toit est bien plat, et les roues affleurent la carrosserie avec l'élargissement qui les enveloppe.\nLa vitre arrière de la FALCON-GT est de nouveau une vitre : une partie de la carrosserie se voyait à travers.\nTout le catalogue a été passé en revue : 10 000 designs, et les cinq séries de tests passent.",
+      "whatsNewEs": "Los coches ya se ven bien: el techo es plano de verdad, y las ruedas quedan a ras de la carrocería con el ensanche envolviéndolas.\nLa luna trasera del FALCON-GT vuelve a ser un cristal: parte de la carrocería se veía a través de ella.\nSe revisó todo el catálogo: 10.000 diseños, y las cinco baterías de pruebas pasan.",
       "versions": [
         {
           "versionName": "1.9.8",
@@ -145,10 +145,10 @@
             "sha256": "5cea059c1ef3f19c9e8712dfe676ca95e3c949dc0688ffa80b0aa48100f43123",
             "md5": "4c88d2e07f0a2b245ae432b13e6fe365"
           },
-          "noteAr": "في النسخة دي: شريط الخرسانة في ماب الليل مبقاش يبقى زيتوني تحت نور الشارع، والمستوى الرمادي الفاتح المسطح اللي كان ماسك حرف الشاشة الشمال في ماب الجبل مشي.",
-          "noteEn": "In this build: the concrete band on the night map no longer turns olive under the streetlights, and the flat pale grey plane that owned the left edge of the mountain map is gone.",
-          "noteFr": "Dans cette version : la bande de béton de la carte de nuit ne vire plus à l'olive sous les lampadaires, et la grande surface grise et plate qui occupait le bord gauche de la carte de montagne a disparu.",
-          "noteEs": "En esta versión: la franja de hormigón del mapa de noche ya no se vuelve oliva bajo las farolas, y el plano gris claro y liso que ocupaba el borde izquierdo del mapa de montaña ya no está."
+          "noteAr": "شكل العربيات اتصلح: السقف بقى مسطح صح، والعجلات بقت ملاصقة للجسم والرفرف بيلف حواليها.\nزجاج الـFALCON-GT الخلفي بقى زجاج فعلاً - كان جزء من الهيكل بيبان من وراه.\nالكتالوج اتفحص كله: 10,000 تصميم، وكل الاختبارات الخمسة عدت.",
+          "noteEn": "The cars look right now: the roof is properly flat, and the wheels sit flush with the body with the flare wrapping around them.\nThe FALCON-GT's rear window is a window again - part of the bodywork was showing through it.\nThe whole catalogue was swept: 10,000 designs, and all five suites pass.",
+          "noteFr": "Les voitures ont enfin la bonne allure : le toit est bien plat, et les roues affleurent la carrosserie avec l'élargissement qui les enveloppe.\nLa vitre arrière de la FALCON-GT est de nouveau une vitre : une partie de la carrosserie se voyait à travers.\nTout le catalogue a été passé en revue : 10 000 designs, et les cinq séries de tests passent.",
+          "noteEs": "Los coches ya se ven bien: el techo es plano de verdad, y las ruedas quedan a ras de la carrocería con el ensanche envolviéndolas.\nLa luna trasera del FALCON-GT vuelve a ser un cristal: parte de la carrocería se veía a través de ella.\nSe revisó todo el catálogo: 10.000 diseños, y las cinco baterías de pruebas pasan."
         },
         {
           "versionName": "1.9.6",
