@@ -2357,8 +2357,12 @@ var R = {
       '  vec2 step=dir/14.0; vec2 p=vUV; float w=1.0; vec3 acc=vec3(0.0);'+
       '  for(int i=0;i<14;i++){ p+=step; acc+=texture2D(uBloom,p).rgb*w; w*=0.92; }'+
       '  float radial=1.0/(1.0+9.0*dl*dl);'+          /* die out away from the source */
-      '  c += (acc/14.0)*uRayK*radial; }'+
-      ' c += b*uInt;'+
+      '  c += (acc/14.0)*uRayK*radial*(1.0-clamp(c,0.0,1.0)); }'+
+  /* bloom ADDS light, so it must not be able to push a bright surface to white: the
+     (1-c) factor is headroom. A lamp at 0.95 can take 5% of the bloom, a dark wall
+     can take all of it. Without this, standing near a lamp blew the whole frame to
+     white - 50% of the frame was already above 0.9 before bloom, 100% after.     */
+' c += b*uInt*(1.0-clamp(c,0.0,1.0));'+
       /* v5.1 colour grade after tone mapping: lift/gamma/gain, contrast, saturation
          and cold shadows. A channel multiply is not a grade; this is. */
       ' if(uGradeOn>0.5){ vec3 g=max(c,vec3(0.0));'+
@@ -2375,7 +2379,7 @@ var R = {
       -1,-1,0,0,  1,-1,1,0,  -1,1,0,1,
       -1,1,0,1,   1,-1,1,0,   1,1,1,1]),gl.STATIC_DRAW);
     this.bl={progBright:P_BRIGHT, progBlur:P_BLUR, progComp:P_COMP, quad:quad,
-             scene:null, qa:null, qb:null, W:0, H:0, threshold:0.62, intensity:1.15};
+             scene:null, qa:null, qb:null, W:0, H:0, threshold:0.62, intensity:0.90, rad:0.80};
     return this.bl;
   },
   bloomResize: function(){
@@ -2426,17 +2430,21 @@ var R = {
     gl.useProgram(bl.progBright);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, bl.scene.tex);
     gl.uniform1i(gl.getUniformLocation(bl.progBright,'uSrc'),0);
-    gl.uniform1f(gl.getUniformLocation(bl.progBright,'uTh'), bl.threshold);
+    /* live knobs so one can be moved at a time and measured, without a rebuild */
+    var _th=(typeof window!=='undefined'&&window.__blTh!==undefined)?window.__blTh:bl.threshold;
+    var _int=(typeof window!=='undefined'&&window.__blInt!==undefined)?window.__blInt:bl.intensity;
+    var _rad=(typeof window!=='undefined'&&window.__blRad!==undefined)?window.__blRad:(bl.rad||1.0);
+    gl.uniform1f(gl.getUniformLocation(bl.progBright,'uTh'), _th);
     this.bloomQuad(bl.progBright);
     gl.useProgram(bl.progBlur);
     gl.bindFramebuffer(gl.FRAMEBUFFER, bl.qb.fbo);
     gl.bindTexture(gl.TEXTURE_2D, bl.qa.tex);
     gl.uniform1i(gl.getUniformLocation(bl.progBlur,'uSrc'),0);
-    gl.uniform2f(gl.getUniformLocation(bl.progBlur,'uStep'), 1/bl.qa.w, 0);
+    gl.uniform2f(gl.getUniformLocation(bl.progBlur,'uStep'), _rad/bl.qa.w, 0);
     this.bloomQuad(bl.progBlur);
     gl.bindFramebuffer(gl.FRAMEBUFFER, bl.qa.fbo);
     gl.bindTexture(gl.TEXTURE_2D, bl.qb.tex);
-    gl.uniform2f(gl.getUniformLocation(bl.progBlur,'uStep'), 0, 1/bl.qa.h);
+    gl.uniform2f(gl.getUniformLocation(bl.progBlur,'uStep'), 0, _rad/bl.qa.h);
     this.bloomQuad(bl.progBlur);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0,0,bl.W,bl.H);
@@ -2445,7 +2453,7 @@ var R = {
     gl.uniform1i(gl.getUniformLocation(bl.progComp,'uScene'),0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, bl.qa.tex);
     gl.uniform1i(gl.getUniformLocation(bl.progComp,'uBloom'),1);
-    gl.uniform1f(gl.getUniformLocation(bl.progComp,'uInt'), bl.intensity);
+    gl.uniform1f(gl.getUniformLocation(bl.progComp,'uInt'), _int);
     gl.uniform2f(gl.getUniformLocation(bl.progComp,'uRaySrc'), 0.5, 0.44);
     gl.uniform1f(gl.getUniformLocation(bl.progComp,'uRayK'), (typeof R!=='undefined'&&R.rayK)?R.rayK:0.0);
     var _gOn=(typeof effOn==='function'&&effOn('grade'))?1:0;
@@ -4369,12 +4377,14 @@ function drawMonster(b, glow, M, camRight, camUp){
 }
 
 function glowQuad(b, x,y,z, size, col, camRight, camUp){
-  var r=camRight, u=camUp, s=size/2;
+  var gk=(typeof window!=='undefined'&&window.__glowK!==undefined)?window.__glowK:1.0;
+  var gs=(typeof window!=='undefined'&&window.__glowS!==undefined)?window.__glowS:1.0;
+  var r=camRight, u=camUp, s=size*gs/2;
   b.quad([x-r[0]*s-u[0]*s, y-r[1]*s-u[1]*s, z-r[2]*s-u[2]*s],
          [x+r[0]*s-u[0]*s, y+r[1]*s-u[1]*s, z+r[2]*s-u[2]*s],
          [x+r[0]*s+u[0]*s, y+r[1]*s+u[1]*s, z+r[2]*s+u[2]*s],
          [x-r[0]*s+u[0]*s, y-r[1]*s+u[1]*s, z-r[2]*s+u[2]*s],
-         [0,0,1], [col[0],col[1],col[2]]);
+         [0,0,1], [col[0]*gk,col[1]*gk,col[2]*gk]);
 }
 
 function shaftQuad(b, x, yTop, yBot, z, wTop, wBot, col, camRight){
@@ -5733,7 +5743,7 @@ function renderScene(dt){
   var flashOn = (G.state==='playing'||G.state==='caught') && p.flash ? (G.flashOff>0?0.15:1) : 0;
   window.__camX=camX; window.__camY=camY; window.__camZ=camZ; window.__fwdX=fwd[0]; window.__fwdY=fwd[1]; window.__fwdZ=fwd[2];
   gl.uniform3f(R.u.uFlashPos, camX,camY-0.05,camZ);
-  R.rayK = (effOn('volumetric') && flashOn) ? 78.0 : 0.0;
+  R.rayK = (effOn('volumetric') && flashOn) ? ((typeof window!=='undefined'&&window.__rayK!==undefined)?window.__rayK:22.0) : 0.0;
   gl.uniform3f(R.u.uFlashDir, fwd[0],fwd[1],fwd[2]);
   gl.uniform1f(R.u.uFlashOn, flashOn);
   // torch shadow map: ortho frustum down the beam, refreshed every 3rd frame
