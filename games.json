@@ -744,6 +744,14 @@
       },
       "changelog": [
         {
+          "version": "5.3",
+          "date": "2026-12-29",
+          "noteAr": "النور مابقاش يبيّض الشاشة. الإشعاع بقى ليه حد، فاللمبة تشع حواليها بدل ما تحوّل الممر كله أبيض.",
+          "noteEn": "Lights no longer wash out the screen. Bloom has headroom now, so a lamp glows around itself instead of turning the whole corridor white.",
+          "noteFr": "La lumière ne lave plus l'écran. Le bloom a de la marge maintenant, donc une lampe brille autour d'elle au lieu de rendre tout le couloir blanc.",
+          "noteEs": "La luz ya no blanquea la pantalla. El bloom ahora tiene margen, así que una lámpara brilla a su alrededor en vez de poner todo el pasillo en blanco."
+        },
+        {
           "version": "5.2",
           "date": "2026-12-29",
           "noteAr": "الكشاف بقى بيبان في الهوا — أعمدة نور حقيقية بتمشي مع حركة إيدك. الصورة بقت أبرد وأغمق، والتدرج اللوني اتظبط مرتين عشان ما يخفيش الوحش في الضلمة. المعدن بقى بيعكس اللمبات اللي حواليه، فالخزاين والأبواب بقت تبان معدن مش بلاستيك. دقة العرض في الإعدادات من ٣٠ لـ ١٠٠٪، ومستوى الجرافيك بقى بيغيّر حجم التكستشرس وخريطة الظل نفسه، مش عدد البكسلات بس.",
@@ -770,13 +778,13 @@
           "noteAr": "تحديث كبير. مقياس رندر بيتكيّف مع حاكم فريمات، ومحرر لترتيب أزرار التحكم، وزرار شاشة كاملة، ومرور كامل على التكسچرز، ومابات أكبر: المستشفى بقى 30 أوضة، والمدرسة 28، والمصنع 62 في 46 وفيه 14 أوضة جانبية. خمس فزعات هلوسة جديدة. الوحش اتبنى من جديد: بيسمعك، وبيستقصى، وبيطوف، وشايف أبعد، وبيعمل هجمة قريبة، وشكله جديد. إيدين من منظور الشخص الأول ماسكة الكشاف والمفتاح، ورجلين باينين. أنيميشن إيد للأبواب والمفاتيح، وباب على كل أوضة. ستامينا ومؤشر صوت، وقائمة رئيسية جديدة."
         }
       ],
-      "whatsNewAr": "الكشاف بقى بيبان في الهوا — أعمدة نور حقيقية بتمشي مع حركة إيدك. الصورة بقت أبرد وأغمق، والتدرج اللوني اتظبط مرتين عشان ما يخفيش الوحش في الضلمة. المعدن بقى بيعكس اللمبات اللي حواليه، فالخزاين والأبواب بقت تبان معدن مش بلاستيك. دقة العرض في الإعدادات من ٣٠ لـ ١٠٠٪، ومستوى الجرافيك بقى بيغيّر حجم التكستشرس وخريطة الظل نفسه، مش عدد البكسلات بس.",
+      "whatsNewAr": "النور مابقاش يبيّض الشاشة. الإشعاع بقى ليه حد، فاللمبة تشع حواليها بدل ما تحوّل الممر كله أبيض.",
       "tagEn": "Horror · Survival · Stealth",
       "taglineEn": "The name is not a coincidence. You have to listen before you move.",
       "aboutEn": "Project HUSH started as a research programme at Blackwood Memorial Hospital. On paper it was a study of sleep. In fact it was studying something else: how long you can stay awake, and the other thing in the room with you.",
-      "whatsNewEn": "The flashlight now shows in the air: real light shafts that move with your hand. The picture is colder and deeper, and the colour grade was tuned twice so it never hides the creature in the dark. Metal now reflects the lamps around it, so the cabinets and doors read as steel instead of painted plastic. Render scale in settings runs from 30 to 100 per cent, and the graphics level now changes the texture and shadow map sizes themselves, not just the number of pixels.",
-      "whatsNewFr": "La lampe torche se voit maintenant dans l'air : de vrais faisceaux lumineux qui suivent votre main. L'image est plus froide et plus profonde, et l'étalonnage des couleurs a été réglé deux fois pour ne jamais cacher la créature dans le noir. Le métal reflète désormais les lampes autour de lui, donc les casiers et les portes se lisent comme de l'acier et non du plastique peint. L'échelle de rendu dans les réglages va de 30 à 100 pour cent, et le niveau graphique change maintenant la taille des textures et de la shadow map elles-mêmes, pas seulement le nombre de pixels.",
-      "whatsNewEs": "La linterna ahora se ve en el aire: haces de luz reales que se mueven con tu mano. La imagen es más fría y más profunda, y el etalonaje se ajustó dos veces para que nunca esconda a la criatura en la oscuridad. El metal ahora refleja las lámparas de alrededor, así que las taquillas y las puertas se ven como acero y no como plástico pintado. La escala de render en los ajustes va del 30 al 100 por ciento, y el nivel gráfico ahora cambia el tamaño de las texturas y del mapa de sombras, no solo el número de píxeles.",
+      "whatsNewEn": "Lights no longer wash out the screen. Bloom has headroom now, so a lamp glows around itself instead of turning the whole corridor white.",
+      "whatsNewFr": "La lumière ne lave plus l'écran. Le bloom a de la marge maintenant, donc une lampe brille autour d'elle au lieu de rendre tout le couloir blanc.",
+      "whatsNewEs": "La luz ya no blanquea la pantalla. El bloom ahora tiene margen, así que una lámpara brilla a su alrededor en vez de poner todo el pasillo en blanco.",
       "versions": [
         {
           "versionName": "5.3",
@@ -788,10 +796,10 @@
             "sha256": "e273b5734105225f0e137551242af39a93db4ac7913bdff7185c9a2530529d0d",
             "md5": "94cfb3a61e6a0e1f5df53edfd9b817cd"
           },
-          "noteAr": "",
-          "noteEn": "",
-          "noteFr": "",
-          "noteEs": ""
+          "noteAr": "النور مابقاش يبيّض الشاشة. الإشعاع بقى ليه حد، فاللمبة تشع حواليها بدل ما تحوّل الممر كله أبيض.",
+          "noteEn": "Lights no longer wash out the screen. Bloom has headroom now, so a lamp glows around itself instead of turning the whole corridor white.",
+          "noteFr": "La lumière ne lave plus l'écran. Le bloom a de la marge maintenant, donc une lampe brille autour d'elle au lieu de rendre tout le couloir blanc.",
+          "noteEs": "La luz ya no blanquea la pantalla. El bloom ahora tiene margen, así que una lámpara brilla a su alrededor en vez de poner todo el pasillo en blanco."
         },
         {
           "versionName": "5.2",
