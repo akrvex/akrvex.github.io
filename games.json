@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated": "2026-12-21T23:54:13+02:00",
+ "generated": "2026-12-30T01:19:00+02:00",
  "studio": {
   "name": "Akrvex Games Studio",
   "site": "https://akrvex.github.io/"
@@ -656,21 +656,6 @@
     },
     {
      "versionName": "12.15",
-     "versionCode": 17,
-     "releasedAt": "2026-12-13",
-     "apk": {
-      "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v30/OutpostZero-12.15-fix14.apk",
-      "sizeBytes": 493457,
-      "sha256": "7e74af9c295b12968f816adecc10210aac553ab8543943d4b65ebe82c789d7a9",
-      "md5": "64d78a118858f203df7c68408bac4c25"
-     },
-     "noteAr": "النسخة دي بتنقل إصلاحات المنيو والسماء للتطبيق المثبّت: المنيو بيرجع بعد الماتش، وخط السماء اتشال. نفس الحزمة، وكود النسخة 16 فوق 15، والاسم بيفضل 12.15 لأن اللعبة نفسها بتكتب V12.15. وتحذير: تثبيت نسخة أقدم من القايمة دي بيشيل النسخة الحالية والتقدم المحفوظ بيضيع.",
-     "noteEn": "This build brings the menu and sky fixes to the installed app: the menus come back after a match, and the sky seam is gone. Same package, versionCode 16 over 15, and the version name stays 12.15 because the game itself prints V12.15. Warning: installing an older version from this list uninstalls the current one and loses saved progress.",
-     "noteFr": "Cette version apporte les correctifs du menu et du ciel à l'application installée : les menus reviennent après une partie et la couture du ciel a disparu. Même paquet, versionCode 16 au-dessus de 15, et le nom de version reste 12.15 parce que le jeu affiche V12.15. Attention : installer une version plus ancienne depuis cette liste désinstalle la version actuelle et fait perdre la progression enregistrée.",
-     "noteEs": "Esta versión lleva las correcciones del menú y del cielo a la app instalada: los menús vuelven tras una partida y la costura del cielo ya no está. Mismo paquete, versionCode 16 sobre 15, y el nombre de versión sigue en 12.15 porque el juego muestra V12.15. Aviso: instalar una versión anterior de esta lista desinstala la actual y pierde el progreso guardado."
-    },
-    {
-     "versionName": "12.15",
      "versionCode": 15,
      "releasedAt": "2026-12-10",
      "apk": {
@@ -819,21 +804,6 @@
    "whatsNewFr": "1. Nouvel écran graphique : douze réglages et une réinitialisation, en anglais et en arabe.\n2. Corrigé : le grain qui rampait le long des arêtes fines et de la ligne du sol quand la créature bougeait.\n3. Corrigé : changer la qualité des textures ne change plus l'aspect des murs. Revenez au même réglage et vous retrouvez les mêmes murs.\n4. Corrigé : les parties les plus claires d'une pièce gardent leur détail au lieu de s'aplatir en une tache blanche.\n5. Corrigé : la poussière dans le faisceau de la torche ne disparaît plus en qualité basse.\n6. Le métal et les surfaces mouillées reflètent maintenant la pièce autour d'eux.",
    "whatsNewEs": "1. Nueva pantalla de gráficos: doce ajustes y un restablecer, en inglés y en árabe.\n2. Corregido: el moteado que se arrastraba por los bordes finos y la línea del suelo al moverse la criatura.\n3. Corregido: cambiar la calidad de las texturas ya no cambia el aspecto de las paredes. Vuelve al mismo ajuste y tienes las mismas paredes.\n4. Corregido: las partes más claras de una habitación conservan su detalle en vez de quedar en una mancha blanca.\n5. Corregido: el polvo del haz de la linterna ya no desaparece en calidad baja.\n6. El metal y las superficies mojadas ahora reflejan la sala que tienen alrededor.",
    "versions": [
-    {
-     "versionName": "5.3",
-     "versionCode": 10,
-     "releasedAt": "2026-12-29",
-     "apk": {
-      "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v46/HUSH-5.3.apk",
-      "sizeBytes": 284561,
-      "sha256": "e273b5734105225f0e137551242af39a93db4ac7913bdff7185c9a2530529d0d",
-      "md5": "94cfb3a61e6a0e1f5df53edfd9b817cd"
-     },
-     "noteAr": "النور مابقاش يبيّض الشاشة. الإشعاع بقى ليه حد، فاللمبة تشع حواليها بدل ما تحوّل الممر كله أبيض.",
-     "noteEn": "Lights no longer wash out the screen. Bloom has headroom now, so a lamp glows around itself instead of turning the whole corridor white.",
-     "noteFr": "La lumière ne lave plus l'écran. Le bloom a de la marge maintenant, donc une lampe brille autour d'elle au lieu de rendre tout le couloir blanc.",
-     "noteEs": "La luz ya no blanquea la pantalla. El bloom ahora tiene margen, así que una lámpara brilla a su alrededor en vez de poner todo el pasillo en blanco."
-    },
     {
      "versionName": "5.3",
      "versionCode": 10,
