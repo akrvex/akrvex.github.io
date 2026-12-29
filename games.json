@@ -333,9 +333,9 @@
       "taglineAr": "قضية واحدة، مكتب واحد، وسبورة كل الخيوط بتربط فيها.",
       "aboutAr": "أنت محقق في وحدة التحقيق الجنائي. كل قضية جديدة بتوصلك على مكتبك: ملف القضية، تقرير الطب الشرعي، وكيس الأدلة. فيه ألف قضية، كل واحدة بتاريخها ومكانها ومتهمها، وتتحل من الوثائق لوحدها. تلف المكتب بإيدك، تطلع بصرك للسبورة اللي فوقه، تسحب الأدلة من الدرج، تعلقها وتشد خيط أحمر بينها، وتتصل بالمتهمين من تليفونك. وفي الآخر محكمة بتسمعك.",
       "package": "com.akrvex.thefinaltrace",
-      "versionName": "34.0",
-      "versionCode": 35,
-      "releasedAt": "2026-12-13",
+      "versionName": "34.1",
+      "versionCode": 36,
+      "releasedAt": "2026-12-29",
       "icon": "https://akrvex.github.io/assets/store/icons/the-final-trace.png",
       "cover": "https://akrvex.github.io/assets/tft-social.webp",
       "hero": "https://akrvex.github.io/assets/tft.webp",
@@ -346,17 +346,25 @@
       ],
       "play": {
         "url": "https://akrvex.github.io/the-final-trace.html",
-        "sizeBytes": 32868568,
-        "sha256": "7dcf3cb5055986fbf8a50f035b797c4237484f9e0b8d58db3b8f404070676692",
+        "sizeBytes": 32892065,
+        "sha256": "9a66f8262bd0550acefc3a08c1e22f679c12ff52ce3921a49d051715a062d6aa",
         "format": "html"
       },
       "apk": {
-        "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v31/TheFinalTrace-34.0.apk",
-        "sizeBytes": 19908497,
-        "sha256": "7ea298af50b3630d855bc722b16c7877da85e61662390d068efd281d69f769ac",
-        "md5": "283b602cd1734a449eec21e9a01b18fe"
+        "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v45/TheFinalTrace-34.1.apk",
+        "sizeBytes": 19912593,
+        "sha256": "2eac29ec7a3d31b9cac459d9fb8ba67a336b30ade9940fbca97691397b039783",
+        "md5": "3b89f6bdb5ce82001a8870466c8c725e"
       },
       "changelog": [
+        {
+          "version": "34.1",
+          "date": "2026-12-29",
+          "noteAr": "الشاشة بتتحرك لما تسحبها، ومش بتتجمّد وانت بتتحرك. ولو اخترت إعداد جودة بيفضل زي ما أنت ظبطته.",
+          "noteEn": "The screen moves when you drag it, and it does not freeze while you move. If you pick a quality setting it stays where you put it.",
+          "noteFr": "L'écran bouge quand vous le faites glisser, et il ne se fige pas pendant le mouvement. Si vous choisissez un réglage de qualité, il reste là où vous l'avez mis.",
+          "noteEs": "La pantalla se mueve cuando la arrastras, y no se congela mientras te mueves. Si eliges un ajuste de calidad, se queda donde lo pusiste."
+        },
         {
           "version": "34.0",
           "date": "2026-12-13",
@@ -397,14 +405,29 @@
           "noteAr": "الصور بقت بتترسم من اسم الشخص نفسه: كل راجل وست، الضحية والمتهمين والشهود، ليهم وش بيطابقهم، ومفيش اتنين في نفس القضية ليهم نفس الوش، وكبار السن شعرهم بيبيض وبتبان في وشهم خطوط. والوشوش نفسها بقت أحلى: خط الشعر حقيقي، وتظليل ونور، وحواجب وعيون وشِفايف مختلفة بين الراجل والست."
         }
       ],
-      "whatsNewAr": "النسخة دي بتخلي القضية نفسها تختلف: الشهود ممكن يكونوا مش موجودين، وبعض المستندات ممكن تكون ناقصة، والمحكمة بتسأل عن اللي القضية فيها فعلاً. الأدلة اللي بتتعرض في الجلسة بتتاخد من مستندات موجودة فعلاً في القضية، وقايمة الاتهام بتتخلط لكل قضية فالمستند الحاسم مش دايمًا الأول، والأوضة 2.5D بتتخزن بدل ما تتبني كل مرة تدخل المكتب.",
+      "whatsNewAr": "الشاشة بتتحرك لما تسحبها، ومش بتتجمّد وانت بتتحرك. ولو اخترت إعداد جودة بيفضل زي ما أنت ظبطته.",
       "tagEn": "Investigation · Evidence · Threads",
       "taglineEn": "One case, one office, and a board where every thread connects.",
       "aboutEn": "You are a detective in the criminal investigation unit. Each new case lands on your desk: the case file, the forensic report, the evidence bag. A thousand cases, each with its own date, place and suspect, every one solved from the documents alone. Turn the office over by hand, look up at the board above your desk, pull evidence from the drawer, pin it up and run red thread between it, and call the suspects from your phone. At the end, a court hears you out.",
-      "whatsNewEn": "This build makes the case itself vary: witnesses can be missing, some documents may be absent, and the court asks about what the case actually holds. The evidence offered in the hearing comes from documents really in the case, the accusation list is shuffled per case so the decisive document is not always first, and the 2.5D room is cached instead of rebuilt every time you enter the desk.",
-      "whatsNewFr": "Cette version fait varier l'affaire elle-même : des témoins peuvent manquer, certains documents peuvent être absents, et le tribunal interroge sur ce que l'affaire contient vraiment. Les preuves proposées à l'audience viennent de documents réellement présents dans l'affaire, la liste d'accusation est mélangée pour chaque affaire donc le document décisif n'est plus toujours le premier, et la pièce en 2.5D est mise en cache au lieu d'être reconstruite à chaque entrée au bureau.",
-      "whatsNewEs": "Esta versión hace que el caso en sí varíe: pueden faltar testigos, pueden faltar documentos, y el tribunal pregunta por lo que el caso contiene de verdad. Las pruebas que se ofrecen en la vista salen de documentos que están realmente en el caso, la lista de acusación se mezcla por caso así que el documento decisivo ya no es siempre el primero, y la habitación en 2.5D se guarda en caché en vez de reconstruirse cada vez que entras al escritorio.",
+      "whatsNewEn": "The screen moves when you drag it, and it does not freeze while you move. If you pick a quality setting it stays where you put it.",
+      "whatsNewFr": "L'écran bouge quand vous le faites glisser, et il ne se fige pas pendant le mouvement. Si vous choisissez un réglage de qualité, il reste là où vous l'avez mis.",
+      "whatsNewEs": "La pantalla se mueve cuando la arrastras, y no se congela mientras te mueves. Si eliges un ajuste de calidad, se queda donde lo pusiste.",
       "versions": [
+        {
+          "versionName": "34.1",
+          "versionCode": 36,
+          "releasedAt": "2026-12-29",
+          "apk": {
+            "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v45/TheFinalTrace-34.1.apk",
+            "sizeBytes": 19912593,
+            "sha256": "2eac29ec7a3d31b9cac459d9fb8ba67a336b30ade9940fbca97691397b039783",
+            "md5": "3b89f6bdb5ce82001a8870466c8c725e"
+          },
+          "noteAr": "الشاشة بتتحرك لما تسحبها، ومش بتتجمّد وانت بتتحرك. ولو اخترت إعداد جودة بيفضل زي ما أنت ظبطته.",
+          "noteEn": "The screen moves when you drag it, and it does not freeze while you move. If you pick a quality setting it stays where you put it.",
+          "noteFr": "L'écran bouge quand vous le faites glisser, et il ne se fige pas pendant le mouvement. Si vous choisissez un réglage de qualité, il reste là où vous l'avez mis.",
+          "noteEs": "La pantalla se mueve cuando la arrastras, y no se congela mientras te mueves. Si eliges un ajuste de calidad, se queda donde lo pusiste."
+        },
         {
           "versionName": "34.0",
           "versionCode": 35,
@@ -696,9 +719,9 @@
       "taglineAr": "اسمها مش صدفة. لازم تسمع قبل ما تتحرك.",
       "aboutAr": "Project HUSH بدأ كبرنامج أبحاث في مستشفى بلاكوود ميموريال. على الورق كان دراسة عن النوم. في الحقيقة كان بيدرس حاجة تانية: إنت تقدر تفضل صاحي قد إيه، وفيه حاجة تانية في نفس الأوضة.",
       "package": "com.akrvex.hush",
-      "versionName": "5.0",
-      "versionCode": 7,
-      "releasedAt": "2026-12-10",
+      "versionName": "5.2",
+      "versionCode": 9,
+      "releasedAt": "2026-12-29",
       "icon": "https://akrvex.github.io/assets/store/icons/hush.png",
       "cover": "https://akrvex.github.io/assets/h5-s4-ingame.webp",
       "hero": "https://akrvex.github.io/assets/hush.webp",
@@ -709,17 +732,25 @@
       ],
       "play": {
         "url": "https://akrvex.github.io/hush-v4.0.html",
-        "sizeBytes": 359470,
-        "sha256": "34186590dec29385444aa4c6fe8914c9c33f4b747ac016783ecb3628a663d1b2",
+        "sizeBytes": 421662,
+        "sha256": "11545ef6b32364c15083fdaa109f0a9b7d21cab19d030e2032e704ebffe761dc",
         "format": "html"
       },
       "apk": {
-        "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v20/HUSH-v7.apk",
-        "sizeBytes": 264105,
-        "sha256": "053d51dcc5a845fc69c2c8789cba2507d6250aca3ae5dd08afd530692887d74e",
-        "md5": "143b12276dd7658594ab9b3b79e89174"
+        "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v44/HUSH-5.2.apk",
+        "sizeBytes": 284561,
+        "sha256": "3eff72e7f47255ab3f2324cceb9d3705d4406639cffd6527c58bb0c3e0e0aae7",
+        "md5": "e680d75ea88c9e57f18f040def31ca1d"
       },
       "changelog": [
+        {
+          "version": "5.2",
+          "date": "2026-12-29",
+          "noteAr": "الكشاف بقى بيبان في الهوا — أعمدة نور حقيقية بتمشي مع حركة إيدك. الصورة بقت أبرد وأغمق، والتدرج اللوني اتظبط مرتين عشان ما يخفيش الوحش في الضلمة. المعدن بقى بيعكس اللمبات اللي حواليه، فالخزاين والأبواب بقت تبان معدن مش بلاستيك. دقة العرض في الإعدادات من ٣٠ لـ ١٠٠٪، ومستوى الجرافيك بقى بيغيّر حجم التكستشرس وخريطة الظل نفسه، مش عدد البكسلات بس.",
+          "noteEn": "The flashlight now shows in the air: real light shafts that move with your hand. The picture is colder and deeper, and the colour grade was tuned twice so it never hides the creature in the dark. Metal now reflects the lamps around it, so the cabinets and doors read as steel instead of painted plastic. Render scale in settings runs from 30 to 100 per cent, and the graphics level now changes the texture and shadow map sizes themselves, not just the number of pixels.",
+          "noteFr": "La lampe torche se voit maintenant dans l'air : de vrais faisceaux lumineux qui suivent votre main. L'image est plus froide et plus profonde, et l'étalonnage des couleurs a été réglé deux fois pour ne jamais cacher la créature dans le noir. Le métal reflète désormais les lampes autour de lui, donc les casiers et les portes se lisent comme de l'acier et non du plastique peint. L'échelle de rendu dans les réglages va de 30 à 100 pour cent, et le niveau graphique change maintenant la taille des textures et de la shadow map elles-mêmes, pas seulement le nombre de pixels.",
+          "noteEs": "La linterna ahora se ve en el aire: haces de luz reales que se mueven con tu mano. La imagen es más fría y más profunda, y el etalonaje se ajustó dos veces para que nunca esconda a la criatura en la oscuridad. El metal ahora refleja las lámparas de alrededor, así que las taquillas y las puertas se ven como acero y no como plástico pintado. La escala de render en los ajustes va del 30 al 100 por ciento, y el nivel gráfico ahora cambia el tamaño de las texturas y del mapa de sombras, no solo el número de píxeles."
+        },
         {
           "version": "5.0",
           "date": "2026-12-10",
@@ -739,14 +770,29 @@
           "noteAr": "تحديث كبير. مقياس رندر بيتكيّف مع حاكم فريمات، ومحرر لترتيب أزرار التحكم، وزرار شاشة كاملة، ومرور كامل على التكسچرز، ومابات أكبر: المستشفى بقى 30 أوضة، والمدرسة 28، والمصنع 62 في 46 وفيه 14 أوضة جانبية. خمس فزعات هلوسة جديدة. الوحش اتبنى من جديد: بيسمعك، وبيستقصى، وبيطوف، وشايف أبعد، وبيعمل هجمة قريبة، وشكله جديد. إيدين من منظور الشخص الأول ماسكة الكشاف والمفتاح، ورجلين باينين. أنيميشن إيد للأبواب والمفاتيح، وباب على كل أوضة. ستامينا ومؤشر صوت، وقائمة رئيسية جديدة."
         }
       ],
-      "whatsNewAr": "في النسخة دي: منيو فيه ابدأ اللعب والقصة والإعدادات، واختيار مكان (العنبر المهجور مفتوح، والمدرسة والمستشفى مقفولين لحد ما تخلص العنبر)، وأربع مستويات صعوبة، وشاشة إعدادات كاملة: اللغة وحساسية الكاميرا والجرافيك والصوت والاهتزاز.",
+      "whatsNewAr": "الكشاف بقى بيبان في الهوا — أعمدة نور حقيقية بتمشي مع حركة إيدك. الصورة بقت أبرد وأغمق، والتدرج اللوني اتظبط مرتين عشان ما يخفيش الوحش في الضلمة. المعدن بقى بيعكس اللمبات اللي حواليه، فالخزاين والأبواب بقت تبان معدن مش بلاستيك. دقة العرض في الإعدادات من ٣٠ لـ ١٠٠٪، ومستوى الجرافيك بقى بيغيّر حجم التكستشرس وخريطة الظل نفسه، مش عدد البكسلات بس.",
       "tagEn": "Horror · Survival · Stealth",
       "taglineEn": "The name is not a coincidence. You have to listen before you move.",
       "aboutEn": "Project HUSH started as a research programme at Blackwood Memorial Hospital. On paper it was a study of sleep. In fact it was studying something else: how long you can stay awake, and the other thing in the room with you.",
-      "whatsNewEn": "In this version: the menu with Play, Story and Settings; a place select where the abandoned ward is open and the school and the hospital are locked until you finish the ward; four difficulty levels; and a full settings screen (language, camera sensitivity, graphics, sound, vibration).",
-      "whatsNewFr": "Dans cette version : le menu avec Jouer, Histoire et Réglages ; un choix de lieu où le pavillon abandonné est ouvert et l'école et l'hôpital verrouillés jusqu'à la fin du pavillon ; quatre niveaux de difficulté ; et un écran de réglages complet (langue, sensibilité de la caméra, graphismes, son, vibration).",
-      "whatsNewEs": "En esta versión: el menú con Jugar, Historia y Ajustes; una selección de lugar donde el pabellón abandonado está abierto y la escuela y el hospital cerrados hasta terminar el pabellón; cuatro niveles de dificultad; y una pantalla de ajustes completa (idioma, sensibilidad de la cámara, gráficos, sonido, vibración).",
+      "whatsNewEn": "The flashlight now shows in the air: real light shafts that move with your hand. The picture is colder and deeper, and the colour grade was tuned twice so it never hides the creature in the dark. Metal now reflects the lamps around it, so the cabinets and doors read as steel instead of painted plastic. Render scale in settings runs from 30 to 100 per cent, and the graphics level now changes the texture and shadow map sizes themselves, not just the number of pixels.",
+      "whatsNewFr": "La lampe torche se voit maintenant dans l'air : de vrais faisceaux lumineux qui suivent votre main. L'image est plus froide et plus profonde, et l'étalonnage des couleurs a été réglé deux fois pour ne jamais cacher la créature dans le noir. Le métal reflète désormais les lampes autour de lui, donc les casiers et les portes se lisent comme de l'acier et non du plastique peint. L'échelle de rendu dans les réglages va de 30 à 100 pour cent, et le niveau graphique change maintenant la taille des textures et de la shadow map elles-mêmes, pas seulement le nombre de pixels.",
+      "whatsNewEs": "La linterna ahora se ve en el aire: haces de luz reales que se mueven con tu mano. La imagen es más fría y más profunda, y el etalonaje se ajustó dos veces para que nunca esconda a la criatura en la oscuridad. El metal ahora refleja las lámparas de alrededor, así que las taquillas y las puertas se ven como acero y no como plástico pintado. La escala de render en los ajustes va del 30 al 100 por ciento, y el nivel gráfico ahora cambia el tamaño de las texturas y del mapa de sombras, no solo el número de píxeles.",
       "versions": [
+        {
+          "versionName": "5.2",
+          "versionCode": 9,
+          "releasedAt": "2026-12-29",
+          "apk": {
+            "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v44/HUSH-5.2.apk",
+            "sizeBytes": 284561,
+            "sha256": "3eff72e7f47255ab3f2324cceb9d3705d4406639cffd6527c58bb0c3e0e0aae7",
+            "md5": "e680d75ea88c9e57f18f040def31ca1d"
+          },
+          "noteAr": "الكشاف بقى بيبان في الهوا — أعمدة نور حقيقية بتمشي مع حركة إيدك. الصورة بقت أبرد وأغمق، والتدرج اللوني اتظبط مرتين عشان ما يخفيش الوحش في الضلمة. المعدن بقى بيعكس اللمبات اللي حواليه، فالخزاين والأبواب بقت تبان معدن مش بلاستيك. دقة العرض في الإعدادات من ٣٠ لـ ١٠٠٪، ومستوى الجرافيك بقى بيغيّر حجم التكستشرس وخريطة الظل نفسه، مش عدد البكسلات بس.",
+          "noteEn": "The flashlight now shows in the air: real light shafts that move with your hand. The picture is colder and deeper, and the colour grade was tuned twice so it never hides the creature in the dark. Metal now reflects the lamps around it, so the cabinets and doors read as steel instead of painted plastic. Render scale in settings runs from 30 to 100 per cent, and the graphics level now changes the texture and shadow map sizes themselves, not just the number of pixels.",
+          "noteFr": "La lampe torche se voit maintenant dans l'air : de vrais faisceaux lumineux qui suivent votre main. L'image est plus froide et plus profonde, et l'étalonnage des couleurs a été réglé deux fois pour ne jamais cacher la créature dans le noir. Le métal reflète désormais les lampes autour de lui, donc les casiers et les portes se lisent comme de l'acier et non du plastique peint. L'échelle de rendu dans les réglages va de 30 à 100 pour cent, et le niveau graphique change maintenant la taille des textures et de la shadow map elles-mêmes, pas seulement le nombre de pixels.",
+          "noteEs": "La linterna ahora se ve en el aire: haces de luz reales que se mueven con tu mano. La imagen es más fría y más profunda, y el etalonaje se ajustó dos veces para que nunca esconda a la criatura en la oscuridad. El metal ahora refleja las lámparas de alrededor, así que las taquillas y las puertas se ven como acero y no como plástico pintado. La escala de render en los ajustes va del 30 al 100 por ciento, y el nivel gráfico ahora cambia el tamaño de las texturas y del mapa de sombras, no solo el número de píxeles."
+        },
         {
           "versionName": "5.0",
           "versionCode": 7,

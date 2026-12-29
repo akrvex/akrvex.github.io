@@ -3562,6 +3562,15 @@ const S = {
   'court.verdict': ['الحكم', 'Verdict', 'Verdict', 'Veredicto'],
   'court.guilty':  ['إدانة', 'Guilty', 'Coupable', 'Culpable'],
   'court.free':    ['براءة', 'Acquitted', 'Acquitté', 'Absuelto'],
+  'court.acqTitle':['المحكمة برّأت المتهم', 'The court acquitted him', 'Le tribunal l\'a acquitté', 'El tribunal lo absolvió'],
+  'court.acqBody': ['الاسم كان صح، بس الحكاية اللي حكيتها في القاعة مش متماسكة. الدفاع سمع، والمتهم خرج براءة، والقضية اتقفلت كده.',
+                    'You named the right man, but the story you told in that room did not hold together. The defence was heard, he walked out free, and the case closes there.',
+                    'Vous avez nommé le bon homme, mais le récit tenu dans cette salle ne tenait pas debout. La défense a été entendue, il est sorti libre, et l\'affaire s\'arrête là.',
+                    'Nombraste al hombre correcto, pero la historia que contaste en esa sala no se sostenía. La defensa fue escuchada, salió libre, y el caso termina ahí.'],
+  'court.acqHint': ['اسم صح لوحده مش كفاية. القاعة عايزة الدليل والدافع والوقت ماشيين مع بعض في نفس الحكاية.',
+                    'The right name alone is not enough. The room needs the evidence, the motive and the time to line up in the same story.',
+                    'Le bon nom ne suffit pas. La salle veut la preuve, le mobile et l\'heure alignés dans la même histoire.',
+                    'El nombre correcto no basta. La sala necesita que la prueba, el móvil y la hora encajen en la misma historia.'],
   'court.retry':   ['الجلسة اتأجلت — جرّب تاني', 'Session adjourned — try again', 'Audience ajournée — réessayez', 'Sesión aplazada — inténtalo otra vez'],
   'court.score':   ['نقاط المرافعة', 'Plea score', 'Score de plaidoirie', 'Puntuación'],
 
@@ -5613,6 +5622,8 @@ function sweepGhosts() {
 setInterval(sweepGhosts, 1200);
 
 function go(screen) {
+  /* v54: على شاشة الإعدادات الشريط العلوي كله بيتشال — مش محتاجينه وبياخد نص الشاشة */
+  try { document.body.classList.toggle('tft-settings', screen === 'settings'); } catch (e) {}
   /* نسيب الشاشة القديمة مرسومة فوق لحد ما الجديدة ترسم أول فريم، بعدها cross-fade */
   const stg0 = $('#stage');
   let ghost = null;
@@ -5777,6 +5788,29 @@ function renderVerdict() {
       <span style="color:#b7a482;font-size:11px"> · ${r.court.score}/${r.court.total}</span>
     </div>` : '';
 
+  if (r.acquitted) {
+    $('#stage').innerHTML = `<div class="verdict">
+      <div class="vstamp" style="color:#c0392b">${t('court.free')}</div>
+      <h2>${t('court.acqTitle')}</h2>
+      <p>${t('court.acqBody')}</p>
+      <div class="box">
+        <b>${V('charge')}:</b> ${suspectName} · ${evidenceName} · ${motiveName}
+      </div>
+      <div class="box" style="text-align:center">
+        <b>${V('verdictLbl')}</b><br>
+        <span style="color:#c0392b;font-weight:900;font-size:15px">${t('court.free')}</span>
+        <span style="color:#b7a482;font-size:11px"> · ${r.court.score}/${r.court.total}</span>
+      </div>
+      <p style="color:#b7a482;font-size:12px">${t('court.acqHint')}</p>
+      <div class="acts">
+        <button class="btn" id="vNew">${t('menu.newcase')}</button>
+        <button class="btn ghost" id="vMenu">${t('menu.back')}</button>
+      </div>
+    </div>`;
+    if ($('#vNew')) $('#vNew').onclick = () => { newCase(); go('desk'); toast(t('menu.caseStarted'), 'good'); };
+    if ($('#vMenu')) $('#vMenu').onclick = () => go('menu');
+    return;
+  }
   if (r.ok) {
     $('#stage').innerHTML = `<div class="verdict">
       <div class="vstamp" style="color:#e6c478">${V('caseClosed')}</div>
@@ -6188,6 +6222,44 @@ boot();
 <style id="v16-hide-empty-bar">
 /* v16: الشريط الزجاجي الفاضي اللي كان بيظهر فوق عنوان اللعبة في القائمة الرئيسية */
 #tabs.gone, #tabs:empty { display: none !important; }
+</style>
+<style id="v53-settings">
+/* v53: صف الإعداد: العنوان وجنبه الزرار على اليمين، والشرح بياخد الشمال الفاضي */
+#stage .m6-list{gap:4px!important}
+#stage .m6-set{display:flex!important;align-items:center!important;gap:9px!important;padding:5px 12px!important;min-height:34px!important;border-radius:8px!important}
+#stage .m6-set>div{display:contents!important}
+#stage .m6-set>div>b{order:1;flex:0 0 auto;font-size:12.5px!important;color:#ecd9ac!important;font-weight:800!important;line-height:1.2!important}
+#stage .m6-set>.sw,#stage .m6-set>button,#stage .m6-set>input[type=range]{order:2;flex:0 0 auto}
+#stage .m6-set>.sw{font-size:11px!important;padding:4px 10px!important;min-width:66px!important}
+#stage .m6-set>input[type=range]{width:130px!important}
+#stage .m6-set>div>span{order:3;flex:1 1 auto;margin-left:auto;text-align:left;font-size:10px!important;color:#c3ad86!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage .m6-title{font-size:19px!important;margin:0 0 4px!important}
+#stage .m6-back{min-height:30px!important;font-size:11px!important}
+body.tft-settings #app>header,body.tft-settings #tabs{display:none!important}
+body.tft-settings #p9handle{display:none!important}
+#stage .m6-title{margin-top:0!important}
+#stage .m6.screen-in{padding-top:10px!important}
+#frame.m6on .m6{padding-top:10px!important}
+#stage .m6-list{gap:2px!important}
+#stage .m6-set{min-height:32px!important;padding:4px 12px!important}
+/* v57: اللون الأزرق الافتراضي بتاع المتصفح في السلايدر والـ focus والـ selection */
+:root{accent-color:#c9a86a}
+#stage input[type=range]{accent-color:#c9a86a!important;height:18px!important}
+#stage input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(90deg,#8d6f3e,#c9a86a)}
+#stage input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:#e8d3a6;border:1px solid #8d6f3e;box-shadow:0 1px 3px #0006}
+::selection{background:#c9a86a;color:#1a1206}
+:focus-visible{outline-color:#c9a86a!important}
+#stage .m6{padding-bottom:0!important;gap:3px!important}
+#stage .m6-back{margin:2px 0 0!important;min-height:26px!important;line-height:1.1!important}
+#stage .m6-set>div>span{line-height:1.35!important}
+#stage .m6-list{gap:0!important}
+#stage .m6-title{margin-bottom:2px!important}
+#stage .m6-back{min-height:24px!important;padding:2px 12px!important}
+#tftdiag{line-height:1.3!important;font-size:9.5px!important}
+#stage .m6{margin-bottom:0!important;height:auto!important;min-height:0!important}
+#stage .m6-list{margin-bottom:0!important}
+#stage .m6-list>*:last-child{margin-bottom:0!important}
+#stage{padding-bottom:0!important}
 </style>
 </body>
 </html>
@@ -6894,7 +6966,11 @@ boot();
       $('#c2end').onclick = () => {
         stt.done = true;
         state.result = state.result || {};
+        /* v27: اسم صح لوحده مش كفاية. لو الحكاية مش متماسكة في القاعة، المتهم بيخرج براءة. */
+        const rightPerson = !!(state.result.okSuspect && state.result.okEvidence && state.result.okMotive);
         state.result.court = { score: stt.score, total: lines.length, won: won };
+        state.result.acquitted = !won && rightPerson;
+        state.result.ok = !!won;   /* خسر القضية فعلاً لو المحكمة برّأته */
         save();
         go('verdict');
       };
@@ -8485,6 +8561,9 @@ CSS += `
   const IMGCACHE = {};
   function bakeSet(elems, M) {
     const RW = FW + M * 2;
+    /* v24: الخبزة بتتعمل مرة واحدة في الجلسة، مش كل مرة تدخل المكتب */
+    const key = M + '|' + FW + '|' + FH + '|' + elems.map(e => e.className).join(',') + '|' + (window.DESKROOM && window.DESKROOM.css ? window.DESKROOM.css.length : 0);
+    if (IMGCACHE[key]) return IMGCACHE[key];
     const html = elems.map(e => e.outerHTML).join('');
     const css = (window.DESKROOM.css || '') + '\n.rki>*{position:absolute;pointer-events:none}';
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + (RW * 2) + '" height="780" viewBox="0 0 ' + RW + ' 390">' +
@@ -8493,7 +8572,9 @@ CSS += `
       '<style>' + css + '</style>' +
       '<div class="rki" style="position:absolute;left:' + M + 'px;top:0;width:' + FW + 'px;height:390px">' + html + '</div>' +
       '</div></foreignObject></svg>';
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    const uri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    IMGCACHE[key] = uri;
+    return uri;
   }
   function layerImg(src, M, cls) {
     const img = new Image();
@@ -8634,7 +8715,10 @@ CSS += `
       <div id="d3held">${(window.DESKROOM && window.DESKROOM.mug) || ''}</div>
     </div>`;
     S.maxYaw = Math.max(0, planeW - FW);
-    S.yaw = Math.min(S.yaw, S.maxYaw);
+    /* v37: المكتب بيبدأ في نص مداه — قبل كده كان بيبدأ على الطرف، فالسحب في اتجاه
+       واحد بس هو اللي كان بيحرك، والتاني كان بيقف مكانه من أول بكسل */
+    if (!S.yawInit) { S.yaw = S.maxYaw / 2; S.yawInit = true; }
+    S.yaw = Math.max(0, Math.min(S.maxYaw, S.yaw));
     S.built = true;
     applyPlane();
     const appEl = $('#app'); if (appEl) appEl.style.setProperty('--panx', '0');
@@ -8680,7 +8764,15 @@ CSS += `
     setFree(S.free);
     setTimeout(() => { const w = $('#d3wrap'); if (w) w.classList.add('ready'); }, 60);
     if (S.raf) cancelAnimationFrame(S.raf);
-    S.raf = requestAnimationFrame(tick);
+    if (window.__TFT_HUB) { S.raf = 0; window.__TFT_HUB.add(tick); } else S.raf = requestAnimationFrame(tick);
+  }
+
+  /* v37: نفس الحساسية في الاتجاهين، ومطاطية صغيرة على الطرفين عشان الإيد تحس إنها وصلت */
+  function yawClamp(raw) {
+    const lim = S.maxYaw, over = Math.max(8, lim * 0.06);
+    if (raw < 0) return Math.max(-over, raw * 0.35);
+    if (raw > lim) return Math.min(lim + over, lim + (raw - lim) * 0.35);
+    return raw;
   }
 
   function applyPlane() {
@@ -8711,6 +8803,8 @@ CSS += `
       const rr = wrap.getBoundingClientRect();
       S.hand = ((e.clientX - rr.left) / (rr.width / FW)) < FW / 2 ? 'd3handL' : 'd3hand';
       pid = e.pointerId; S.drag = true; wrap.classList.add('moving'); S.sx = e.clientX; S.sy = e.clientY;
+      /* v36: القبضة على الصباع — كل حركة تفضل جاية على الأوضة حتى لو خرجت بره */
+      try { if (wrap.setPointerCapture) wrap.setPointerCapture(e.pointerId); } catch (err) {}
       S.y0 = S.yaw; S.vx = 0; S.last = e.clientX;
       const hand = $('#' + (S.hand || 'd3hand'));
       if (hand) { hand.style.setProperty('--hx', Math.max(20, Math.min(FW - 150, e.clientX - wrap.getBoundingClientRect().left - 60)) + 'px'); }
@@ -8723,33 +8817,41 @@ CSS += `
         hand.style.setProperty('--hx', Math.max(20, Math.min(FW - 150, lx - 60)) + 'px');
         hand.style.setProperty('--hr', (-6 + (lx - FW / 2) / 90).toFixed(1) + 'deg');
       }
-      if (!S.drag || e.pointerId !== pid) return;
+      /* v38: السحب حقيقة عن المؤشر نفسه (زرار مضغوط) مش علم مخزّن ممكن أي هاندلر يمسحه */
+      if (!(e.buttons & 1)) return;
+      /* v39: الدبسة مش سحب. بناخد أصل الحركة من أول موف، وبنبدأ نحرك بعد ٨ بكسل بس،
+         عشان اختيار غرض باللمس ما يزحلقش المكتب من تحت الصباع */
+      if (!S.sx_ok) { S.sx = e.clientX; S.sy = e.clientY; S.y0 = S.yaw; S.sx_ok = true; S.drag = false; }
+      var travel = Math.abs(e.clientX - S.sx) + Math.abs(e.clientY - S.sy);
+      if (!S.drag) { if (travel < 8) return; S.drag = true; }
       const dx = e.clientX - S.sx, dy = e.clientY - S.sy;
-      S.yaw = Math.max(0, Math.min(S.maxYaw, S.y0 - dx * 1.55));
+      S.yaw = yawClamp(S.y0 - dx * 1.55);
       S.vx = (e.clientX - S.last); S.last = e.clientX;
       applyPlane();
       /* شد لفوق = طلوع للسبورة */
       if (dy < -78) { S.drag = false; go('board'); }
     });
     const up = e => {
+      S.sx_ok = false;
       if (!S.drag) return;
       S.drag = false;
+      try { if (e && e.pointerId != null && wrap.releasePointerCapture && wrap.hasPointerCapture && wrap.hasPointerCapture(e.pointerId)) wrap.releasePointerCapture(e.pointerId); } catch (err) {}
       setTimeout(() => { const w = $('#d3wrap'); if (w) w.classList.remove('moving'); }, 220);
       /* قصور ذاتي */
       let v = -S.vx * 1.4;
       const glide = () => {
         if (Math.abs(v) < 0.4) return;
-        S.yaw = Math.max(0, Math.min(S.maxYaw, S.yaw + v));
+        S.yaw = yawClamp(S.yaw + v);
         v *= 0.92; applyPlane(); requestAnimationFrame(glide);
       };
       if (Math.abs(v) > 1) glide();
     };
     wrap.addEventListener('pointerup', up);
     wrap.addEventListener('pointercancel', up);
-    wrap.addEventListener('pointerleave', up);
+    /* v36: pointerleave مكانش المفروض يوقف السحب — الصباع اللي بتخرج بره الأوضة كانت بتقطع الحركة */
     /* عجلة/أسهم */
     wrap.addEventListener('wheel', e => {
-      S.yaw = Math.max(0, Math.min(S.maxYaw, S.yaw + (e.deltaY || e.deltaX) * 0.8));
+      S.yaw = yawClamp(S.yaw + (e.deltaY || e.deltaX) * 0.8);
       wrap.classList.add('moving');
       clearTimeout(S.wt); S.wt = setTimeout(() => wrap.classList.remove('moving'), 220);
       applyPlane(); e.preventDefault();
@@ -8762,7 +8864,7 @@ CSS += `
     S.raf = 0;
     const wrap = $('#d3wrap');
     if (!wrap || !document.body.contains(wrap)) return;
-    S.raf = requestAnimationFrame(tick);
+    if (!(window.__TFT_HUB && window.__TFT_HUB.has(tick))) S.raf = requestAnimationFrame(tick);
     if (S.drag) return;                       /* مفيش قياس أثناء تحريك الكاميرا */
     if (S.free) { if (S.obj) hideGaze(); return; }
     const now = ts || performance.now();
@@ -11378,21 +11480,29 @@ s100: 'خلاص، أنا هقول كل حاجة.'
   };
 
   /* 3) تحميل الصوت المسجّل قبل ما يحتاجه */
+  /* v40: كان بيعمل ٣٧٦ عنصر صوت كلهم preload=auto ويفك تشفير ٣٧٦ ملف MP3 بعد التحميل
+     بـ ١.٤ ثانية — على الموبايل ده دفعة فك تشفير و٣٧٦ عنصر ماسكين ذاكرة طول اللعبة.
+     دلوقتي بيسخّن عدد صغير وقت إن الجهاز فاضي، والباقي بيتفك وقت ما يتشغّل فعلاً. */
   setTimeout(function () {
-    try {
-      if (typeof VOICE_DATA !== 'undefined') {
-        Object.keys(VOICE_DATA).forEach(function (k) {
-          var a = new Audio(VOICE_DATA[k].d); a.preload = 'auto'; try { a.load(); } catch (e) {}
+    var warm = function () {
+      try {
+        if (typeof VOICE_DATA === 'undefined') return;
+        var keys = Object.keys(VOICE_DATA).slice(0, 6);
+        keys.forEach(function (k) {
+          try { var a = new Audio(VOICE_DATA[k].d); a.preload = 'metadata'; } catch (e) {}
         });
-      }
-    } catch (e) {}
-  }, 1400);
+      } catch (e) {}
+    };
+    try { if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 }); else warm(); } catch (e) { warm(); }
+  }, 2500);
 
   /* 4) خامات أخف على الموبايل والأجهزة الضعيفة */
-  var lite = false;
+  /* v41: مفتاحين مش مفتاح واحد. تقليل الحركة اختيار إتاحة — بيوقف الحركة ويسيب الشكل.
+     الجهاز الضعيف بس هو اللي بيشيل التأثيرات التقيلة. */
+  var lite = false, nomotion = false;
   try {
-    lite = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
-      (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    lite = !!(navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+    nomotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   } catch (e) {}
   var css = document.createElement('style');
   css.textContent = [
@@ -11406,11 +11516,18 @@ s100: 'خلاص، أنا هقول كل حاجة.'
     'body.tft-lite .d3-dust,body.tft-lite .d3-dof,body.tft-lite .grain,body.tft-lite .scan{display:none!important}',
     'body.tft-lite .endwrap:before{display:none!important}',
     'body.tft-lite #stage{transition-duration:.12s!important}',
-    'body.tft-lite .paper:hover{transform:none!important}'
+    'body.tft-lite .paper:hover{transform:none!important}',
+    'body.tft-nomotion #stage,body.tft-nomotion .d3-obj,body.tft-nomotion .d3-plane,body.tft-nomotion .d3-hand,body.tft-nomotion .d3-obj .paper{transition:none!important}',
+    'body.tft-nomotion #frame:before,body.tft-nomotion #frame:after{animation:none!important}',
+    'body.tft-nomotion .d3-plane{will-change:auto}'
   ].join('\n');
   document.head.appendChild(css);
   if (lite) { try { document.body.classList.add('tft-lite'); } catch (e) {} }
-  document.addEventListener('DOMContentLoaded', function () { if (lite) document.body.classList.add('tft-lite'); });
+  if (nomotion) { try { document.body.classList.add('tft-nomotion'); } catch (e) {} }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (lite) document.body.classList.add('tft-lite');
+    if (nomotion) document.body.classList.add('tft-nomotion');
+  });
 })();
 
 </script>
@@ -13912,12 +14029,21 @@ s100: 'خلاص، أنا هقول كل حاجة.'
 
   /* ---------------- الإعدادات ---------------- */
   function prefs() {
-    var p = { quality: 'mid', voices: 'on', music: 'on', fit: 1 };
+    /* v45: suggest و manual لازم يفضلوا في الإعدادات، وإلا setPrefs بيرميهم أول ما الصفحة تحمّل */
+    var p = { quality: 'mid', voices: 'on', music: 'on', fit: 1, suggest: null, manual: false };
     try { var r = localStorage.getItem('tft_prefs6-g'); if (r) { var o = JSON.parse(r); for (var k in o) if (k in p) p[k] = o[k]; } } catch (e) {}
     return p;
   }
   function setPrefs(p) {
-    try { localStorage.setItem('tft_prefs6-g', JSON.stringify(p)); } catch (e) {}
+    /* v46: دمج مع المخزّن بدل ما نستبدله — الشاشة بتكتب نسخة قديمة، فأي مفتاح اتكتب
+       في نفس اللحظة (زي manual) كان بيتمسح */
+    try {
+      var prev = {};
+      try { prev = JSON.parse(localStorage.getItem('tft_prefs6-g') || '{}') || {}; } catch (e) { prev = {}; }
+      for (var k in p) prev[k] = p[k];
+      p = prev;
+      localStorage.setItem('tft_prefs6-g', JSON.stringify(p));
+    } catch (e) {}
     var q = p.quality === 'low' ? 'low' : (p.quality === 'mid' ? 'mid' : 'high');
     document.body.classList.remove('tft-q-high', 'tft-q-mid', 'tft-q-low', 'tft-lite');
     document.body.classList.add('tft-q-' + q);
@@ -13928,6 +14054,38 @@ s100: 'خلاص، أنا هقول كل حاجة.'
     var fr = document.getElementById('frame');
     if (fr) fr.style.transform = (p.fit === 1 ? '' : 'scale(' + p.fit + ')');
   }
+  /* v48: تقرير الجهاز — بيعرض اللي الجهاز بيقوله واللي اللعبة قررته، عشان لقطة شاشة واحدة تكفي */
+  function diagText() {
+    var l1 = [], l2 = [], l3 = [];
+    try { l1.push('أنوية ' + (navigator.hardwareConcurrency || '?')); } catch (e) {}
+    try { l1.push('ذاكرة ' + (navigator.deviceMemory || '?')); } catch (e) {}
+    try { var p = JSON.parse(localStorage.getItem('tft_prefs6-g') || '{}') || {};
+      l1.push('اقتراح ' + (p.suggest || '—'));
+      l2.push('الجودة ' + (p.quality || '—'));
+      l2.push('اختيار اللاعب ' + (localStorage.getItem('tft_q_choice') === 'manual' ? 'أيوه' : 'لأ'));
+    } catch (e) {}
+    try { var st = window.__TFT_AUTOQ && window.__TFT_AUTOQ.state ? window.__TFT_AUTOQ.state() : null;
+      if (st) {
+        l3.push('المراقب ' + (st.demoted ? 'نزّل' : 'ما نزّلش'));
+        if (st.lastDrop) l3.push('آخر نزول p90 ' + st.lastDrop.p90 + ' نافذة ' + st.lastDrop.window);
+        else l3.push(st.interacted ? 'بيقس' : 'مستني أول لمسة');
+      }
+    } catch (e) {}
+    try { if (performance.memory) l3.push(Math.round(performance.memory.usedJSHeapSize / 1048576) + '/' + Math.round(performance.memory.jsHeapSizeLimit / 1048576) + ' م.ب'); } catch (e) {}
+    return [l1.join(' · '), l2.join(' · '), l3.join(' · ')].join('<br>');
+  }
+
+  /* v62: الاقتراح بيبان كسطر واحد قابل للضغط، بس لما يختلف عن اللي شغال */
+  function suggestRow() {
+    try {
+      var p = JSON.parse(localStorage.getItem('tft_prefs6-g') || '{}') || {};
+      if (!p.suggest || p.suggest === p.quality) return '';
+      var ar = { high: 'عالية', mid: 'متوسطة', low: 'منخفضة' };
+      return '<div class="m6-set"><div><b>مقترح للجهاز</b><span>جهازك ممكن يشيل ' + (ar[p.suggest] || p.suggest) + ' — دوس تطبّق</span></div>' +
+        '<button class="sw" id="tftapply">تطبيق</button></div>';
+    } catch (e) { return ''; }
+  }
+
   function settings() {
     injectCSS();
     var p = prefs(), s = stage(); if (!s) return;
@@ -13935,7 +14093,7 @@ s100: 'خلاص، أنا هقول كل حاجة.'
       return '<div class="m6-set"><div><b>' + title + '</b><span>' + sub + '</span></div>' +
         '<button class="sw' + (val === 'on' ? ' on' : '') + '" data-set="' + id + '">' + (val === 'on' ? 'مفتوح' : 'مقفول') + '</button></div>';
     }
-    s.innerHTML = '<div class="m6 screen-in"><div class="m6-sub">الإعدادات</div><h1 class="m6-title" style="font-size:22px">الإعدادات</h1>' +
+    s.innerHTML = '<div class="m6 screen-in"><h1 class="m6-title" style="font-size:22px">الإعدادات</h1>' +
       '<div class="m6-list">' +
       '<div class="m6-set"><div><b>' + t('set.quality') + '</b><span>' + (p.quality === 'low' ? T('أخف حاجة، أسرع أداء','Lightest, fastest') : p.quality === 'mid' ? T('توازن بين الشكل والسرعة','Balanced') : T('أعلى جودة رسم وتفاصيل','Highest detail')) + '</span></div>' +
         '<button class="sw" id="m6q">' + ({ low: 'منخفضة', mid: 'متوسطة', high: 'عالية' }[p.quality] || 'عالية') + '</button></div>' +
@@ -13944,7 +14102,8 @@ s100: 'خلاص، أنا هقول كل حاجة.'
       '<div class="m6-set"><div><b>مقاس الشاشة</b><span>كبّر أو صغّر اللعبة لحد ما تدخل الشاشة</span></div>' +
       '<input id="m6fit" type="range" min="80" max="115" step="5" value="' + Math.round(p.fit * 100) + '"></div>' +
       '<div class="m6-set"><div><b>اللغة</b><span>العربية</span></div>' +
-      '<b>عربي</b></div>' + '</div>' +
+      '<b>عربي</b></div>' +
+      '<div class="m6-set"><div style="width:100%"><b>الجهاز</b><span id="tftdiag" style="display:block;line-height:1.8;font-size:10.5px;color:#cbb693">' + diagText() + '</span></div></div>' + suggestRow() + '</div>' +
       '<button class="m6-back" data-m6back="1">رجوع</button></div>';
     Array.prototype.forEach.call(s.querySelectorAll('[data-set]'), function (b) {
       b.onclick = function () {
@@ -13953,6 +14112,16 @@ s100: 'خلاص، أنا هقول كل حاجة.'
         setPrefs(p); tap(); settings();
       };
     });
+    var ap = document.getElementById('tftapply');
+    if (ap) ap.onclick = function () {
+      try {
+        var p2 = prefs();
+        p2.quality = p2.suggest || p2.quality;
+        setPrefs(p2);
+        try { localStorage.setItem('tft_q_choice', 'manual'); } catch (e) {}
+      } catch (e) {}
+      tap(); settings();
+    };
     var qb = document.getElementById('m6q');
     if (qb) qb.onclick = function () {
       var order = ['high', 'mid', 'low'];
@@ -18423,23 +18592,12 @@ window.TFT_INV = {court:["inv_c0", "inv_c1", "inv_c2", "inv_c3", "inv_c4", "inv_
     var raw = localStorage.getItem('tft_prefs6-g');
     var p = raw ? JSON.parse(raw) : {};
     if (!p || typeof p !== 'object') p = {};
-    if (!p.quality) {
-      p.quality = tier;
-      localStorage.setItem('tft_prefs6-g', JSON.stringify(p));
-    }
+    /* v44: التخمين بيتخزن لوحده كاقتراح، ومش بيتكتب في خانة اختيار اللاعب. الافتراضي mid. */
+    if (!p.suggest) p.suggest = tier;
+    if (!p.quality) p.quality = 'mid';
+    localStorage.setItem('tft_prefs6-g', JSON.stringify(p));
   } catch (e) {}
-  {
-    setInterval(function () {
-      try {
-        var raw2 = localStorage.getItem('tft_prefs6-g');
-        var p2 = raw2 ? JSON.parse(raw2) : {};
-        if (p2 && p2.quality === 'low') {
-          if (!document.body.classList.contains('tft-lite')) document.body.classList.add('tft-lite');
-          document.body.classList.add('tft-q-low');
-        }
-      } catch (e) {}
-    }, 1200);
-  }
+  /* v44: الفاصل اللي كان بيعيد فرض كلاس low كل ١.٢ ثانية اتشال — الحالة بتتظبط وقت ما تتغير */
 
   function clearGhosts() {
     try {
@@ -20282,7 +20440,10 @@ wit_m.pressure.16	wit_m	4.32	أنا بقول اللي شفته، والباقي 
     'المتهم قال إن {record} بيثبت كلامه. الرد إيه؟',
     'إيه اللي بيفرّق بين المتهم وبين باقي الأسماء على المكتب؟',
     'إيه الدليل اللي مش بيقبل تفسير تاني؟',
-    'ليه الورق اللي مع المتهم مش كفاية؟'
+    'ليه الورق اللي مع المتهم مش كفاية؟',
+    'تقرير المعاينة في {room} — إيه اللي فيه اللي ميفسرهوش حد تاني؟',
+    'الأداة اللي في {room}، إيه اللي بيربطها بالمتهم مش بالوقت؟',
+    'بين {time} و{time2}، إيه اللي كان لازم يبان في {room} وملوش تفسير غير واحد؟'
   ];
   var CRIGHT = [
     '{decisiveFact}، وده مش بيسيب تفسير تاني.',
@@ -20995,12 +21156,20 @@ wit_m.pressure.16	wit_m	4.32	أنا بقول اللي شفته، والباقي 
     }
     var decisiveFact = S('{coat} + مقاس {shoe} + شعر {hair} في نفس النقطة');
     var court = [];
-    var qs = shuffle(r, D.CQ).slice(0, 4);
+    /* v32: القاعة بتسأل عن اللي في القضية فعلاً. سؤال الشاهد مش بيظهر في قضية مفيهاش شهود. */
+    var wmode = (((core.n || 0) % 4) + 4) % 4;
+    /* v33: سؤالين للشهود، كل واحد مبني على حقيقة شاهد مختلفة */
+    var witNeighbor = 'الجار اللي في الملف سمع الحركة في {room} بين {time} و{time2}. إيه اللي فيها اللي بيمسك المتهم؟';
+    var witWaiter = 'النادل شاف الطاولة فاضية في {place} في التوقيت ده. إيه اللي في كلامه اللي بيسقط حجة المتهم؟';
+    var pool = D.CQ.slice();
+    if (wmode !== 0) pool = pool.concat([witNeighbor]);
+    if (wmode === 3) pool = pool.concat([witWaiter]);
+    var qs = shuffle(r, pool).slice(0, 4);
     qs.forEach(function (qt, qi) {
       var q = S(qt, { name: C.name, place: C.alibi.place, time: clk(C.alibi.from), time2: clk(C.alibi.to), room: room, record: C.alibi.record });
       var right = S(pick(r, D.CRIGHT), { decisiveFact: decisiveFact, attr: 'الوصف', record: C.alibi.record, name: C.name, place: C.alibi.place });
-      var wrongs = shuffle(r, D.CWRO).slice(0, 3);
-      court.push(qa(q, right, wrongs, shuffle(r, D.CEXP).slice(0, 4)));
+      var wrongs = shuffle(r, D.CWRO).slice(0, 4);   /* v27: خمس اختيارات بدل أربعة */
+      court.push(qa(q, right, wrongs, shuffle(r, D.CEXP).slice(0, 5)));
     });
 
     /* ---------- الحكم ---------- */
@@ -21104,12 +21273,89 @@ wit_m.pressure.16	wit_m	4.32	أنا بقول اللي شفته، والباقي 
   var L = window.__GEN3LIB;
   var N = L.N;
 
+  /* v29: شكل القضية بيتغير حسب البذرة. الشهادات ممكن تغيب، والدليل القافل عمره ما بيغيب. */
+  var WITNESS_DOCS = ['neighbor_statement', 'waiter_statement'];
+  function pruneOptional(c) {
+    if (!c || !c.accusation || !c.accusation.solution) return c;
+    var mode = ((c.n || 0) % 4 + 4) % 4;          /* 0 = مفيش شهود، 1 = جار، 2 = نادل، 3 = الاتنين */
+    var drop = mode === 0 ? WITNESS_DOCS.slice() : mode === 1 ? ['neighbor_statement'] : mode === 2 ? ['waiter_statement'] : [];
+    var decisive = (c.accusation.solution.evidence || [])[0];
+    /* v30: ورق اختياري كمان ممكن يغيب، بنسبة محسوبة من البذرة، والدليل القافل مستحيل يغيب */
+    var AMBIENT_DOCS = ['bank_statement', 'rental_contract', 'will_doc', 'chat_log', 'employment_record', 'taxi_receipt', 'doorman_statement'];
+    var seedN = (c.n || 0) + 7;
+    var howMany = (seedN * 2654435761 >>> 0) % 4;      /* 0 إلى 3 ورقات */
+    var pool = AMBIENT_DOCS.filter(function (id) {
+      return id !== decisive && c.items.some(function (it) { return it.id === id; });
+    });
+    var seedRnd = function (i) { return ((seedN * (i + 3) * 1103515245) >>> 0) % 1000 / 1000; };
+    pool = pool.map(function (id, i) { return { id: id, k: seedRnd(i) }; })
+               .sort(function (a, b) { return a.k - b.k; })
+               .slice(0, howMany)
+               .map(function (x) { return x.id; });
+    drop = drop.concat(pool);
+    drop = drop.filter(function (id) { return id !== decisive && c.items.some(function (it) { return it.id === id; }); });
+    c.shape = { mode: mode, dropped: drop.slice(), witnesses: WITNESS_DOCS.length - drop.filter(function (id) { return WITNESS_DOCS.indexOf(id) >= 0; }).length, traces: pool.length };
+    if (!drop.length) return c;
+    c.items = c.items.filter(function (it) { return drop.indexOf(it.id) < 0; });
+    c.links = (c.links || []).filter(function (l) { return drop.indexOf(l.a) < 0 && drop.indexOf(l.b) < 0; });
+    c.threads = (c.threads || []).filter(function (t) { return drop.indexOf(t.a) < 0 && drop.indexOf(t.b) < 0; });
+    /* v33: القاعة بتعرض دليل موجود فعلاً في القضية، والدليل القافل عمره ما بيغيب */
+    try {
+      var A = c.accusation;
+      var dec = (A.solution.evidence || [])[0];
+      var have = {}; c.items.forEach(function (it) { have[it.id] = it; });
+      var old = {}; (A.evidence || []).forEach(function (o) { old[o.id] = o; });
+      var pickable = c.items.filter(function (it) {
+        return it.id !== dec && (it.kind === 'doc' || it.tab === 'docs') && have[it.id];
+      }).map(function (it) { return it.id; });
+      var seedv = ((c.n || 0) * 2654435761 >>> 0);
+      var order = function (id, i) { return ((seedv + i * 40503 + String(id).length * 7919) >>> 0) % 1000; };
+      pickable = pickable.map(function (id, i) { return { id: id, k: order(id, i) }; })
+                         .sort(function (a, b) { return a.k - b.k; })
+                         .map(function (x) { return x.id; });
+      var out = [];
+      if (have[dec]) out.push(old[dec] || { id: dec, label: have[dec].label || have[dec].title || dec, hint: have[dec].snip || '' });
+      pickable.forEach(function (id) {
+        if (out.length >= 6) return;
+        var it = have[id];
+        out.push(old[id] || { id: id, label: it.label || it.title || id, hint: it.snip || '' });
+      });
+      (A.evidence || []).forEach(function (o) {
+        if (out.length >= 6) return;
+        if (!have[o.id]) return;
+        if (out.some(function (x) { return x.id === o.id; })) return;
+        out.push(o);
+      });
+      var hasDec = out.some(function (o) { return o.id === dec; });
+      if (out.length === 6 && hasDec) {
+        /* v34: الترتيب الظاهر بيتلخبط من البذرة، فالدليل القافل مش أول السطر */
+        var sh = out.slice();
+        var sd = ((c.n || 0) * 2654435761) >>> 0;
+        var rr = function () { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; };
+        for (var qi = sh.length - 1; qi > 0; qi--) {
+          var qj = Math.floor(rr() * (qi + 1));
+          var qt = sh[qi]; sh[qi] = sh[qj]; sh[qj] = qt;
+        }
+        A.evidence = sh;
+        A.wrongEvidence = A.wrongEvidence || {};
+        out.forEach(function (o) {
+          if (o.id === dec) return;
+          if (!A.wrongEvidence[o.id]) A.wrongEvidence[o.id] = 'الدليل ده مش بيقفل القضية لوحده، ومحتاج حاجة تحطه في إيد المتهم.';
+        });
+        c.shape.evidenceOffered = out.map(function (o) { return o.id; });
+      }
+    } catch (e) {}
+    return c;
+  }
   function buildCase(n) {
     var core = window.__GEN3BUILD.build(n);
     core.n = n;
     var asm = window.__GEN3ASSEMBLE.assemble(core);
-    return window.__GEN3FINISH.finish(core, asm);
+    var c = window.__GEN3FINISH.finish(core, asm);
+    c.n = n;
+    return pruneOptional(c);
   }
+  try { window.__TFT_BUILDCASE = buildCase; } catch (e) {}
 
   /* ---------- تحقق كامل ---------- */
   function verify(n) {
@@ -23366,6 +23612,30 @@ try {
 
 </script>
 <script>window.__TFTP&&window.__TFTP(95,"ui")</script>
+<script id="v35-hub">
+/* ===== v35: حلقة فريم واحدة لكل اللعبة =====
+   قبل كده كان فيه تلات requestAnimationFrame شغالين مع بعض كل فريم
+   (قياس الإطار + الجودة الأوتوماتيك + مسح الأوضة). دلوقتي كلهم بيسجلوا هنا
+   وفيه requestAnimationFrame واحد بس في الفريم. */
+(function () {
+  "use strict";
+  if (window.__TFT_HUB) return;
+  var list = [], queued = false;
+  function step(t) {
+    queued = false;
+    var l = list.slice();
+    for (var i = 0; i < l.length; i++) { try { l[i](t); } catch (e) {} }
+    if (list.length) arm();
+  }
+  function arm() { if (queued) return; queued = true; try { requestAnimationFrame(step); } catch (e) { queued = false; setTimeout(arm, 200); } }
+  window.__TFT_HUB = {
+    add: function (fn) { if (list.indexOf(fn) < 0) list.push(fn); arm(); },
+    remove: function (fn) { var i = list.indexOf(fn); if (i >= 0) list.splice(i, 1); },
+    has: function (fn) { return list.indexOf(fn) >= 0; },
+    count: function () { return list.length; }
+  };
+})();
+</script>
 <script>
 /* =========================================================================
    V23 — قياس الإطار: يتنفّس مع ارتفاع الشاشة اللي بيتغيّر (شريط المتصفح)
@@ -23456,10 +23726,13 @@ try {
   }
   setInterval(tick, 250);
   /* فحص خفيف كل فريم: بيضمن إن الإطار يتبع أي تغيّر في الارتفاع فورًا */
-  (function raf() {
-    try { tick(); } catch (e) {}
-    try { requestAnimationFrame(raf); } catch (e) { setTimeout(raf, 300); }
-  })();
+  if (window.__TFT_HUB) { window.__TFT_HUB.add(function () { try { tick(); } catch (e) {} }); }
+  else {
+    (function raf() {
+      try { tick(); } catch (e) {}
+      try { requestAnimationFrame(raf); } catch (e) { setTimeout(raf, 300); }
+    })();
+  }
   try {
     W.addEventListener('resize', function () { setTimeout(fitFrame, 40); });
     W.addEventListener('orientationchange', function () { setTimeout(fitFrame, 240); });
@@ -24606,60 +24879,98 @@ body.tft-lite #stage{transition:none!important}
 </style>
 
 <script id="v21-autoq">
-/* ===== v21: تنزيل الجودة لوحده لو الجهاز مش قادر، من غير ما يعلّق ===== */
+/* ===== v21: تنزيل الجودة لوحده لو الجهاز مش قادر =====
+   v35: القرار بقى على بطء مستمر مش على قفزة واحدة، وبيقدر يرجع فوق لو الفريمات
+        اتحسنت، ومش بيرجع فوق لو الإعداد اختيار اللاعب. والإعداد بيتقري من الستوريدج
+        مرة واحدة وبيتخزن في الذاكرة بدل ما يتقري ٦٠ مرة في الثانية. */
 (function () {
-  'use strict';
-  var K = 'tft_prefs6-g';
-  var ORDER = ['high', 'mid', 'low'];
-  var frames = [], lastT = 0, badStreak = 0, demotions = 0, done = false, t0 = performance.now();
-  var manualAt = 0, lastQ = '';
+  "use strict";
+  var K = "tft_prefs6-g";
+  var ORDER = ["high", "mid", "low"];
+  var WIN = 90;          /* فريمات النافذة */
+  var HOT_WINS = 3;      /* تلات نوافذ وحشة ورا بعض = بطء مستمر (حوالي ٤.٥ ثانية) */
+  var CLEAN_WINS = 4;    /* أربع نوافذ نضيفة ورا بعض = نقدر نرجع فوق */
+  var MIN_HOLD = 8000;   /* أقل مدة على نفس الإعداد قبل أي تغيير */
+  var frames = [], lastT = 0, winStart = 0, badStreak = 0, cleanStreak = 0;
+  var t0 = performance.now(), appliedAt = t0, manualAt = 0, lastQ = "";
+  var qCache = null, demotedByMe = false, manual = false;
+  var interacted = false, warmUntil = 0, lastDrop = null, winIdx = 0;
+  var KC = "tft_q_choice";
+  try { manual = localStorage.getItem(KC) === "manual"; } catch (e) {}
   function read() { try { var r = localStorage.getItem(K); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
-  function storedQ() { var p = read(); return (p && p.quality) || 'mid'; }
+  function storedQ() { if (qCache) return qCache; var p = read(); qCache = (p && p.quality) || "mid"; return qCache; }
+  function dropQ() { qCache = null; }
+  try { window.addEventListener("storage", function (e) { if (!e || e.key === K || e.key === null) dropQ(); }); } catch (e) {}
+  /* v43: مش بنقيس الفريمات قبل أول لمسة. تحميل مستند ٣٢ ميجا مش حكم على اللعب. */
+  function wake() { if (!interacted) { interacted = true; warmUntil = performance.now() + 4000; frames = []; badStreak = 0; cleanStreak = 0; lastT = 0; } }
+  try {
+    ["pointerdown", "touchstart", "keydown", "wheel"].forEach(function (ev) { window.addEventListener(ev, wake, { capture: true, passive: true }); });
+    document.addEventListener("click", wake, { capture: true, passive: true });
+  } catch (e) {}
   function applyQ(q) {
-    var b = document.body;
-    if (!b) return;
-    b.classList.remove('tft-q-high', 'tft-q-mid', 'tft-q-low', 'tft-lite');
-    b.classList.add('tft-q-' + q);
-    if (q === 'low') b.classList.add('tft-lite');
+    var b = document.body; if (!b) return;
+    b.classList.remove("tft-q-high", "tft-q-mid", "tft-q-low", "tft-lite");
+    b.classList.add("tft-q-" + q);
+    if (q === "low") b.classList.add("tft-lite");
     window.TFT_Q = q;
+    qCache = q; appliedAt = performance.now();
     try { var p = read() || {}; p.quality = q; localStorage.setItem(K, JSON.stringify(p)); } catch (e) {}
   }
-  document.addEventListener('click', function (e) {
+  document.addEventListener("click", function (e) {
     var t = e.target;
-    if (t && t.id === 'm6q') { manualAt = Date.now(); badStreak = 0; demotions = 0; done = false; frames = []; lastQ = ''; }
+    if (t && t.id === "m6q") {
+      /* v42: اللاعب اختار بنفسه — الخلاصة مش بتغيّر اختياره تاني */
+      manual = true;
+      try { localStorage.setItem(KC, "manual"); } catch (e) {}
+      dropQ(); manualAt = Date.now(); demotedByMe = false;
+      badStreak = 0; cleanStreak = 0; frames = []; lastQ = "";
+    }
   }, true);
 
-  function loop(t) {
-    if (done) return;
-    try {
-      if (document.visibilityState === 'hidden') { lastT = 0; requestAnimationFrame(loop); return; }
-      if (!lastT) { lastT = t; requestAnimationFrame(loop); return; }
-      var dt = t - lastT; lastT = t;
-      var q = storedQ();
-      if (q !== lastQ) { lastQ = q; frames = []; badStreak = 0; }
-      if (dt > 0 && dt < 250 && t - t0 > 6000) frames.push(dt);
-      if (frames.length >= 90) {
-        var a = frames.slice().sort(function (x, y) { return x - y; });
-        var p90 = a[Math.floor(a.length * 0.9)] || 0;
-        var bad = a.filter(function (x) { return x > 34; }).length / a.length;
-        frames = [];
-        var hot = (p90 > 26 || bad > 0.2);
-        if (Date.now() - manualAt > 25000) {
-          if (hot) {
-            badStreak++;
-            var i = ORDER.indexOf(storedQ());
-            if (badStreak >= 2 && i >= 0 && i < ORDER.length - 1 && demotions < 2) {
-              applyQ(ORDER[i + 1]);
-              demotions++; badStreak = 0;
-              if (demotions >= 2) done = true;
-            }
-          } else { badStreak = 0; }
-        }
-      }
-    } catch (e) {}
-    try { requestAnimationFrame(loop); } catch (e) { setTimeout(function () { requestAnimationFrame(loop); }, 400); }
+  function frame(t) {
+    if (document.visibilityState === "hidden") { lastT = 0; frames = []; return; }
+    if (!lastT) { lastT = t; return; }
+    var dt = t - lastT; lastT = t;
+    if (!interacted || t < warmUntil) { frames = []; return; }
+    var q = storedQ();
+    if (q !== lastQ) { lastQ = q; frames = []; badStreak = 0; cleanStreak = 0; }
+    if (!winStart) winStart = t;
+    if (dt > 0 && t - t0 > 6000) frames.push(dt > 4000 ? 4000 : dt);
+    /* v35: النافذة بالوقت مش بعدد الفريمات — جهاز بيتلجم فريماته بتتعد بالثانية،
+       وكان قبل كده أي فريم أطول من ٢٥٠ مللي بيتشال من العينة فجهاز واقف عمره ما اتحسب */
+    if (t - winStart < 3000 && frames.length < WIN) return;
+    winStart = t;
+    if (frames.length < 4) { frames = []; return; }
+    var a = frames.slice().sort(function (x, y) { return x - y; });
+    var p90 = a[Math.floor(a.length * 0.9)] || 0;
+    var bad = a.filter(function (x) { return x > 34; }).length / a.length;
+    frames = [];
+    var hot = (p90 > 26 || bad > 0.2);
+    var smooth = (p90 < 18 && bad < 0.05);
+    if (hot) { badStreak++; cleanStreak = 0; }
+    else { badStreak = 0; cleanStreak += smooth ? 1 : 0; }
+    if (manual) return;
+    if (Date.now() - manualAt < 20000) return;
+    if (performance.now() - appliedAt < MIN_HOLD) return;
+    var i = ORDER.indexOf(storedQ());
+    if (i < 0) return;
+    if (badStreak >= HOT_WINS && i < ORDER.length - 1) {
+      winIdx++;
+      lastDrop = { p90: Math.round(p90), over34: Math.round(bad * 100) / 100, window: winIdx, from: ORDER[i], to: ORDER[i + 1], at: Math.round(t) };
+      applyQ(ORDER[i + 1]); demotedByMe = true; badStreak = 0; cleanStreak = 0;
+    } else if (demotedByMe && cleanStreak >= CLEAN_WINS && i > 0) {
+      applyQ(ORDER[i - 1]); if (i - 1 === ORDER.length - 1) demotedByMe = false;
+      cleanStreak = 0; badStreak = 0;
+    }
   }
-  try { requestAnimationFrame(loop); } catch (e) {}
+  try { window.__TFT_AUTOQ = { frame: frame, state: function () { return { frames: frames.length, badStreak: badStreak, cleanStreak: cleanStreak, q: storedQ(), demoted: demotedByMe, manual: manual, interacted: interacted, warmUntil: Math.round(warmUntil), lastDrop: lastDrop, appliedAt: Math.round(appliedAt) }; } }; } catch (e) {}
+  if (window.__TFT_HUB) window.__TFT_HUB.add(frame);
+  else {
+    (function raf(t) {
+      try { frame(t || performance.now()); } catch (e) {}
+      try { requestAnimationFrame(raf); } catch (e) { setTimeout(raf, 300); }
+    })();
+  }
 })();
 </script>
 
