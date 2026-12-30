@@ -37,12 +37,9 @@
    "cover": "https://akrvex.github.io/assets/r19-s1-snow.webp",
    "hero": "https://akrvex.github.io/assets/racing.webp",
    "screenshots": [
-    "https://akrvex.github.io/assets/r19-s1-snow.webp",
-    "https://akrvex.github.io/assets/r19-s2-storm.webp",
-    "https://akrvex.github.io/assets/r19-s3-night.webp",
-    "https://akrvex.github.io/assets/r19-s4-hot.webp",
-    "https://akrvex.github.io/assets/r19-s5-sunny.webp",
-    "https://akrvex.github.io/assets/r19-s6-podium.webp"
+    "https://akrvex.github.io/assets/r203-s1-garage.webp",
+    "https://akrvex.github.io/assets/r203-s2-day.webp",
+    "https://akrvex.github.io/assets/r203-s3-night.webp"
    ],
    "play": {
     "url": "https://akrvex.github.io/AKRVEXRacing-2.0.3.html",

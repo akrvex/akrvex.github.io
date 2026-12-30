@@ -394,6 +394,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 46px;color:var(--muted);f
 .gal figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
 .gal img{width:100%;height:auto;aspect-ratio:900/416;object-fit:cover;display:block;background:#0b0f12}
 .gal.g169 img{aspect-ratio:16/9}
+.gal.g915 img{aspect-ratio:915/412}
+.gal-note{margin:0;border:1px dashed var(--line);border-radius:14px;padding:16px 18px;font-size:12.5px;line-height:1.6;color:var(--muted);display:flex;align-items:center;background:rgba(255,255,255,.015)}
 .gal figcaption{padding:9px 12px 10px;font-size:12.5px;line-height:1.45;color:var(--muted)}
 @media(max-width:640px){
   .gal{grid-template-columns:1fr}
@@ -1406,14 +1408,12 @@ html[lang="ar"] .f2-col h2{letter-spacing:.02em;font-size:12.5px}
       <div class="gal-wrap rv" style="margin-top:26px">
         <div class="eyebrow" data-i18n="gal.eyebrow">من جوه اللعبة</div>
         <h2 class="gal-h" data-i18n="gal.title">اللعبة شكلها إيه فعلاً</h2>
-        <div class="gal">
-                    <figure><img src="assets/r19-s1-snow.webp" width="854" height="400" alt="Snow falling on the circuit" loading="lazy" decoding="async"><figcaption data-i18n="racing.g1">التلج بينزل على الحلبة والأرض بقت باهتة، والسماء لون الغروب.</figcaption></figure>
-                    <figure><img src="assets/r19-s2-storm.webp" width="854" height="400" alt="The thunderstorm" loading="lazy" decoding="async"><figcaption data-i18n="racing.g2">العاصفة الرعدية: مطر غزير والدنيا أغمق، والرؤية قلت.</figcaption></figure>
-                    <figure><img src="assets/r19-s3-night.webp" width="854" height="400" alt="Rain at night in the city" loading="lazy" decoding="async"><figcaption data-i18n="racing.g3">مطر بالليل في المدينة: الأسفلت مبلول وبيعكس النيون.</figcaption></figure>
-                    <figure><img src="assets/r19-s4-hot.webp" width="854" height="400" alt="A hot day" loading="lazy" decoding="async"><figcaption data-i18n="racing.g4">يوم حر: نور قوي وهوا بيتلألأ فوق الأسفلت.</figcaption></figure>
-                    <figure><img src="assets/r19-s5-sunny.webp" width="854" height="400" alt="A sunny morning" loading="lazy" decoding="async"><figcaption data-i18n="racing.g5">الصبح الشمسي: سماء صافية وحلبة نضيفة.</figcaption></figure>
-                    <figure><img src="assets/r19-s6-podium.webp" width="854" height="400" alt="The podium ceremony" loading="lazy" decoding="async"><figcaption data-i18n="racing.g6">الاحتفال بعد السباق: تلات لوحات، والعربيات التلاتة على المنصة، والكأس جنب الأول.</figcaption></figure>
-        </div>
+        <div class="gal g915">
+                    <figure><img src="assets/r203-s1-garage.webp" width="915" height="412" alt="The garage, the car side-on under the pendant lamp" loading="lazy" decoding="async"><figcaption data-i18n="racing.g1">المرآب: العربية بجنب تحت اللمبة المعلّقة، وعلى اليمين بياناتها — الرصيد 12,000 والسرعة القصوى والتحكم والتماسك — وأزرار خلفي وجانبي وتلات تربع.</figcaption></figure>
+                    <figure><img src="assets/r203-s2-day.webp" width="915" height="412" alt="A daytime race from the chase camera" loading="lazy" decoding="async"><figcaption data-i18n="racing.g2">سباق بالنهار من كاميرا الملاحقة: المنافسين قدامك على الطريق، والرصيف الملوّن والأشجار والبوابة فوقيهم، ولوحة المركز على اليمين (4/4) واللفة 1/3.</figcaption></figure>
+                    <figure><img src="assets/r203-s3-night.webp" width="915" height="412" alt="The night race close behind the car" loading="lazy" decoding="async"><figcaption data-i18n="racing.g3">سباق بالليل قريب من العربية: أسفلت مبلول شايل الضوء، ولمعة حمرا على الرفرف الخلفي، والزجاج بيبان من وراه الكابينة. شارة NIGHT فوق، والمركز 4/4.</figcaption></figure>
+                    <p class="gal-note" data-i18n="racing.gnote">التلات صور دول متصوّرين من غير كارت شاشة (GPU). الشكل والألوان والواجهة بتاعت البناء نفسه، لكن الحدّة وعدّاد الفريمات في الركن مش اللي الموبايل بيظهره.</p>
+        
       </div>
 
       <div class="gbody">
@@ -2978,12 +2978,13 @@ var R={
 "racing.fact3": "أنواع سباق",
 "racing.fact4": "شكل عربية",
 "racing.note": "شغالة في المتصفح على الموبايل والكمبيوتر بالعرض، والتحكم لمس. أو نزّل الـAPK وثبته على أندرويد.",
-"racing.g1": "حلبة Akrvex: الحيطة والأعمدة والبوكسات، والعربية في نص الطريق والمنافسين حوالين.",
-"racing.g2": "طريق الصحرا: أسفلت طويل ورمل على الجناب، والعربية في الرابعة.",
-"racing.g3": "مدينة الليل: نيون على المباني، والعربية على الأسفلت اللي تحت النور.",
+"racing.g1": "المرآب: العربية بجنب تحت اللمبة المعلّقة، وعلى اليمين بياناتها — الرصيد 12,000 والسرعة القصوى والتحكم والتماسك — وأزرار خلفي وجانبي وتلات تربع.",
+"racing.g2": "سباق بالنهار من كاميرا الملاحقة: المنافسين قدامك على الطريق، والرصيف الملوّن والأشجار والبوابة فوقيهم، ولوحة المركز على اليمين (4/4) واللفة 1/3.",
+"racing.g3": "سباق بالليل قريب من العربية: أسفلت مبلول شايل الضوء، ولمعة حمرا على الرفرف الخلفي، والزجاج بيبان من وراه الكابينة. شارة NIGHT فوق، والمركز 4/4.",
 "racing.g4": "المدينة الحديثة: شوارع ومباني، والخط الأبيض اللي بيقسّم الطريق.",
 "racing.g5": "الطريق الساحلي: البحر على ناحية والصخر على الناحية التانية، والحاجز الأبيض على طول.",
 "racing.g6": "طرق الجبل: منحدرات وملفات، والمنافسين ورا العربية على طول الطريق.",
+"racing.gnote": "التلات صور دول متصوّرين من غير كارت شاشة (GPU). الشكل والألوان والواجهة بتاعت البناء نفسه، لكن الحدّة وعدّاد الفريمات في الركن مش اللي الموبايل بيظهره.",
 "modes.racing": "كارير من خمس بطولات، أو سباق حر: تختار العالم ونوع السباق وعدد اللفات والصعوبة وعدد المنافسين.",
 "req.racing": "أندرويد 5.0 أو أحدث (minSdk 21)، ومساحة كفاية لتنزيل الملف وتثبيته. اللعبة بتشتغل كتطبيق، والتحكم باللمس.",
 "rate.q.racing": "إيه رأيك في AKRVEX RACING؟",
@@ -3019,12 +3020,13 @@ var R={
 "racing.fact3": "race types",
 "racing.fact4": "body styles",
 "racing.note": "Runs in the browser on a phone or a computer, in landscape, with touch controls. Or download the APK and install it on Android.",
-"racing.g1": "The Akrvex circuit: pit wall, gantry legs and the car down the middle with the pack around it.",
-"racing.g2": "The desert highway: long asphalt, sand on both sides, the car running fourth.",
-"racing.g3": "Night city: neon on the buildings and the car on the lit asphalt.",
+"racing.g1": "The garage: the car side-on under the pendant lamp, with its figures on the right — the 12,000 balance, top speed, steering and grip — and the back, side and three-quarter view buttons.",
+"racing.g2": "A daytime race from the chase camera: the pack ahead on the road, the kerbs, the trees and the start gantry above them, with the position tower on the right (4/4) and lap 1/3.",
+"racing.g3": "The night race close behind the car: wet tarmac carrying the light, a red highlight along the rear quarter, and the glass showing the cabin behind it. The NIGHT badge sits above, position 4/4.",
 "racing.g4": "The modern city: streets and towers, and the white line splitting the road.",
 "racing.g5": "The coastal road: sea on one side, rock on the other, the white barrier running alongside.",
 "racing.g6": "Mountain roads: climbs and corners, with the pack behind you the whole way.",
+"racing.gnote": "These three are captured without a GPU. The geometry, the colour and the HUD are the build's own; the sharpness, and the frame counter in the corner, are not what a phone shows.",
 "modes.racing": "A career of five championships, or a free race: pick the world, the race type, the laps, the difficulty and how many rivals.",
 "req.racing": "Android 5.0 or newer (minSdk 21), and enough space to download and install the file. It runs as an app, with touch controls.",
 "rate.q.racing": "What do you think of AKRVEX RACING?",
@@ -3060,12 +3062,13 @@ var R={
 "racing.fact3": "types de course",
 "racing.fact4": "styles de carrosserie",
 "racing.note": "Tourne dans le navigateur sur téléphone ou ordinateur, en paysage, avec commandes tactiles. Ou téléchargez l'APK et installez-le sur Android.",
-"racing.g1": "Le circuit Akrvex : mur des stands, portiques et la voiture au milieu de la piste, le peloton autour.",
-"racing.g2": "La route du désert : long bitume, sable des deux côtés, la voiture quatrième.",
-"racing.g3": "La ville de nuit : néons sur les immeubles et la voiture sur l'asphalte éclairé.",
+"racing.g1": "Le garage : la voiture de profil sous la lampe suspendue, ses chiffres à droite — le solde de 12 000, la vitesse max, la direction et l'adhérence — et les boutons arrière, profil et trois quarts.",
+"racing.g2": "Une course de jour depuis la caméra de poursuite : le peloton devant, les vibreurs, les arbres et le portique au-dessus, avec la tour des positions à droite (4/4) et le tour 1/3.",
+"racing.g3": "La course de nuit au plus près de la voiture : l'asphalte mouillé qui prend la lumière, un reflet rouge sur l'aile arrière, et la vitre qui laisse voir l'habitacle. Le badge NIGHT au-dessus, position 4/4.",
 "racing.g4": "La ville moderne : rues et tours, et la ligne blanche qui coupe la route.",
 "racing.g5": "La route côtière : la mer d'un côté, la roche de l'autre, la barrière blanche tout du long.",
 "racing.g6": "Les routes de montagne : montées et virages, avec le peloton derrière vous.",
+"racing.gnote": "Ces trois images sont capturées sans GPU. La géométrie, la couleur et l'interface sont celles de la version ; la netteté, et le compteur d'images dans le coin, ne sont pas ce qu'un téléphone affiche.",
 "modes.racing": "Une carrière de cinq championnats, ou une course libre : choisissez le monde, le type de course, les tours, la difficulté et le nombre de rivaux.",
 "req.racing": "Android 5.0 ou plus récent (minSdk 21), et assez d'espace pour télécharger et installer le fichier. Le jeu tourne comme une application, avec des commandes tactiles.",
 "rate.q.racing": "Que pensez-vous d'AKRVEX RACING ?",
@@ -3101,12 +3104,13 @@ var R={
 "racing.fact3": "tipos de carrera",
 "racing.fact4": "estilos de carrocería",
 "racing.note": "Funciona en el navegador en móvil u ordenador, en horizontal, con controles táctiles. O descarga el APK y lo instalas en Android.",
-"racing.g1": "El circuito Akrvex: muro de boxes, pórticos y el coche en medio de la pista con el grupo alrededor.",
-"racing.g2": "La carretera del desierto: asfalto largo, arena a los lados, el coche cuarto.",
-"racing.g3": "La ciudad de noche: neón en los edificios y el coche sobre el asfalto iluminado.",
+"racing.g1": "El garaje: el coche de perfil bajo la lámpara colgante, sus cifras a la derecha — el saldo de 12.000, la velocidad punta, la dirección y el agarre — y los botones de vista trasera, lateral y tres cuartos.",
+"racing.g2": "Una carrera de día desde la cámara de persecución: el grupo delante en la pista, los bordillos, los árboles y el pórtico de salida encima, con la torre de posiciones a la derecha (4/4) y la vuelta 1/3.",
+"racing.g3": "La carrera de noche pegado al coche: el asfalto mojado recogiendo la luz, un brillo rojo en el cuarto trasero y el cristal dejando ver el habitáculo. La insignia NIGHT arriba, posición 4/4.",
 "racing.g4": "La ciudad moderna: calles y torres, y la línea blanca que parte la carretera.",
 "racing.g5": "La carretera de la costa: mar a un lado, roca al otro, la barrera blanca en todo el trayecto.",
 "racing.g6": "Carreteras de montaña: subidas y curvas, con el grupo detrás todo el camino.",
+"racing.gnote": "Estas tres imágenes están capturadas sin GPU. La geometría, el color y la interfaz son de la versión; la nitidez, y el contador de fotogramas de la esquina, no son lo que muestra un teléfono.",
 "modes.racing": "Una carrera de cinco campeonatos, o una carrera libre: elige el mundo, el tipo de carrera, las vueltas, la dificultad y cuántos rivales.",
 "req.racing": "Android 5.0 o superior (minSdk 21), y espacio suficiente para descargar e instalar el archivo. Se ejecuta como una aplicación, con controles táctiles.",
 "rate.q.racing": "¿Qué te parece AKRVEX RACING?",
@@ -3121,36 +3125,40 @@ for(var l in R){if(!I18N[l])I18N[l]={};for(var k in R[l])I18N[l][k]=R[l][k]}
 (function(){
 var G={
 "ar": {
-"racing.g1": "التلج بينزل على الحلبة والأرض بقت باهتة، والسماء لون الغروب.",
-"racing.g2": "العاصفة الرعدية: مطر غزير والدنيا أغمق، والرؤية قلت.",
-"racing.g3": "مطر بالليل في المدينة: الأسفلت مبلول وبيعكس النيون.",
+"racing.g1": "المرآب: العربية بجنب تحت اللمبة المعلّقة، وعلى اليمين بياناتها — الرصيد 12,000 والسرعة القصوى والتحكم والتماسك — وأزرار خلفي وجانبي وتلات تربع.",
+"racing.g2": "سباق بالنهار من كاميرا الملاحقة: المنافسين قدامك على الطريق، والرصيف الملوّن والأشجار والبوابة فوقيهم، ولوحة المركز على اليمين (4/4) واللفة 1/3.",
+"racing.g3": "سباق بالليل قريب من العربية: أسفلت مبلول شايل الضوء، ولمعة حمرا على الرفرف الخلفي، والزجاج بيبان من وراه الكابينة. شارة NIGHT فوق، والمركز 4/4.",
 "racing.g4": "يوم حر: نور قوي وهوا بيتلألأ فوق الأسفلت.",
 "racing.g5": "الصبح الشمسي: سماء صافية وحلبة نضيفة.",
-"racing.g6": "الاحتفال بعد السباق: تلات لوحات، والعربيات التلاتة على المنصة، والكأس جنب الأول."
+"racing.g6": "الاحتفال بعد السباق: تلات لوحات، والعربيات التلاتة على المنصة، والكأس جنب الأول.",
+"racing.gnote": "التلات صور دول متصوّرين من غير كارت شاشة (GPU). الشكل والألوان والواجهة بتاعت البناء نفسه، لكن الحدّة وعدّاد الفريمات في الركن مش اللي الموبايل بيظهره."
 },
 "en": {
-"racing.g1": "Snow falling on the circuit: the ground goes pale and the sky is the colour of sunset.",
-"racing.g2": "The thunderstorm: heavy rain, a darker world and much less to see ahead.",
-"racing.g3": "Rain at night in the city: wet asphalt, reflecting the neon.",
+"racing.g1": "The garage: the car side-on under the pendant lamp, with its figures on the right — the 12,000 balance, top speed, steering and grip — and the back, side and three-quarter view buttons.",
+"racing.g2": "A daytime race from the chase camera: the pack ahead on the road, the kerbs, the trees and the start gantry above them, with the position tower on the right (4/4) and lap 1/3.",
+"racing.g3": "The night race close behind the car: wet tarmac carrying the light, a red highlight along the rear quarter, and the glass showing the cabin behind it. The NIGHT badge sits above, position 4/4.",
 "racing.g4": "A hot day: hard light and the air shimmering over the tarmac.",
 "racing.g5": "A sunny morning: clear sky, clean track.",
-"racing.g6": "The ceremony after the race: three boards, all three cars on the podium, and the cup beside the winner."
+"racing.g6": "The ceremony after the race: three boards, all three cars on the podium, and the cup beside the winner.",
+"racing.gnote": "These three are captured without a GPU. The geometry, the colour and the HUD are the build's own; the sharpness, and the frame counter in the corner, are not what a phone shows."
 },
 "fr": {
-"racing.g1": "La neige tombe sur le circuit : le sol pâlit et le ciel prend la couleur du couchant.",
-"racing.g2": "L'orage : pluie dense, un monde plus sombre et bien moins de visibilité.",
-"racing.g3": "La pluie de nuit en ville : l'asphalte mouillé renvoie les néons.",
+"racing.g1": "Le garage : la voiture de profil sous la lampe suspendue, ses chiffres à droite — le solde de 12 000, la vitesse max, la direction et l'adhérence — et les boutons arrière, profil et trois quarts.",
+"racing.g2": "Une course de jour depuis la caméra de poursuite : le peloton devant, les vibreurs, les arbres et le portique au-dessus, avec la tour des positions à droite (4/4) et le tour 1/3.",
+"racing.g3": "La course de nuit au plus près de la voiture : l'asphalte mouillé qui prend la lumière, un reflet rouge sur l'aile arrière, et la vitre qui laisse voir l'habitacle. Le badge NIGHT au-dessus, position 4/4.",
 "racing.g4": "Une journée de chaleur : lumière dure et air qui tremble au-dessus du bitume.",
 "racing.g5": "Un matin ensoleillé : ciel dégagé, piste propre.",
-"racing.g6": "La cérémonie d'après-course : trois panneaux, les trois voitures sur le podium et la coupe à côté du vainqueur."
+"racing.g6": "La cérémonie d'après-course : trois panneaux, les trois voitures sur le podium et la coupe à côté du vainqueur.",
+"racing.gnote": "Ces trois images sont capturées sans GPU. La géométrie, la couleur et l'interface sont celles de la version ; la netteté, et le compteur d'images dans le coin, ne sont pas ce qu'un téléphone affiche."
 },
 "es": {
-"racing.g1": "Nieve sobre el circuito: el suelo se vuelve pálido y el cielo toma el color del atardecer.",
-"racing.g2": "La tormenta: lluvia densa, un mundo más oscuro y mucha menos visibilidad.",
-"racing.g3": "Lluvia de noche en la ciudad: asfalto mojado que devuelve el neón.",
+"racing.g1": "El garaje: el coche de perfil bajo la lámpara colgante, sus cifras a la derecha — el saldo de 12.000, la velocidad punta, la dirección y el agarre — y los botones de vista trasera, lateral y tres cuartos.",
+"racing.g2": "Una carrera de día desde la cámara de persecución: el grupo delante en la pista, los bordillos, los árboles y el pórtico de salida encima, con la torre de posiciones a la derecha (4/4) y la vuelta 1/3.",
+"racing.g3": "La carrera de noche pegado al coche: el asfalto mojado recogiendo la luz, un brillo rojo en el cuarto trasero y el cristal dejando ver el habitáculo. La insignia NIGHT arriba, posición 4/4.",
 "racing.g4": "Un día de calor: luz dura y el aire temblando sobre el asfalto.",
 "racing.g5": "Una mañana soleada: cielo limpio, pista limpia.",
-"racing.g6": "La ceremonia tras la carrera: tres paneles, los tres coches en el podio y la copa junto al ganador."
+"racing.g6": "La ceremonia tras la carrera: tres paneles, los tres coches en el podio y la copa junto al ganador.",
+"racing.gnote": "Estas tres imágenes están capturadas sin GPU. La geometría, el color y la interfaz son de la versión; la nitidez, y el contador de fotogramas de la esquina, no son lo que muestra un teléfono."
 }
 };
 for(var l in G){if(!I18N[l])I18N[l]={};for(var k in G[l])I18N[l][k]=G[l][k]}
