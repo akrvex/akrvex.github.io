@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated": "2026-12-30T10:18:00+02:00",
+ "generated": "2026-12-31T18:40:00+02:00",
  "studio": {
   "name": "Akrvex Games Studio",
   "site": "https://akrvex.github.io/"
@@ -33,30 +33,37 @@
    "aboutEn": "AKRVEX RACING is a 3D racing game in one file: it runs in the browser on your phone or computer, or from the APK, offline. Real 3D cars, a chase camera or a camera inside the car, and six worlds: the Akrvex circuit, the desert highway, night city, the modern city, the coastal road and the mountain roads. There is a career of five championships, from the Rookie Championship to the AKRVEX Masters, and a free race where you pick the world, the race type and the laps. Five race types: Circuit, Sprint, Time Trial, Elimination and Drift. And the garage: buy a car, upgrade the engine, the tyres and the nitro, and change the paint, the finish, the windows, the lights, the decals, the wheels, the spoiler and the body kit.",
    "aboutRu": "AKRVEX RACING — 3D-гонки в одном файле: играют в браузере на телефоне или компьютере или из APK, без интернета. Настоящие 3D-машины, камера сзади или из салона, и шесть миров: трасса Akrvex, пустынное шоссе, ночной город, современный город, прибрежная дорога и горные серпантины. Есть карьера из пяти чемпионатов, от Rookie Championship до AKRVEX Masters, и свободная гонка, где выбираешь мир, тип гонки и число кругов. Пять типов гонок: кольцо, спринт, гонка на время, выбывание и дрифт. И гараж: купить машину, прокачать двигатель, шины и нитро, поменять краску, покрытие, стёкла, свет, наклейки, диски, спойлер и обвес.",
    "package": "com.akrvex.racing",
-   "versionName": "2.0.3",
-   "versionCode": 26,
-   "releasedAt": "2026-12-30",
+   "versionName": "2.0.7",
+   "versionCode": 30,
+   "releasedAt": "2026-12-31",
    "icon": "https://akrvex.github.io/assets/store/icons/racing.png",
-   "cover": "https://akrvex.github.io/assets/r19-s1-snow.webp",
-   "hero": "https://akrvex.github.io/assets/racing.webp",
+   "cover": "https://akrvex.github.io/assets/racing-cover-2.0.7.webp",
+   "hero": "https://akrvex.github.io/assets/racing-cover-2.0.7.webp",
    "screenshots": [
-    "https://akrvex.github.io/assets/r203-s1-garage.webp",
-    "https://akrvex.github.io/assets/r203-s2-day.webp",
-    "https://akrvex.github.io/assets/r203-s3-night.webp"
+    "https://akrvex.github.io/assets/r207-s3-night.webp"
    ],
    "play": {
-    "url": "https://akrvex.github.io/AKRVEXRacing-2.0.3.html",
-    "sizeBytes": 4613183,
-    "sha256": "4fe11a5f43afa318d60d16ca454b35bd8c9163b8b0b435b6a3f4ba58b02100b5",
+    "url": "https://akrvex.github.io/play/racing-2.0.7/index.html",
+    "sizeBytes": 7730093,
+    "sha256": "ccc8f23d527d0dd98032d11cb29199b917f8c4d7cc737519cfca0121adce49ab",
     "format": "html"
    },
    "apk": {
-    "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v52/AKRVEXRacing-2.0.3.apk",
-    "sizeBytes": 2101860,
-    "sha256": "4153953e50d61a4ee94cab7d40f6e3b8446bacf80562819631dd8b67e5cc129a",
-    "md5": "abde62435119fbe94dacf241ac4f5966"
+    "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v53/AKRVEXRacing-2.0.7.apk",
+    "sizeBytes": 5207742,
+    "sha256": "fcff8cb477ca851bdebb6b48eb4e5a1059911a678b26a0052384d2b93ba15fce",
+    "md5": "16a83211aeaf611e02d2b0bd5d553c11"
    },
    "changelog": [
+    {
+     "version": "2.0.7",
+     "date": "2026-12-31",
+     "noteAr": "1. إصلاح: السباق مبقاش يقف على شاشة التجهيز\n2. الموسيقى بقت شغالة\n3. شاشة الخريطة بقت تقولك إنها بتجهز أول مرة\n4. الأداء: الخريطة بترسم اللي قدامك بس",
+     "noteEn": "1. Fixed: the race no longer stalls on the loading card\n2. Music now plays\n3. The map card now tells you it is preparing the map for the first time\n4. Performance: only what the car can see is drawn",
+     "noteFr": "1. Corrigé : la course ne se bloque plus sur la carte de chargement\n2. La musique fonctionne maintenant\n3. La carte de la map indique maintenant qu'elle prépare la map pour la première fois\n4. Performances : seul ce que la voiture peut voir est dessiné",
+     "noteEs": "1. Corregido: la carrera ya no se queda parada en la tarjeta de carga\n2. La música ya suena\n3. La tarjeta del mapa ahora te dice que está preparando el mapa por primera vez\n4. Rendimiento: solo se dibuja lo que el coche puede ver",
+     "noteRu": "1. Исправлено: гонка больше не зависает на экране загрузки\n2. Музыка теперь играет\n3. Карточка карты теперь говорит, что карта готовится впервые\n4. Производительность: рисуется только то, что видит машина"
+    },
     {
      "version": "2.0.3",
      "date": "2026-12-30",
@@ -166,12 +173,28 @@
      "noteRu": "Стена боксов, которая пропала на трассе, снова видна, тормозные щиты и их опоры вернулись на линию отбойника, здания стоят у отбойника, а не у края дороги, и флаг, стоявший в середине каждой карты, убран. Номер версии в информации о приложении теперь читается 1.8, а не 1.6."
     }
    ],
-   "whatsNewAr": "1. إطار السباق كان يُرسم بلا منحنى لوني وبلا ترميز sRGB إطلاقًا. أُصلح، وهو معظم سبب الصورة الباهتة والطلاء الذي يشبه البلاستيك.\n2. الـcomposer يُرسم الآن بمقاس المخزن، فصار إعداد الدقة يكلّف ما يقول.\n3. الأسطح الرقيقة تُرسم مرة واحدة لا مرتين: 116 تحديثًا زائدًا للمادة في الإطار صار صفرًا.\n4. السماء تُبنى مرة وتُعاد، بدل أن تُبنى من جديد عند كل تغيير خريطة، فزال نحو أربع ثوانٍ من التوقف عند كل تحميل.\n5. طلاء السيارة وزجاجها يرتبطان ببيئة واحدة ويبقيان، فلم يعد الزجاج يعكس غرفة لم تبقَ.\n6. الإضاءة (bloom) كانت تغطي 99.87% من الإطار وصارت 5.80%، والعمق من 16 بت إلى 24 بت.\n7. الصوت: زمن الاستجابة يُختار من الجهاز وعدد الأصوات مقيّد.\n8. إعدادات الرسوميات: خمس تبويبات، كل صف نسبة أو درجة، بلا مفاتيح تشغيل/إيقاف.\n9. الإقلاع: الشريط ينتظر السماء، والسباق يُبنى خلف القائمة، وبطاقة البدء تنتظر حتى يرسم السباق إطارات.",
-   "whatsNewEn": "1. The race frame was being drawn with no tone curve and no sRGB encode at all. Fixed, and it is most of why the picture looked washed out and the car looked like plastic.\n2. The composer now renders at the size of the screen buffer, so the resolution setting costs what it says.\n3. Thin surfaces draw once instead of twice: 116 redundant material updates a frame, now zero.\n4. The sky is built once and reused instead of rebuilt on every map change, removing about four seconds of stall per map load.\n5. The car's paint and glass bind to one environment and stay bound, so the glass no longer reflects a room that is gone.\n6. Bloom went from covering 99.87% of the frame to 5.80%, and the depth buffer from 16-bit to 24-bit.\n7. Sound: latency chosen from the device, voice count capped.\n8. Graphics settings: five tabs, every row a percentage or a level, no on/off switches.\n9. Boot: the bar waits for the sky, the race builds behind the menu, and the start card holds until the race has drawn frames.",
-   "whatsNewFr": "1. L'image de course était dessinée sans courbe de tonalité ni encodage sRGB, pas du tout. Corrigé, et c'est l'essentiel de ce qui rendait l'image délavée et la voiture plastique.\n2. Le composer est maintenant rendu à la taille du tampon d'écran, donc le réglage de résolution coûte ce qu'il annonce.\n3. Les surfaces fines sont dessinées une fois au lieu de deux : 116 mises à jour de matériau redondantes par image, maintenant zéro.\n4. Le ciel est construit une fois et réutilisé au lieu d'être reconstruit à chaque changement de carte, ce qui supprime environ quatre secondes de blocage par chargement.\n5. La peinture et le verre de la voiture se lient à un seul environnement et y restent, donc le verre ne reflète plus une pièce qui n'existe plus.\n6. Le bloom couvrait 99,87 % de l'image, il en couvre 5,80 %, et le tampon de profondeur passe de 16 à 24 bits.\n7. Son : la latence est choisie selon l'appareil et le nombre de voix est plafonné.\n8. Réglages graphiques : cinq onglets, chaque ligne est un pourcentage ou un niveau, aucun interrupteur marche/arrêt.\n9. Démarrage : la barre attend le ciel, la course se construit derrière le menu, et la carte de départ attend que la course ait dessiné des images.",
-   "whatsNewEs": "1. El fotograma de carrera se dibujaba sin curva de tono y sin codificación sRGB, ninguna. Corregido, y es la mayor parte de por qué la imagen se veía lavada y el coche parecía plástico.\n2. El composer ahora se renderiza al tamaño del búfer de pantalla, así el ajuste de resolución cuesta lo que dice.\n3. Las superficies finas se dibujan una vez en lugar de dos: 116 actualizaciones de material redundantes por fotograma, ahora cero.\n4. El cielo se construye una vez y se reutiliza en vez de reconstruirse en cada cambio de mapa, lo que quita unos cuatro segundos de bloqueo por carga.\n5. La pintura y el cristal del coche se enlazan a un solo entorno y se quedan, así el cristal ya no refleja una sala que no está.\n6. El bloom cubría el 99,87 % del fotograma y ahora el 5,80 %, y el búfer de profundidad pasa de 16 a 24 bits.\n7. Sonido: la latencia se elige según el dispositivo y el número de voces está limitado.\n8. Ajustes de gráficos: cinco pestañas, cada fila es un porcentaje o un nivel, sin interruptores de encendido/apagado.\n9. Arranque: la barra espera al cielo, la carrera se construye detrás del menú, y la tarjeta de inicio espera a que la carrera haya dibujado fotogramas.",
-   "whatsNewRu": "1. Кадр гонки рисовался вообще без тональной кривой и без кодирования sRGB. Исправлено, и в основном из-за этого картинка была блёклой, а машина выглядела как пластик.\n2. Композит теперь рендерится в размере буфера экрана, так что настройка разрешения стоит ровно то, что обещает.\n3. Тонкие поверхности рисуются один раз вместо двух: 116 лишних обновлений материалов на кадр, теперь ноль.\n4. Небо строится один раз и переиспользуется, а не пересобирается при каждой смене карты, это убрало около четырёх секунд подвисания на загрузке карты.\n5. Краска и стёкла машины привязаны к одному окружению и остаются привязанными, так что стекло больше не отражает комнату, которой уже нет.\n6. Bloom занимал 99.87% кадра, теперь 5.80%, а буфер глубины перешёл с 16 бит на 24.\n7. Звук: задержка выбирается по устройству, число голосов ограничено.\n8. Настройки графики: пять вкладок, каждая строка — процент или уровень, никаких переключателей вкл/выкл.\n9. Запуск: полоса ждёт небо, гонка собирается за меню, а стартовая карточка держится, пока гонка не отрисует кадры.",
+   "whatsNewAr": "1. إصلاح: السباق مبقاش يقف على شاشة التجهيز\n2. الموسيقى بقت شغالة\n3. شاشة الخريطة بقت تقولك إنها بتجهز أول مرة\n4. الأداء: الخريطة بترسم اللي قدامك بس",
+   "whatsNewEn": "1. Fixed: the race no longer stalls on the loading card\n2. Music now plays\n3. The map card now tells you it is preparing the map for the first time\n4. Performance: only what the car can see is drawn",
+   "whatsNewFr": "1. Corrigé : la course ne se bloque plus sur la carte de chargement\n2. La musique fonctionne maintenant\n3. La carte de la map indique maintenant qu'elle prépare la map pour la première fois\n4. Performances : seul ce que la voiture peut voir est dessiné",
+   "whatsNewEs": "1. Corregido: la carrera ya no se queda parada en la tarjeta de carga\n2. La música ya suena\n3. La tarjeta del mapa ahora te dice que está preparando el mapa por primera vez\n4. Rendimiento: solo se dibuja lo que el coche puede ver",
+   "whatsNewRu": "1. Исправлено: гонка больше не зависает на экране загрузки\n2. Музыка теперь играет\n3. Карточка карты теперь говорит, что карта готовится впервые\n4. Производительность: рисуется только то, что видит машина",
    "versions": [
+    {
+     "versionName": "2.0.3",
+     "versionCode": 26,
+     "releasedAt": "2026-12-30",
+     "apk": {
+      "url": "https://github.com/akrvex/akrvex.github.io/releases/download/apks-v52/AKRVEXRacing-2.0.3.apk",
+      "sizeBytes": 2101860,
+      "sha256": "4153953e50d61a4ee94cab7d40f6e3b8446bacf80562819631dd8b67e5cc129a",
+      "md5": "abde62435119fbe94dacf241ac4f5966"
+     },
+     "noteAr": "1. إطار السباق كان يُرسم بلا منحنى لوني وبلا ترميز sRGB إطلاقًا. أُصلح، وهو معظم سبب الصورة الباهتة والطلاء الذي يشبه البلاستيك.\n2. الـcomposer يُرسم الآن بمقاس المخزن، فصار إعداد الدقة يكلّف ما يقول.\n3. الأسطح الرقيقة تُرسم مرة واحدة لا مرتين: 116 تحديثًا زائدًا للمادة في الإطار صار صفرًا.\n4. السماء تُبنى مرة وتُعاد، بدل أن تُبنى من جديد عند كل تغيير خريطة، فزال نحو أربع ثوانٍ من التوقف عند كل تحميل.\n5. طلاء السيارة وزجاجها يرتبطان ببيئة واحدة ويبقيان، فلم يعد الزجاج يعكس غرفة لم تبقَ.\n6. الإضاءة (bloom) كانت تغطي 99.87% من الإطار وصارت 5.80%، والعمق من 16 بت إلى 24 بت.\n7. الصوت: زمن الاستجابة يُختار من الجهاز وعدد الأصوات مقيّد.\n8. إعدادات الرسوميات: خمس تبويبات، كل صف نسبة أو درجة، بلا مفاتيح تشغيل/إيقاف.\n9. الإقلاع: الشريط ينتظر السماء، والسباق يُبنى خلف القائمة، وبطاقة البدء تنتظر حتى يرسم السباق إطارات.",
+     "noteEn": "1. The race frame was being drawn with no tone curve and no sRGB encode at all. Fixed, and it is most of why the picture looked washed out and the car looked like plastic.\n2. The composer now renders at the size of the screen buffer, so the resolution setting costs what it says.\n3. Thin surfaces draw once instead of twice: 116 redundant material updates a frame, now zero.\n4. The sky is built once and reused instead of rebuilt on every map change, removing about four seconds of stall per map load.\n5. The car's paint and glass bind to one environment and stay bound, so the glass no longer reflects a room that is gone.\n6. Bloom went from covering 99.87% of the frame to 5.80%, and the depth buffer from 16-bit to 24-bit.\n7. Sound: latency chosen from the device, voice count capped.\n8. Graphics settings: five tabs, every row a percentage or a level, no on/off switches.\n9. Boot: the bar waits for the sky, the race builds behind the menu, and the start card holds until the race has drawn frames.",
+     "noteFr": "1. L'image de course était dessinée sans courbe de tonalité ni encodage sRGB, pas du tout. Corrigé, et c'est l'essentiel de ce qui rendait l'image délavée et la voiture plastique.\n2. Le composer est maintenant rendu à la taille du tampon d'écran, donc le réglage de résolution coûte ce qu'il annonce.\n3. Les surfaces fines sont dessinées une fois au lieu de deux : 116 mises à jour de matériau redondantes par image, maintenant zéro.\n4. Le ciel est construit une fois et réutilisé au lieu d'être reconstruit à chaque changement de carte, ce qui supprime environ quatre secondes de blocage par chargement.\n5. La peinture et le verre de la voiture se lient à un seul environnement et y restent, donc le verre ne reflète plus une pièce qui n'existe plus.\n6. Le bloom couvrait 99,87 % de l'image, il en couvre 5,80 %, et le tampon de profondeur passe de 16 à 24 bits.\n7. Son : la latence est choisie selon l'appareil et le nombre de voix est plafonné.\n8. Réglages graphiques : cinq onglets, chaque ligne est un pourcentage ou un niveau, aucun interrupteur marche/arrêt.\n9. Démarrage : la barre attend le ciel, la course se construit derrière le menu, et la carte de départ attend que la course ait dessiné des images.",
+     "noteEs": "1. El fotograma de carrera se dibujaba sin curva de tono y sin codificación sRGB, ninguna. Corregido, y es la mayor parte de por qué la imagen se veía lavada y el coche parecía plástico.\n2. El composer ahora se renderiza al tamaño del búfer de pantalla, así el ajuste de resolución cuesta lo que dice.\n3. Las superficies finas se dibujan una vez en lugar de dos: 116 actualizaciones de material redundantes por fotograma, ahora cero.\n4. El cielo se construye una vez y se reutiliza en vez de reconstruirse en cada cambio de mapa, lo que quita unos cuatro segundos de bloqueo por carga.\n5. La pintura y el cristal del coche se enlazan a un solo entorno y se quedan, así el cristal ya no refleja una sala que no está.\n6. El bloom cubría el 99,87 % del fotograma y ahora el 5,80 %, y el búfer de profundidad pasa de 16 a 24 bits.\n7. Sonido: la latencia se elige según el dispositivo y el número de voces está limitado.\n8. Ajustes de gráficos: cinco pestañas, cada fila es un porcentaje o un nivel, sin interruptores de encendido/apagado.\n9. Arranque: la barra espera al cielo, la carrera se construye detrás del menú, y la tarjeta de inicio espera a que la carrera haya dibujado fotogramas.",
+     "noteRu": "1. Кадр гонки рисовался вообще без тональной кривой и без кодирования sRGB. Исправлено, и в основном из-за этого картинка была блёклой, а машина выглядела как пластик.\n2. Композит теперь рендерится в размере буфера экрана, так что настройка разрешения стоит ровно то, что обещает.\n3. Тонкие поверхности рисуются один раз вместо двух: 116 лишних обновлений материалов на кадр, теперь ноль.\n4. Небо строится один раз и переиспользуется, а не пересобирается при каждой смене карты, это убрало около четырёх секунд подвисания на загрузке карты.\n5. Краска и стёкла машины привязаны к одному окружению и остаются привязанными, так что стекло больше не отражает комнату, которой уже нет.\n6. Bloom занимал 99.87% кадра, теперь 5.80%, а буфер глубины перешёл с 16 бит на 24.\n7. Звук: задержка выбирается по устройству, число голосов ограничено.\n8. Настройки графики: пять вкладок, каждая строка — процент или уровень, никаких переключателей вкл/выкл.\n9. Запуск: полоса ждёт небо, гонка собирается за меню, а стартовая карточка держится, пока гонка не отрисует кадры."
+    },
     {
      "versionName": "1.9.10",
      "versionCode": 21,

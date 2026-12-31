@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#07090d" />
+<title>AKRVEX RACING</title>
+<style id="bootCritical">
+  /* THE LOADING SCREEN IS IN THE FIRST FEW HUNDRED BYTES OF THE FILE, NOT BEHIND 744 KB OF STYLESHEET.
+     The 800 KB of game CSS used to be the first thing in <head>, so nothing could be laid out or painted
+     until all of it had been parsed - on a phone that is the black screen he described: open the game, the
+     screen is empty, then a loading screen turns up. This block is only what the loader itself needs, in
+     the system font, with no image and no webfont to decode, so it paints as soon as the document reaches
+     the loader markup. The real stylesheet is loaded immediately afterwards and replaces these rules. */
+  html, body { margin: 0; padding: 0; background: #05070b; color: #e9eef5; }
+  #loader { position: fixed; inset: 0; z-index: 190; background: #05070b center/cover no-repeat; overflow: hidden; }
+  #loader.gone { display: none; }
+  #loader .shot { display: none; }
+  #loader .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,6,10,0.72) 0%, rgba(4,6,10,0.10) 45%, rgba(4,6,10,0.88) 100%); }
+  #loader .brand { position: absolute; top: 26px; left: 30px; font: 700 15px/1 system-ui, sans-serif; letter-spacing: 0.30em; color: #fff; }
+  #loader .brand span { color: #39d0ff; }
+  #loader .tip { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); width: min(88vw, 780px);
+    margin: 0; text-align: center; font: 400 13px/1.5 system-ui, sans-serif; letter-spacing: 0.06em; color: #cfdcea; }
+  #loader .bar { position: absolute; left: 0; right: 0; bottom: 14px; height: 6px; background: rgba(255,255,255,0.07); }
+  #loader .bar i { display: block; height: 100%; width: 0%; background: #39d0ff; box-shadow: 0 0 14px rgba(57,208,255,0.85); transition: width 0.5s ease-out; }
+  #loader.failed .bar i { background: #ff5a4d; box-shadow: 0 0 14px rgba(255,90,77,0.7); width: 100% !important; }
+  #loader.failed .tip { color: #ffb3ab; }
+</style><link id="appCssLink" rel="stylesheet" href="app.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="app.css"></noscript>
+<script>(function(){var l=document.getElementById("appCssLink");if(!l)return;function force(){if(l.media!=="all")l.media="all";}l.addEventListener("error",function(){force();var n=document.getElementById("loadingNote");if(n)n.textContent="styles did not arrive";});setTimeout(force,2500);})();</script>
+
+</head>
+<body class="intro loading">
+<!-- A BLACK SCREEN THAT CANNOT SAY WHY IS THE HARDEST BUG TO CHASE FROM A PHONE. This runs before anything else,
+     records the last uncaught error and the last unhandled rejection, keeps them across a reload, and shows them
+     in a bar that a player can photograph. It draws nothing when nothing has failed. -->
+<script>
+(function () {
+  var KEY = 'akrvex:lastError';
+  function bar(text) {
+    var el = document.getElementById('errBar');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'errBar';
+      el.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;background:#3a0b10;color:#ffd9de;' +
+        'font:12px/1.35 monospace;padding:6px 10px;white-space:pre-wrap;max-height:42vh;overflow:auto;' +
+        'pointer-events:auto;border-bottom:1px solid #7a1a24';
+      (document.body || document.documentElement).appendChild(el);
+    }
+    el.textContent = text;
+  }
+  function record(kind, msg, extra) {
+    var line = kind + ': ' + (msg || '') + (extra ? '  ' + extra : '');
+    try { localStorage.setItem(KEY, line); } catch (e) {}
+    bar(line);
+  }
+  window.addEventListener('error', function (e) {
+    var at = '';
+    try { at = (e.filename || '').split('/').pop() + ':' + e.lineno + ':' + e.colno; } catch (x) {}
+    record('error', e.message, at);
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason;
+    record('rejection', (r && r.message) || String(r), '');
+  });
+  window.addEventListener('load', function () {
+    try {
+      var prev = localStorage.getItem(KEY);
+      if (prev) bar('last session: ' + prev);
+    } catch (e) {}
+  });
+})();
+</script>
+<div id="app">
+  <div id="bootNote" class="hidden" role="status" aria-live="polite"></div>
+  <div id="loader">
+    <div class="shot a"></div><div class="shot b"></div><div class="shot c"></div><div class="shot d"></div>
+    <div class="shade"></div>
+    <div class="brand">AKRVEX <span>RACING</span></div>
+    <div class="tip" id="loadTip"></div>
+    <div class="bar"><i id="loadBar"></i></div>
+  </div>
+
+  <div id="hudEditBar">
+    <span class="hint" data-i18n="layoutHint"></span>
+    <button data-hudedit="reset" data-i18n="layoutReset"></button>
+    <button class="primary" data-hudedit="done" data-i18n="layoutDone"></button>
+  </div>
+  <style>
+    /* THE CEREMONY IS A SHOT, NOT A SCREEN: while the podium cinematic runs the interface steps out of
+       the frame, and it comes back when the results panel does. The controls are included because a
+       gear number and a throttle button over a trophy is the one thing that would make the shot read
+       as gameplay rather than as the end of the race. */
+    body.cinema #hud, body.cinema .touch-controls, body.cinema #hudEditBar { opacity: 0; pointer-events: none; }
+    body.cinema #hud *, body.cinema .touch-controls * { pointer-events: none; }
+    /* THE RACE-START PREWARM, ON A BAR THAT IS MOVING WHILE THE WORK IS HAPPENING. Six shader programs compile at
+     the moment the race begins and cost 2,157 ms. This plate covers that window, driven by the real progress of
+     the compile rather than a timer, and it leaves when the last program is in - so a player watching it move is
+     watching the machine work, not an animation. */
+  #raceprewarm { position: fixed; z-index: 260; inset: 0; display: grid; place-items: center; background: rgba(6,10,16,0.55); }
+  #raceprewarm[hidden] { display: none; }
+  #raceprewarm .rp-plate { min-width: min(74vw, 320px); padding: 18px 20px 16px; border-radius: 14px; background: rgba(10,16,24,0.92); border: 1px solid rgba(255,255,255,0.14); }
+  #raceprewarm .rp-label { display: block; margin-bottom: 10px; font-size: 12px; letter-spacing: 0.22em; color: #cfd8e0; text-align: center; }
+  #raceprewarm .rp-track { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.16); overflow: hidden; }
+  #raceprewarm .rp-track > i { display: block; height: 100%; width: 0%; background: var(--accent, #3aa0ff); transition: width 0.1s linear; }
+</style>
+  <img id="mapPreview" alt="">
+  <canvas id="mapRoute"></canvas>
+  <div id="hud">
+    <div id="topbar">
+      <div id="brand">
+        <div id="wordmark">AKRVEX <span>RACING</span></div>
+      </div>
+      <div id="topright">
+        <div class="chip pos" id="posChip" style="display:none"><span data-i18n="hudPos">P</span><b id="posValue">4</b><i id="posOf">/4</i></div>
+        <div class="chip" id="lapChip" style="display:none"><b id="lapTimeValue" class="lap-hero">0:00.00</b><span class="lap-sub"><span data-i18n="hudLap">LAP</span> <b id="lapValue">1/3</b><span class="sep">·</span><span data-i18n="hudCp">CP</span> <b id="cpValue">0/8</b></span></div>
+        <div class="chip" id="surfaceChip"><b id="surfaceName">ASPHALT</b></div>
+        <button class="chip" id="pauseBtn" data-act="pause" aria-label="pause">II</button>
+      </div>
+      <div id="banner"></div>
+      <div class="chips-row">
+        <div class="chip" id="fpsChip"><b id="fpsValue">--</b> FPS</div>
+      </div>
+    </div>
+
+    <!-- the countdown is a child of the hud, not of the topbar: inside a flex row its 34% resolved
+         against the row and the numbers landed above the top edge of the screen -->
+    <div id="countdown"></div>
+
+    <!-- THE RACE LINE IS RACE INFORMATION, NOT A LOGO SUBTITLE. It carries the circuit, the lap count and
+         the field size - the three things the brand block was wearing as a caption. It now sits with the
+         standings it describes, and the wordmark has left the race screen: nobody mid-lap needs telling
+         what the game is called. -->
+    <div id="mode-line">Circuit race · 3 laps</div>
+    <div id="board"></div>
+
+    <!-- the needle went: nothing in the game punishes a redline and the gearbox is automatic, so
+         RPM told the player about a shift he cannot influence. What is left is the one bar that
+         answers a question he acts on, how much nitro is still his to spend. -->
+    <div id="telem">
+      <div>speed <b id="tSpeed">0</b> km/h</div>
+      <div>slip <b id="tSlip">0</b>°</div>
+      <div>lateral <b id="tLat">0</b> g</div>
+      <div>long <b id="tLong">0</b> g</div>
+      <div>steer <b id="tSteer">0</b>°</div>
+      <div>tyre slip <b id="tTyre">0 / 0</b></div>
+      <div>impacts <b id="tHits">0</b></div>
+      <div>pos <b id="tPos">0, 0</b></div>
+    </div>
+
+    <div id="controls">
+      <div class="btn" id="fullscreenBtn" data-action="fullscreen">⛶</div>
+      <div class="btn" id="muteBtn">🔊</div>
+      <div class="btn" id="volBtn">100%</div>
+      <div class="btn" id="camBtn" data-action="camera" title="camera">◎</div>
+      <div class="btn" id="resetBtn" data-action="reset">⟲</div>
+      <!-- The bottom of the screen is laid out around the car, not around the corners: the driving
+           controls live in two clusters, and the left one ends before the car's silhouette begins
+           while the right one starts after it ends. The band comes from the projected silhouette, so
+           it is right for any car width and any viewport instead of for the one that was loaded when
+           the corners were chosen. -->
+      <div class="cluster" id="clusterLeft">
+        <div id="speedo">
+          <div id="gearBox"><div id="gearValue">1</div><div id="gearLabel" data-i18n="hudGear">GEAR</div></div>
+          <!-- number over label, both groups: the unit used to sit BESIDE the speed while GEAR sat
+               UNDER its digit, so the two halves of one cluster had two different rules and two
+               different baselines. They are one shape now, and the labels share one line. -->
+          <div id="speedBox"><div id="speedValue">0</div><div id="speedUnit" data-i18n="hudSpeedUnit">KM/H</div></div>
+        </div>
+        <div id="bars">
+          <div class="bar-label" data-i18n="hudNitro">NITRO</div>
+          <div class="bar" id="nitroBar"><i id="nitroFill"></i></div>
+        </div>
+        <!-- The pair is one control under a thumb: a slide between two adjacent arrows, not a lift
+             between two rows. Left to wrap in the cluster they landed one above the other, which still
+             satisfied "steering is below the speedo" and is not drivable, so the row is explicit. -->
+        <div id="steerRow">
+          <div class="btn" id="steerLeft" data-action="left">◀</div>
+          <div class="btn" id="steerRight" data-action="right">▶</div>
+        </div>
+      </div>
+      <!-- The order is the ergonomics. GAS sits in the bottom-right corner where the thumb rests.
+           BRAKE shares its row because braking is a hold, like the throttle, and every racing game
+           puts them together. NOS is the one control that ruins a corner if it fires when it was not
+           asked for, so it is the furthest from GAS: top-left of the group, not on the path a thumb
+           takes to the throttle. -->
+      <!-- Four icons, one language: a 24 unit box, a single filled silhouette, one 2 unit stroke at
+           most, and nothing inside a glyph thinner than three units, because the test is whether they
+           are told apart at the size they ship at and not at the size they were drawn. Each depicts the
+           mechanism rather than the word: two chevrons moving right for throttle, a stop octagon with a
+           bar for brake, a skid arc for the handbrake, a charged bottle for nitro. The word stays as the
+           aria-label, which is also what the assertion compares: a control has to say what it does. -->
+      <div class="cluster" id="clusterRight">
+        <div class="btn" id="nitro" data-action="nitro" aria-label="nitro" role="button" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="glyph">
+            <path d="M10 2h4v3l2 3v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l2-3z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M13 10l-4 6h3l-1 5 4-7h-3z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="btn" id="handbrake" data-action="handbrake" aria-label="drift" role="button" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="glyph">
+            <!-- a car with its back end stepping out and two skid marks behind it. A skid arc alone read as
+                 refresh, and the parking-brake P read as pause to anyone who has not driven, which is worse
+                 because this game has a pause. The car is the thing that slides, so the car is in the glyph. -->
+            <path d="M9.2 9.4l1.3-2.1h6.6l2.1 2.1h1.4a1.5 1.5 0 0 1 1.5 1.5v3.1H7.7v-3.1a1.5 1.5 0 0 1 1.5-1.5z" fill="currentColor"/>
+            <circle cx="10.4" cy="16.4" r="1.9" fill="currentColor"/>
+            <circle cx="18.1" cy="16.4" r="1.9" fill="currentColor"/>
+            <!-- the marks are the part that says sliding, so they are the biggest thing in the glyph after
+                 the car itself: long, thick and angled up as if the back end has stepped out -->
+            <path d="M0.6 9.2l5.6-1.7M0.4 14.8l5.8-2.6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="btn" id="brake" data-action="brake" aria-label="brake" role="button" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="glyph">
+            <!-- the throttle's arrow turned over: one shape, two directions, told apart by the direction it
+                 points at the size it ships at. A stop octagon with a bar said "no entry" as much as it
+                 said "brake", and next to a fast-forward symbol neither read as a pedal. -->
+            <path d="M12 21.5l-8.5-9.5h5V2.5h7V12h5z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="btn" id="throttle" data-action="throttle" aria-label="throttle" role="button" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="glyph">
+            <!-- AN UP ARROW, because the question a player asks of this button is "which one makes the car
+                 go", and two chevrons pointing right answered a different question: they are the media
+                 symbol for fast-forward, not the driving one for accelerate. Up is faster and down is
+                 slower, and the brake is the same arrow turned over, so the pair reads as one control
+                 that goes two ways before it reads as two buttons. -->
+            <path d="M12 2.5l8.5 9.5h-5v9.5h-7V12h-5z" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rotate">
+    <div class="phone"></div>
+    <div style="letter-spacing:.2em;font-size:13px;color:#eaf2fb">ROTATE TO LANDSCAPE</div>
+    <div style="font-size:11px;color:#8fa0b4;letter-spacing:.14em">AKRVEX RACING is played in landscape</div>
+  </div>
+
+  <div id="studioIntro" class="play"><div class="mark">AKRVEX GAMES STUDIO</div></div>
+  <div id="raceStart">
+    <div class="name" id="raceStartName">AKRVEX</div>
+    <div class="row"><span id="raceStartLabel">BUILDING GRID</span><b id="raceStartPct">0%</b></div>
+    <div class="track"><i id="raceStartBar"></i></div>
+  </div>
+  <div id="overlay">
+    <h1>AKRVEX <span>RACING</span></h1>
+    <p>Circuit race · three laps · three rivals</p>
+    <button id="startBtn">START ENGINE</button>
+    <div id="loadingNote">building scene…</div>
+  </div>
+</div>
+<script>
+
+// THE LOADING SCREEN runs before the game's own code, so it reads the saved language itself and drives
+// its own bar from the checkpoints the boot reports. Nothing here invents progress: the bar only moves
+// when a real stage of the build reports in.
+(function () {
+  var TIPS = {
+    en: ['Nitro is for the straight, not the corner.',
+         'The handbrake turns the car, it does not stop it.',
+         'Brake in a straight line, then turn.',
+         'A clean exit is worth more than a late entry.',
+         'The barriers are solid. The grass is slow.',
+         'Three laps is a long race. Look after the tyres.'],
+    ar: ['النيترو للخط المستقيم، لا للمنعطف.',
+         'فرامل اليد تُدير السيارة، ولا توقفها.',
+         'اكبح في خط مستقيم ثم انعطف.',
+         'خروج المنعطف النظيف أهم من دخوله متأخرًا.',
+         'الحواجز صلبة، والعشب أبطأ.',
+         'ثلاث لفات سباق طويل، حافظ على إطاراتك.']
+  };
+  var tipEl = document.getElementById('loadTip');
+  var barEl = document.getElementById('loadBar');
+  var rootEl = document.getElementById('loader');
+  var lang = 'en';
+  try {
+    var saved = JSON.parse(localStorage.getItem('akrvex.save') || '{}');
+    var l = (saved.settings && saved.settings.language) || saved.language;
+    if (l === 'ar' || l === 'en') lang = l;
+  } catch (e) { /* first run: English */ }
+  /* WHICH MAP'S PICTURE. The loader is the first thing a player sees and it used to show the same four
+     stills whoever he was and wherever he drove. The map is already in the save at this point - the same
+     read that picks the tip language - so this is a lookup, not a new system. */
+  try {
+    var sm = JSON.parse(localStorage.getItem('akrvex.save') || '{}');
+    var mp = (sm.config && sm.config.map) || 'circuit';
+    if (rootEl && ['coast', 'mountain', 'night', 'circuit'].indexOf(mp) >= 0) rootEl.classList.add('map-' + mp);
+  } catch (e) { /* first run: the generic set */ }
+  var tips = TIPS[lang] || TIPS.en;
+  var i = 0;
+  if (tipEl) {
+    // THE FONT BEFORE THE WORDS. The Arabic face is embedded, but a font-face is not decoded until
+    // something asks for it, and this screen paints before the game's own code runs. The tip is written
+    // when the face is ready, so the first Arabic words on screen are the game's Arabic and not the
+    // device's fallback.
+    var paint = function () {
+      // THE TIP FOLLOWS THE LANGUAGE, NOT THE DIRECTION THE PAGE HAPPENS TO BE LAID OUT IN. dir and
+      // language are two facts and this screen used to treat them as one: the captured frame was rtl with
+      // an English tip because the list was chosen once at boot, before the saved setting was applied.
+      var cur = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : (document.documentElement.getAttribute('lang') === 'en' ? 'en' : lang);
+      var list = TIPS[cur] || TIPS.en;
+      tipEl.textContent = list[i % list.length];
+      if (cur === 'ar') { tipEl.setAttribute('dir', 'rtl'); tipEl.style.fontFamily = '"Akrvex Arabic", "Rajdhani", system-ui, sans-serif'; }
+      else { tipEl.setAttribute('dir', 'ltr'); tipEl.style.fontFamily = ''; }
+    };
+    paint();
+    if (lang === 'ar' && document.fonts && document.fonts.load) {
+      document.fonts.load('400 15px "Akrvex Arabic"').then(function () { paint(); }).catch(function () {});
+    }
+    window.__bootTipTimer = setInterval(function () { i = (i + 1) % tips.length; paint(); }, 3400);
+  }
+  window.__bootProgress = function (pct) {
+    var p = Math.max(0, Math.min(100, Number(pct) || 0));
+    if (barEl) barEl.style.width = p + '%';
+    window.__bootMarks = window.__bootMarks || [];
+    window.__bootMarks.push(p);
+  };
+  window.__bootDone = function () {
+    window.__bootProgress(100);
+    document.body.classList.remove('loading');
+    setTimeout(function () { if (rootEl) rootEl.classList.add('gone'); }, 320);
+  };
+
+  /* THE FAILURE PATH. Until now nothing here could fail: if a material compile threw, __bootDone was
+     never reached and the player watched a bar sit at 74 per cent with a tip under it, which is a crash
+     dressed as progress. Three things now reach this: an uncaught error, an unhandled rejection, and a
+     watchdog for a stall that throws nothing at all. It says what happened, in the player's language, and
+     a tap retries - so a bad boot is a message the player can act on, not a screen that never ends. */
+  var failed = false;
+  function bootFail(reason) {
+    if (failed) return;
+    if (!rootEl || rootEl.classList.contains('gone')) return;
+    failed = true;
+    try {
+      rootEl.classList.add('failed');
+      rootEl.classList.remove('gone');
+      // the tip ticker keeps writing a tip every 3.4 s, and it will happily write over the error: the
+      // first frame of this failure screen said "a clean exit is worth more than a late entry" under a red
+      // bar, because the timer outlived the failure. It stops here.
+      if (window.__bootTipTimer) { clearInterval(window.__bootTipTimer); window.__bootTipTimer = null; }
+      if (tipEl) {
+        var ar = document.documentElement.getAttribute('lang') === 'ar';
+        tipEl.textContent = ar
+          ? 'تعذر تشغيل اللعبة. اضغط لإعادة المحاولة بإعدادات أقل.'
+          : 'The game could not start. Tap to try again on lower settings.';
+        tipEl.setAttribute('dir', ar ? 'rtl' : 'ltr');
+      }
+      if (window.__bootMarks) window.__bootMarks.push('fail:' + reason);
+      if (window.console && console.error) console.error('AKRVEX boot failed:', reason);
+      // the retry has to be able to succeed: the next boot comes up on the safe preset, so the setting
+      // that failed cannot be the setting it tries again
+      try { localStorage.setItem('akrvex.bootfail', String(Date.now())); } catch (e) { /* storage blocked */ }
+      rootEl.addEventListener('pointerdown', function () { location.reload(); }, { once: true });
+    } catch (e) { /* a failure path that throws is worse than none: swallow it and leave the screen */ }
+  }
+  window.__bootFail = bootFail;
+  window.addEventListener('error', function (e) { bootFail((e && (e.message || (e.error && e.error.message))) || 'script error'); });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e && e.reason;
+    bootFail((r && (r.message || String(r))) || 'unhandled rejection');
+  });
+  // 20 s with no new boot mark and no __bootDone: long enough for the slowest material compile on a
+  // phone, short enough that a player is not left guessing
+  var lastMarkAt = Date.now(), seenMarks = 0;
+  setInterval(function () {
+    var n = (window.__bootMarks || []).length;
+    if (n !== seenMarks) { seenMarks = n; lastMarkAt = Date.now(); return; }
+    if (!rootEl || rootEl.classList.contains('gone')) return;
+    if (Date.now() - lastMarkAt > 20000) bootFail('no boot progress for 20 s');
+  }, 1000);
+})();
+
+// the studio card shows once per load, from the first paint, and the game appears when it ends - so the
+// intro is before the menu by construction rather than by timing. Any tap dismisses it early, and a
+// hard fallback opens the game even if the animation event never arrives.
+(function () {
+  var el = document.getElementById('studioIntro');
+  if (!el) return;
+  var done = false;
+  function end() {
+    if (done) return;
+    done = true;
+    el.classList.add('gone');
+    document.body.classList.remove('intro');
+  }
+  el.addEventListener('animationend', end);
+  setTimeout(end, 2700);
+  window.addEventListener('pointerdown', end, { capture: true });
+  // a page that never fires animationend (a hidden tab, a backgrounded load) still gets the game
+  setTimeout(end, 4500);
+})();
+</script>
+<div id="raceprewarm" hidden><div class="rp-plate"><span class="rp-label" id="raceprewarmLabel"></span><div class="rp-track"><i></i></div></div></div>
+<script defer src="bundle.js"></script>
+</body>
+</html>
