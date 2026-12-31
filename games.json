@@ -40,7 +40,9 @@
    "cover": "https://akrvex.github.io/assets/racing-cover-2.0.7.webp",
    "hero": "https://akrvex.github.io/assets/racing-cover-2.0.7.webp",
    "screenshots": [
-    "https://akrvex.github.io/assets/r207-s3-night.webp"
+    "https://akrvex.github.io/assets/r207-s3-night.webp",
+    "https://akrvex.github.io/assets/r207-desert.webp",
+    "https://akrvex.github.io/assets/r207-garage.webp"
    ],
    "play": {
     "url": "https://akrvex.github.io/play/racing-2.0.7/index.html",
